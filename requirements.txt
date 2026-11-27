@@ -7,3 +7,4 @@ pandas
 gradio
 python-dotenv
 pydantic
+ollama==0.6.3
