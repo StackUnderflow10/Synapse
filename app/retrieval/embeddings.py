@@ -18,6 +18,10 @@ class EmbeddingService:
         ).tolist()
 
     def embed_query(self, query):
+        query = (
+            "Represent this sentence for searching relevant passages: "
+            + query
+        )
 
         return self.model.encode(
             query,
