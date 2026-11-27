@@ -1,4 +1,6 @@
+
 import pymupdf
+
 
 class PDFParser:
 
@@ -16,27 +18,43 @@ class PDFParser:
 
             for block in blocks:
 
+                # Ignore image blocks
                 if "lines" not in block:
                     continue
 
                 for line in block["lines"]:
 
-                    for span in line["spans"]:
+                    spans = line["spans"]
 
-                        text = span["text"].strip()
+                    # Combine spans into one complete line
+                    text = "".join(
+                        span["text"] for span in spans
+                    ).strip()
 
-                        if not text:
-                            continue
+                    if not text:
+                        continue
 
-                        page_text.append({
-                            "text": text,
-                            "font_size": span["size"],
-                            "bold": bool(span["flags"] & 16),
-                        })
+                    # Preserve formatting information
+                    font_size = max(
+                        span["size"] for span in spans
+                    )
+
+                    bold = any(
+                        bool(span["flags"] & 16)
+                        for span in spans
+                    )
+
+                    page_text.append({
+                        "text": text,
+                        "font_size": font_size,
+                        "bold": bold
+                    })
 
             pages.append({
                 "page": page_number,
                 "content": page_text
             })
+
+        document.close()
 
         return pages
