@@ -1,0 +1,65 @@
+[
+  {
+    "query": "What is the main contribution of the paper?",
+    "gold_substrings": [
+      "first transduction model relying entirely on self-attention",
+      "based solely on attention mechanisms",
+      "dispensing with recurrence and convolutions entirely",
+      "first sequence transduction model based entirely on attention"
+    ]
+  },
+  {
+    "query": "What is multi-head attention?",
+    "gold_substrings": [
+      "linearly project the queries, keys and values"
+    ]
+  },
+  {
+    "query": "How many layers does the encoder have?",
+    "gold_substrings": [
+      "N = 6"
+    ]
+  },
+  {
+    "query": "What optimizer was used for training?",
+    "gold_substrings": [
+      "Adam"
+    ]
+  },
+  {
+    "query": "What BLEU score did the big model get on English-to-German?",
+    "gold_substrings": [
+      "28.4"
+    ]
+  },
+  {
+    "query": "Why are dot products scaled in the attention mechanism?",
+    "gold_substrings": [
+      "1/\u221adk"
+    ]
+  },
+  {
+    "query": "What is the purpose of positional encoding?",
+    "gold_substrings": [
+      "positional encodings"
+    ]
+  },
+  {
+    "query": "How does the decoder prevent attending to future positions?",
+    "gold_substrings": [
+      "mask"
+    ]
+  },
+  {
+    "query": "What training data was used for English-to-German translation?",
+    "gold_substrings": [
+      "WMT"
+    ]
+  },
+  {
+    "query": "What is the dimensionality of the model?",
+    "gold_substrings": [
+      "dmodel = 512"
+    ]
+  }
+]

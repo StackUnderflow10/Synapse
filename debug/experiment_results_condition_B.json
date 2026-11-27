@@ -1,0 +1,282 @@
+{
+  "A1_original_baseline": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8321428571428571
+    },
+    "gold_ranks": [
+      14,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "A2_original_no_prefix": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8316666666666667
+    },
+    "gold_ranks": [
+      15,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "A3_original_exclude_noise": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8321428571428571
+    },
+    "gold_ranks": [
+      14,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "A4_original_exclude_title_frontmatter": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8326923076923076
+    },
+    "gold_ranks": [
+      13,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "A5_original_exclude_references": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8333333333333333
+    },
+    "gold_ranks": [
+      12,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "B1_context_baseline": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8326923076923076
+    },
+    "gold_ranks": [
+      13,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "B2_context_no_prefix": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.841025641025641
+    },
+    "gold_ranks": [
+      13,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "B3_context_exclude_noise": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8326923076923076
+    },
+    "gold_ranks": [
+      13,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "B4_context_exclude_title_frontmatter": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8333333333333333
+    },
+    "gold_ranks": [
+      12,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "B5_context_exclude_references": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8326923076923076
+    },
+    "gold_ranks": [
+      13,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "BM25_original": {
+    "metrics": {
+      "recall@1": 0.7,
+      "recall@5": 0.8,
+      "recall@10": 1.0,
+      "MRR": 0.7833333333333333
+    },
+    "gold_ranks": [
+      6,
+      2,
+      6,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "BM25_context": {
+    "metrics": {
+      "recall@1": 0.7,
+      "recall@5": 0.8,
+      "recall@10": 1.0,
+      "MRR": 0.7833333333333333
+    },
+    "gold_ranks": [
+      6,
+      2,
+      6,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "Hybrid_RRF_original": {
+    "metrics": {
+      "recall@1": 0.7,
+      "recall@5": 0.9,
+      "recall@10": 1.0,
+      "MRR": 0.8111111111111111
+    },
+    "gold_ranks": [
+      9,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "Hybrid_RRF_context": {
+    "metrics": {
+      "recall@1": 0.7,
+      "recall@5": 0.9,
+      "recall@10": 1.0,
+      "MRR": 0.8142857142857143
+    },
+    "gold_ranks": [
+      7,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

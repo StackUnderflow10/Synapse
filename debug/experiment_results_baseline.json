@@ -1,0 +1,162 @@
+{
+  "A_baseline_with_prefix": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8571428571428571
+    },
+    "gold_ranks": [
+      14,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "B_without_prefix": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.8566666666666667
+    },
+    "gold_ranks": [
+      15,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "C_exclude_noisy": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 1.0,
+      "MRR": 0.86
+    },
+    "gold_ranks": [
+      10,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "D_exclude_frontmatter_refs": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.859090909090909
+    },
+    "gold_ranks": [
+      11,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "E_exclude_attention_visualizations": {
+    "metrics": {
+      "recall@1": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.859090909090909
+    },
+    "gold_ranks": [
+      11,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "E_bm25": {
+    "metrics": {
+      "recall@1": 0.5,
+      "recall@5": 0.8,
+      "recall@10": 1.0,
+      "MRR": 0.6194444444444444
+    },
+    "gold_ranks": [
+      9,
+      4,
+      6,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      3
+    ]
+  },
+  "F_hybrid_rrf": {
+    "metrics": {
+      "recall@1": 0.7,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "MRR": 0.7660256410256411
+    },
+    "gold_ranks": [
+      13,
+      4,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "G_cross_encoder_rerank": {
+    "metrics": {
+      "recall@1": 0.4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "MRR": 0.6416666666666666
+    },
+    "gold_ranks": [
+      2,
+      3,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  }
+}
