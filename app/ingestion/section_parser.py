@@ -24,6 +24,9 @@ class SectionParser:
         "references": "references",
         "acknowledgements": "acknowledgements",
         "acknowledgments": "acknowledgements",
+        "training": "training",
+        "attention visualizations": "attention_visualizations",
+        "appendix": "appendix",
     }
 
     def detect_section(self, item):
@@ -32,7 +35,8 @@ class SectionParser:
             r"\s+", " ", item["text"].strip()
         )
 
-        normalized = text.lower()
+        # Normalize trailing punctuation.
+        normalized = text.lower().rstrip(" .:")
 
         # Handle exact, unnumbered headings.
         if normalized in self.KNOWN_HEADINGS:
