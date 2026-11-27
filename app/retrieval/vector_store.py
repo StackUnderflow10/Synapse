@@ -6,14 +6,14 @@ from app.retrieval.embeddings import EmbeddingService
 
 class PaperVectorStore:
 
-    def __init__(self):
+    def __init__(self, collection_name="research_papers"):
 
         self.client = chromadb.PersistentClient(
             path=str(CHROMA_DIR)
         )
 
         self.collection = self.client.get_or_create_collection(
-            name="research_papers"
+            name=collection_name
         )
 
         self.embedding_service = EmbeddingService()
