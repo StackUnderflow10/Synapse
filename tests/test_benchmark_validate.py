@@ -803,6 +803,88 @@ class TestAnnotateHelperWorkflow(unittest.TestCase):
         self.assertEqual(written, "Section: abstract | Page: 1\nDouble  space, and trailing space.  \n")
         self.assertEqual(read_canonical_text(out_path), written)
 
+    def test_paper_json_absent_path_populates_path_and_hash(self):
+        pdf_path = os.path.join(self.root, "2404.00004.pdf")
+        out_path = "benchmark/extracted/2404.00004.txt"
+        paper_json = "benchmark/papers/2404.00004.json"
+        self._create_temp_pdf(pdf_path)
+
+        initial = {"paper_id": "2404.00004", "arxiv_id": "2404.00004", "questions": []}
+        with open(paper_json, "w", encoding="utf-8") as f:
+            json.dump(initial, f)
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            cmd_extract(pdf_path, out_path, paper_json=paper_json)
+
+        with open(paper_json, encoding="utf-8") as f:
+            updated = json.load(f)
+        self.assertEqual(updated["extracted_text_path"], out_path)
+        self.assertEqual(updated["extracted_text_sha256"], compute_canonical_sha256(read_canonical_text(out_path)))
+
+    def test_paper_json_mismatched_path_fails_without_modifying_json(self):
+        pdf_path = os.path.join(self.root, "2404.00005.pdf")
+        out_path = "benchmark/extracted/2404.00005_new.txt"
+        paper_json = "benchmark/papers/2404.00005.json"
+        self._create_temp_pdf(pdf_path)
+
+        original_payload = {
+            "paper_id": "2404.00005",
+            "arxiv_id": "2404.00005",
+            "extracted_text_path": "benchmark/extracted/2404.00005_old.txt",
+            "extracted_text_sha256": "0" * 64,
+            "questions": [
+                {
+                    "id": "q_keep",
+                    "question": "Keep me?",
+                    "type": "unanswerable",
+                    "gold_direct": [],
+                    "gold_supporting": [],
+                    "expected_answer": "Not stated.",
+                    "answerable": False,
+                    "annotated_at": "2026-11-01T10:00:00+00:00",
+                    "annotator_notes": "original",
+                }
+            ],
+        }
+        with open(paper_json, "w", encoding="utf-8") as f:
+            json.dump(original_payload, f)
+        with open(paper_json, "rb") as f:
+            before_bytes = f.read()
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(ValueError) as ctx:
+                cmd_extract(pdf_path, out_path, paper_json=paper_json)
+        self.assertIn("differs from output path", str(ctx.exception))
+
+        with open(paper_json, "rb") as f:
+            after_bytes = f.read()
+        self.assertEqual(before_bytes, after_bytes)
+
+    @unittest.skipUnless(os.name == "nt", "Case-insensitive filesystem path comparison applies on Windows")
+    def test_paper_json_path_differing_only_in_casing_matches_on_windows(self):
+        pdf_path = os.path.join(self.root, "2404.00006.pdf")
+        out_path = "benchmark/extracted/2404.00006.txt"
+        cased_path = "Benchmark/Extracted/2404.00006.TXT"
+        paper_json = "benchmark/papers/2404.00006.json"
+        self._create_temp_pdf(pdf_path)
+
+        initial = {
+            "paper_id": "2404.00006",
+            "arxiv_id": "2404.00006",
+            "extracted_text_path": cased_path,
+            "questions": [],
+        }
+        with open(paper_json, "w", encoding="utf-8") as f:
+            json.dump(initial, f)
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            cmd_extract(pdf_path, out_path, paper_json=paper_json)
+
+        with open(paper_json, encoding="utf-8") as f:
+            updated = json.load(f)
+        self.assertEqual(updated["extracted_text_path"], cased_path)
+        self.assertEqual(updated["extracted_text_sha256"], compute_canonical_sha256(read_canonical_text(out_path)))
+
 
 if __name__ == "__main__":
     unittest.main()

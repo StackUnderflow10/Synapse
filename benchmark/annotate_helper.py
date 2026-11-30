@@ -47,8 +47,18 @@ def cmd_extract(pdf_path: str, out_path: str, paper_json: str | None = None) -> 
         if os.path.isfile(paper_json):
             with open(paper_json, encoding="utf-8") as f:
                 data = json.load(f)
+            existing_path = data.get("extracted_text_path")
+            if existing_path:
+                norm_existing = os.path.normcase(os.path.normpath(os.path.abspath(existing_path)))
+                norm_out = os.path.normcase(os.path.normpath(os.path.abspath(out_path)))
+                if norm_existing != norm_out:
+                    raise ValueError(
+                        f"Refusing to update {paper_json}: existing extracted_text_path "
+                        f"'{existing_path}' differs from output path '{out_path}'."
+                    )
+            else:
+                data["extracted_text_path"] = out_path
             data["extracted_text_sha256"] = digest
-            data.setdefault("extracted_text_path", out_path)
         else:
             stem = os.path.splitext(os.path.basename(pdf_path))[0]
             data = {
