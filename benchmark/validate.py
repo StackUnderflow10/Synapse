@@ -86,6 +86,50 @@ def find_structural_spans(ext_text: str) -> tuple[list[tuple[int, int]], list[tu
     return header_spans, separator_spans
 
 
+def _classify_overlap(a: int, b: int, c: int, d: int) -> str:
+    if a == c and b == d:
+        return "exact duplicate"
+    if (a <= c and d <= b) or (c <= a and b <= d):
+        return "containment"
+    return "partial overlap"
+
+
+def check_span_overlaps(direct_spans: list[dict], supporting_spans: list[dict]) -> list[str]:
+    """
+    Verify pairwise character-disjointness across gold_direct and gold_supporting
+    under half-open [start, end) semantics: overlap iff max(a, c) < min(b, d).
+    Adjacent spans (b == c or d == a) are allowed.
+    """
+    overlap_errors: list[str] = []
+
+    for cat, spans in (("gold_direct", direct_spans), ("gold_supporting", supporting_spans)):
+        for i in range(len(spans)):
+            a, b = spans[i]["start"], spans[i]["end"]
+            idx_i = spans[i].get("index", i)
+            for j in range(i + 1, len(spans)):
+                c, d = spans[j]["start"], spans[j]["end"]
+                idx_j = spans[j].get("index", j)
+                if max(a, c) < min(b, d):
+                    kind = _classify_overlap(a, b, c, d)
+                    overlap_errors.append(
+                        f"intra-category {kind} within {cat}: {cat}[{idx_i}] [{a}:{b}) overlaps {cat}[{idx_j}] [{c}:{d})"
+                    )
+
+    for i, sp_d in enumerate(direct_spans):
+        a, b = sp_d["start"], sp_d["end"]
+        idx_d = sp_d.get("index", i)
+        for j, sp_s in enumerate(supporting_spans):
+            c, d = sp_s["start"], sp_s["end"]
+            idx_s = sp_s.get("index", j)
+            if max(a, c) < min(b, d):
+                kind = _classify_overlap(a, b, c, d)
+                overlap_errors.append(
+                    f"cross-category {kind} between gold_direct[{idx_d}] [{a}:{b}) and gold_supporting[{idx_s}] [{c}:{d})"
+                )
+
+    return overlap_errors
+
+
 def _scan_forbidden_keys(obj, path: str, errors: list[str]) -> None:
     if isinstance(obj, dict):
         for k, v in obj.items():
@@ -358,6 +402,7 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
                 if not q["gold_direct"]:
                     errors.append(f"{q_loc} ({qid}): answerable=true requires at least one gold_direct quote")
 
+            valid_spans: dict[str, list[dict]] = {"gold_direct": [], "gold_supporting": []}
             for field in ("gold_direct", "gold_supporting"):
                 spans = q[field]
                 if not isinstance(spans, list):
@@ -387,6 +432,11 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
                         errors.append(
                             f"{q_loc} ({qid}).{field}[{s_idx}]: span [{start}:{end}] overlaps inter-block separator"
                         )
+                        continue
+                    valid_spans[field].append({"start": start, "end": end, "index": s_idx})
+
+            for msg in check_span_overlaps(valid_spans["gold_direct"], valid_spans["gold_supporting"]):
+                errors.append(f"{q_loc} ({qid}): {msg}")
 
             try:
                 ann_dt = datetime.fromisoformat(q["annotated_at"])

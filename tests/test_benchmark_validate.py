@@ -15,7 +15,7 @@ from benchmark.text_integrity import (
     read_canonical_text,
     write_canonical_text,
 )
-from benchmark.validate import find_structural_spans, validate_files, main as validate_main
+from benchmark.validate import check_span_overlaps, find_structural_spans, validate_files, main as validate_main
 
 
 class TestBenchmarkValidate(unittest.TestCase):
@@ -1097,6 +1097,155 @@ class TestStructuralBoundaryValidation(unittest.TestCase):
             q_ws = self._make_q("2406.00001_q01", quote=sep_only, field=field)
             errs_ws, _ = validate_files(self._write_pilot_with_q1(q_ws), pilot=True)
             self.assertTrue(any("empty or whitespace-only" in e for e in errs_ws))
+
+
+class TestSpanOverlapValidation(unittest.TestCase):
+    def setUp(self):
+        self._orig_cwd = os.getcwd()
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.root = self._tmpdir.name
+        os.chdir(self.root)
+        os.makedirs("benchmark/papers", exist_ok=True)
+        os.makedirs("benchmark/extracted", exist_ok=True)
+        self.doc_text = (
+            "Section: methods | Page: 1\n"
+            "First sentence defines SparseAttention, and second clause gives window 128. "
+            "Second sentence explains scaling by 1/sqrt(dk). "
+            "Third sentence states 42.1 BLEU."
+        )
+
+    def tearDown(self):
+        os.chdir(self._orig_cwd)
+        self._tmpdir.cleanup()
+
+    def _span(self, sub: str) -> dict:
+        s = self.doc_text.index(sub)
+        return {"quote": sub, "start": s, "end": s + len(sub)}
+
+    def _make_q(self, qid: str, direct: list[dict], supporting: list[dict], answerable: bool = True) -> dict:
+        return {
+            "id": qid,
+            "question": f"Question {qid}?",
+            "type": "definition" if answerable else "unanswerable",
+            "gold_direct": direct,
+            "gold_supporting": supporting,
+            "expected_answer": "Ans." if answerable else "Not stated.",
+            "answerable": answerable,
+            "annotated_at": "2026-11-01T10:00:00+00:00",
+        }
+
+    def _write_pilot_with_q1(self, q1: dict, use_crlf: bool = False) -> list[str]:
+        raw = (self.doc_text.replace("\n", "\r\n") if use_crlf else self.doc_text).encode("utf-8")
+        sha = compute_canonical_sha256(self.doc_text)
+        filler_span = self._span("Third sentence states 42.1 BLEU.")
+        paths = []
+        for pid_idx in (1, 2):
+            pid = f"2407.0000{pid_idx}"
+            ext_rel = f"benchmark/extracted/{pid}.txt"
+            with open(ext_rel, "wb") as f:
+                f.write(raw)
+            qs = []
+            for q_idx in range(1, 9):
+                if pid_idx == 1 and q_idx == 1:
+                    qs.append(q1)
+                elif q_idx >= 7:
+                    qs.append(self._make_q(f"{pid}_q{q_idx:02d}", [], [], answerable=False))
+                else:
+                    qs.append(self._make_q(f"{pid}_q{q_idx:02d}", [filler_span], []))
+            p_rel = f"benchmark/papers/{pid}.json"
+            with open(p_rel, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "paper_id": pid,
+                        "arxiv_id": pid,
+                        "extracted_text_path": ext_rel,
+                        "extracted_text_sha256": sha,
+                        "questions": qs,
+                    },
+                    f,
+                )
+            paths.append(p_rel)
+        return paths
+
+    # 1, 2, 3, 6. Cross-category exact duplicate, partial overlap, containment (both dirs), same-sentence overlap.
+    def test_cross_category_overlaps_rejected(self):
+        s2 = self._span("Second sentence explains scaling by 1/sqrt(dk).")
+        # 1. Exact duplicate
+        errs, _ = validate_files(self._write_pilot_with_q1(self._make_q("q1", [s2], [s2])), pilot=True)
+        self.assertTrue(any("cross-category exact duplicate" in e for e in errs))
+
+        # 2. Partial cross-category overlap
+        p1 = self._span("Second sentence explains scaling")
+        p2 = self._span("explains scaling by 1/sqrt(dk).")
+        errs, _ = validate_files(self._write_pilot_with_q1(self._make_q("q1", [p1], [p2])), pilot=True)
+        self.assertTrue(any("cross-category partial overlap" in e for e in errs))
+
+        # 3a. Supporting contains direct
+        outer = self._span("Second sentence explains scaling by 1/sqrt(dk). Third sentence states 42.1 BLEU.")
+        errs, _ = validate_files(self._write_pilot_with_q1(self._make_q("q1", [s2], [outer])), pilot=True)
+        self.assertTrue(any("cross-category containment" in e for e in errs))
+
+        # 3b. Direct contains supporting
+        errs, _ = validate_files(self._write_pilot_with_q1(self._make_q("q1", [outer], [s2])), pilot=True)
+        self.assertTrue(any("cross-category containment" in e for e in errs))
+
+        # 6. Same-sentence sub-clause overlap
+        sub = self._span("defines SparseAttention")
+        full_s1 = self._span("First sentence defines SparseAttention, and second clause gives window 128.")
+        errs, _ = validate_files(self._write_pilot_with_q1(self._make_q("q1", [sub], [full_s1])), pilot=True)
+        self.assertTrue(any("cross-category containment" in e for e in errs))
+
+    # 4, 5, 7, 12. Adjacent cross/intra-category, multi-sentence quotation, and LF/CRLF parity.
+    def test_adjacent_and_multisource_allowed_across_lf_and_crlf(self):
+        # 4. Adjacent cross-category (end_1 == start_2)
+        part_a = self._span("First sentence defines SparseAttention, ")
+        part_b = self._span("and second clause gives window 128.")
+        self.assertEqual(part_a["end"], part_b["start"])
+        q_adj_cross = self._make_q("q1", [part_b], [part_a])
+        self.assertEqual(validate_files(self._write_pilot_with_q1(q_adj_cross, use_crlf=False), pilot=True)[0], [])
+        self.assertEqual(validate_files(self._write_pilot_with_q1(q_adj_cross, use_crlf=True), pilot=True)[0], [])
+
+        # 5. Adjacent intra-category
+        q_adj_intra = self._make_q("q1", [part_a, part_b], [])
+        self.assertEqual(validate_files(self._write_pilot_with_q1(q_adj_intra), pilot=True)[0], [])
+
+        # 7. Single multi-sentence continuous quotation
+        multi = self._span("Second sentence explains scaling by 1/sqrt(dk). Third sentence states 42.1 BLEU.")
+        q_multi = self._make_q("q1", [multi], [])
+        self.assertEqual(validate_files(self._write_pilot_with_q1(q_multi), pilot=True)[0], [])
+
+    # 8, 9, 10. Intra-category duplicates and partial overlaps rejected.
+    def test_intra_category_duplicates_and_partial_overlaps_rejected(self):
+        s2 = self._span("Second sentence explains scaling by 1/sqrt(dk).")
+        # 8. Duplicate in gold_direct
+        errs, _ = validate_files(self._write_pilot_with_q1(self._make_q("q1", [s2, s2], [])), pilot=True)
+        self.assertTrue(any("intra-category exact duplicate within gold_direct" in e for e in errs))
+
+        # 9. Duplicate in gold_supporting
+        s3 = self._span("Third sentence states 42.1 BLEU.")
+        errs, _ = validate_files(self._write_pilot_with_q1(self._make_q("q1", [s3], [s2, s2])), pilot=True)
+        self.assertTrue(any("intra-category exact duplicate within gold_supporting" in e for e in errs))
+
+        # 10. Intra-category partial overlap
+        p1 = self._span("Second sentence explains scaling")
+        p2 = self._span("explains scaling by 1/sqrt(dk).")
+        errs, _ = validate_files(self._write_pilot_with_q1(self._make_q("q1", [p1, p2], [])), pilot=True)
+        self.assertTrue(any("intra-category partial overlap within gold_direct" in e for e in errs))
+
+    # 11. Synthetic diagnostic: character-disjoint adjacent spans within one sentence pass validator
+    #     but map to the same sentence unit under overlap-based sentence mapping.
+    def test_diagnostic_adjacent_intrasentence_spans_collide_at_sentence_unit_level(self):
+        full_sentence = self._span("First sentence defines SparseAttention, and second clause gives window 128.")
+        left_half = self._span("First sentence defines SparseAttention, ")
+        right_half = self._span("and second clause gives window 128.")
+        self.assertEqual(left_half["end"], right_half["start"])
+        self.assertEqual(check_span_overlaps([right_half], [left_half]), [])
+
+        # Both character-disjoint spans overlap the same sentence interval [full_sentence.start, full_sentence.end)
+        sent_start, sent_end = full_sentence["start"], full_sentence["end"]
+        direct_hits_sentence = not (right_half["end"] <= sent_start or right_half["start"] >= sent_end)
+        supporting_hits_sentence = not (left_half["end"] <= sent_start or left_half["start"] >= sent_end)
+        self.assertTrue(direct_hits_sentence and supporting_hits_sentence)
 
 
 if __name__ == "__main__":
