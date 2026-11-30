@@ -57,7 +57,6 @@ REQUIRED_QUESTION_KEYS = {
     "expected_answer",
     "answerable",
     "annotated_at",
-    "annotator_notes",
 }
 
 MIN_PAPERS = 5
@@ -312,6 +311,9 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
                 errors.append(f"{q_loc}: duplicate question id '{qid}'")
             seen_qids.add(qid)
             total_questions += 1
+
+            if "annotator_notes" in q and not isinstance(q["annotator_notes"], str):
+                errors.append(f"{q_loc} ({qid}): 'annotator_notes' must be a string")
 
             qtype = q["type"]
             if qtype not in ALLOWED_TYPES:

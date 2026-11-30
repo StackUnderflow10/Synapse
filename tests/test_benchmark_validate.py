@@ -886,5 +886,98 @@ class TestAnnotateHelperWorkflow(unittest.TestCase):
         self.assertEqual(updated["extracted_text_sha256"], compute_canonical_sha256(read_canonical_text(out_path)))
 
 
+class TestOptionalAnnotatorNotes(unittest.TestCase):
+    def setUp(self):
+        self._orig_cwd = os.getcwd()
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.root = self._tmpdir.name
+        os.chdir(self.root)
+        os.makedirs("benchmark/papers", exist_ok=True)
+        os.makedirs("benchmark/extracted", exist_ok=True)
+        self.sample_text = (
+            "Section: abstract | Page: 1\n"
+            "We propose SparseAttention for long-context modeling."
+        )
+
+    def tearDown(self):
+        os.chdir(self._orig_cwd)
+        self._tmpdir.cleanup()
+
+    def _make_q(self, qid: str, answerable: bool = True, **extra) -> dict:
+        quote = "We propose SparseAttention for long-context modeling."
+        s = self.sample_text.index(quote)
+        q = {
+            "id": qid,
+            "question": f"Question {qid}?",
+            "type": "definition" if answerable else "unanswerable",
+            "gold_direct": [{"quote": quote, "start": s, "end": s + len(quote)}] if answerable else [],
+            "gold_supporting": [],
+            "expected_answer": "Ans." if answerable else "Not stated.",
+            "answerable": answerable,
+            "annotated_at": "2026-11-01T10:00:00+00:00",
+        }
+        q.update(extra)
+        return q
+
+    def _write_papers(self, n_papers: int, q1_override: dict | None = None) -> list[str]:
+        paths = []
+        sha = compute_canonical_sha256(self.sample_text)
+        unans_left = 4
+        for p_idx in range(1, n_papers + 1):
+            pid = f"2405.0000{p_idx}"
+            ext_rel = f"benchmark/extracted/{pid}.txt"
+            write_canonical_text(ext_rel, self.sample_text)
+            qs = []
+            for q_idx in range(1, 9):
+                if p_idx == 1 and q_idx == 1 and q1_override is not None:
+                    qs.append(q1_override)
+                elif unans_left > 0 and q_idx >= 7:
+                    qs.append(self._make_q(f"{pid}_q{q_idx:02d}", answerable=False))
+                    unans_left -= 1
+                else:
+                    qs.append(self._make_q(f"{pid}_q{q_idx:02d}", answerable=True))
+            p_rel = f"benchmark/papers/{pid}.json"
+            with open(p_rel, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "paper_id": pid,
+                        "arxiv_id": pid,
+                        "extracted_text_path": ext_rel,
+                        "extracted_text_sha256": sha,
+                        "questions": qs,
+                    },
+                    f,
+                )
+            paths.append(p_rel)
+        return paths
+
+    def test_missing_annotator_notes_passes_pilot_and_full(self):
+        errors_p, _ = validate_files(self._write_papers(2), pilot=True)
+        self.assertEqual(errors_p, [])
+        errors_f, _ = validate_files(self._write_papers(5), pilot=False)
+        self.assertEqual(errors_f, [])
+
+    def test_valid_annotator_notes_passes_pilot_and_full(self):
+        q_note = self._make_q("2405.00001_q01", annotator_notes="Explicit definition in abstract.")
+        self.assertEqual(validate_files(self._write_papers(2, q1_override=q_note), pilot=True)[0], [])
+        self.assertEqual(validate_files(self._write_papers(5, q1_override=q_note), pilot=False)[0], [])
+
+    def test_invalid_annotator_notes_type_rejected_in_pilot_and_full(self):
+        for bad_val in (None, 123, ["note"], {"k": "v"}):
+            q_bad = self._make_q("2405.00001_q01", annotator_notes=bad_val)
+            errors_p, _ = validate_files(self._write_papers(2, q1_override=q_bad), pilot=True)
+            self.assertTrue(any("'annotator_notes' must be a string" in e for e in errors_p))
+            errors_f, _ = validate_files(self._write_papers(5, q1_override=q_bad), pilot=False)
+            self.assertTrue(any("'annotator_notes' must be a string" in e for e in errors_f))
+
+    def test_other_required_question_fields_still_enforced(self):
+        q_missing = self._make_q("2405.00001_q01")
+        del q_missing["expected_answer"]
+        errors_p, _ = validate_files(self._write_papers(2, q1_override=q_missing), pilot=True)
+        self.assertTrue(any("missing keys ['expected_answer']" in e for e in errors_p))
+        errors_f, _ = validate_files(self._write_papers(5, q1_override=q_missing), pilot=False)
+        self.assertTrue(any("missing keys ['expected_answer']" in e for e in errors_f))
+
+
 if __name__ == "__main__":
     unittest.main()
