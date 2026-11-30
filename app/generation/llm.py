@@ -12,6 +12,7 @@ class LLMService:
         "top_p": 0.9,
         "num_predict": 512,
         "repeat_penalty": 1.1,
+        "seed": 42,
     }
 
     def __init__(
