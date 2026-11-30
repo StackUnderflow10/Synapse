@@ -12,6 +12,12 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from benchmark.text_integrity import (
+    compute_canonical_sha256,
+    is_valid_sha256_hex,
+    read_canonical_text,
+)
+
 ALLOWED_TYPES = {
     "definition",
     "numeric_fact",
@@ -170,6 +176,7 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
     errors: list[str] = []
     warnings: list[str] = []
     git_audit: list[dict] = []
+    text_integrity: list[dict] = []
     seen_qids: set[str] = set()
     seen_papers: set[str] = set()
     type_counts: dict[str, int] = {t: 0 for t in sorted(ALLOWED_TYPES)}
@@ -254,8 +261,35 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
             errors.append(f"{jp}: extracted_text_path '{ext_path}' does not exist")
             continue
 
-        with open(ext_path, encoding="utf-8") as f:
-            ext_text = f.read()
+        ext_text = read_canonical_text(ext_path)
+        computed_sha256 = compute_canonical_sha256(ext_text)
+        expected_sha256 = data.get("extracted_text_sha256")
+        if expected_sha256 is None:
+            ti_status = "missing"
+            if pilot:
+                warnings.append(f"{jp}: missing extracted_text_sha256 (allowed in pilot mode).")
+            else:
+                errors.append(f"{jp}: missing required field 'extracted_text_sha256'.")
+        elif not is_valid_sha256_hex(expected_sha256):
+            ti_status = "invalid_format"
+            errors.append(
+                f"{jp}: extracted_text_sha256 must be exactly 64 lowercase hexadecimal characters."
+            )
+        elif expected_sha256 != computed_sha256:
+            ti_status = "mismatch"
+            errors.append(
+                f"{jp}: extracted_text_sha256 mismatch (expected {expected_sha256}, computed {computed_sha256})."
+            )
+        else:
+            ti_status = "matched"
+
+        text_integrity.append({
+            "path": jp,
+            "extracted_text_path": ext_path,
+            "computed_sha256": computed_sha256,
+            "expected_sha256": expected_sha256,
+            "status": ti_status,
+        })
 
         questions = data["questions"]
         if not isinstance(questions, list):
@@ -350,6 +384,7 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
         "retrieval_outputs_checked": [p for p, _ in retrieval_files],
         "warnings": warnings,
         "git_audit": git_audit,
+        "text_integrity": text_integrity,
     }
     return errors, summary
 

@@ -15,6 +15,11 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from app.ingestion.chunker import PaperChunker
 from app.ingestion.pdf_parser import PDFParser
 from app.ingestion.section_parser import SectionParser
+from benchmark.text_integrity import (
+    compute_canonical_sha256,
+    read_canonical_text,
+    write_canonical_text,
+)
 
 
 def extract_pipeline_text(pdf_path: str) -> str:
@@ -32,17 +37,35 @@ def extract_pipeline_text(pdf_path: str) -> str:
     return "\n\n".join(blocks)
 
 
-def cmd_extract(pdf_path: str, out_path: str) -> None:
+def cmd_extract(pdf_path: str, out_path: str, paper_json: str | None = None) -> None:
     text = extract_pipeline_text(pdf_path)
-    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"Wrote {len(text)} chars to {out_path}")
+    canonical = write_canonical_text(out_path, text)
+    digest = compute_canonical_sha256(canonical)
+    print(f"Wrote {len(canonical)} chars to {out_path} (sha256={digest})")
+
+    if paper_json:
+        if os.path.isfile(paper_json):
+            with open(paper_json, encoding="utf-8") as f:
+                data = json.load(f)
+            data["extracted_text_sha256"] = digest
+            data.setdefault("extracted_text_path", out_path)
+        else:
+            stem = os.path.splitext(os.path.basename(pdf_path))[0]
+            data = {
+                "paper_id": stem,
+                "arxiv_id": stem,
+                "extracted_text_path": out_path,
+                "extracted_text_sha256": digest,
+                "questions": [],
+            }
+            os.makedirs(os.path.dirname(paper_json) or ".", exist_ok=True)
+        with open(paper_json, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+        print(f"Updated {paper_json} with extracted_text_sha256={digest}")
 
 
 def cmd_show(text_path: str, start: int, end: int | None) -> None:
-    with open(text_path, encoding="utf-8") as f:
-        text = f.read()
+    text = read_canonical_text(text_path)
     end = len(text) if end is None else min(end, len(text))
     pos = max(0, start)
     while pos < end:
@@ -55,8 +78,7 @@ def cmd_show(text_path: str, start: int, end: int | None) -> None:
 
 
 def cmd_find(text_path: str, quote: str) -> None:
-    with open(text_path, encoding="utf-8") as f:
-        text = f.read()
+    text = read_canonical_text(text_path)
     matches = []
     pos = 0
     while True:
@@ -78,6 +100,7 @@ def main():
     p_ext = sub.add_parser("extract", help="Extract pipeline text from a PDF.")
     p_ext.add_argument("pdf_path")
     p_ext.add_argument("out_path")
+    p_ext.add_argument("--paper-json", default=None, help="Optional paper JSON path to populate extracted_text_sha256.")
 
     p_show = sub.add_parser("show", help="Print extracted text with [start:end] char offsets.")
     p_show.add_argument("text_path")
@@ -90,7 +113,7 @@ def main():
 
     args = parser.parse_args()
     if args.cmd == "extract":
-        cmd_extract(args.pdf_path, args.out_path)
+        cmd_extract(args.pdf_path, args.out_path, paper_json=args.paper_json)
     elif args.cmd == "show":
         cmd_show(args.text_path, args.start, args.end)
     elif args.cmd == "find":

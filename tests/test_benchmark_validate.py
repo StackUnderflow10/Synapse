@@ -9,6 +9,12 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
+from benchmark.annotate_helper import cmd_extract, cmd_find, cmd_show, extract_pipeline_text
+from benchmark.text_integrity import (
+    compute_canonical_sha256,
+    read_canonical_text,
+    write_canonical_text,
+)
 from benchmark.validate import validate_files, main as validate_main
 
 
@@ -75,6 +81,7 @@ class TestBenchmarkValidate(unittest.TestCase):
             "paper_id": paper_id,
             "arxiv_id": paper_id,
             "extracted_text_path": ext_rel_path,
+            "extracted_text_sha256": compute_canonical_sha256(self.sample_text),
             "questions": questions,
         }
         with open(paper_path, "w", encoding="utf-8") as f:
@@ -348,7 +355,16 @@ class TestBenchmarkGitAudit(unittest.TestCase):
         ]
         p_rel = f"benchmark/papers/{paper_id}.json"
         with open(p_rel, "w", encoding="utf-8") as f:
-            json.dump({"paper_id": paper_id, "arxiv_id": paper_id, "extracted_text_path": ext_rel, "questions": qs}, f)
+            json.dump(
+                {
+                    "paper_id": paper_id,
+                    "arxiv_id": paper_id,
+                    "extracted_text_path": ext_rel,
+                    "extracted_text_sha256": compute_canonical_sha256(self.sample_text),
+                    "questions": qs,
+                },
+                f,
+            )
         return p_rel, ext_rel
 
     def _write_retrieval_output(self, iso_date: str) -> str:
@@ -516,6 +532,276 @@ class TestBenchmarkGitAudit(unittest.TestCase):
             self._write_retrieval_output("2026-11-15T10:00:00+00:00")
             errors, _ = validate_files([p_out, p2], pilot=False)
             self.assertTrue(any("outside Git repository" in e for e in errors))
+
+
+class TestBenchmarkTextIntegrity(unittest.TestCase):
+    def setUp(self):
+        self._orig_cwd = os.getcwd()
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.root = self._tmpdir.name
+        os.chdir(self.root)
+        os.makedirs("benchmark/papers", exist_ok=True)
+        os.makedirs("benchmark/extracted", exist_ok=True)
+        self.sample_text = (
+            "Section: abstract | Page: 1\n"
+            "We propose SparseAttention for long-context modeling.\n\n"
+            "Section: methods | Page: 2\n"
+            "The model uses block-sparse kernels with window size 128."
+        )
+
+    def tearDown(self):
+        os.chdir(self._orig_cwd)
+        self._tmpdir.cleanup()
+
+    def _make_q(self, qid: str, answerable: bool = True) -> dict:
+        quote = "We propose SparseAttention for long-context modeling."
+        s = self.sample_text.index(quote)
+        return {
+            "id": qid,
+            "question": f"Question {qid}?",
+            "type": "definition" if answerable else "unanswerable",
+            "gold_direct": [{"quote": quote, "start": s, "end": s + len(quote)}] if answerable else [],
+            "gold_supporting": [],
+            "expected_answer": "Ans." if answerable else "Not stated.",
+            "answerable": answerable,
+            "annotated_at": "2026-11-01T10:00:00+00:00",
+            "annotator_notes": "",
+        }
+
+    def _write_paper(
+        self,
+        paper_id: str,
+        n_qs: int,
+        n_unans: int,
+        raw_bytes: bytes | None = None,
+        sha_override: str | None = "__AUTO__",
+    ) -> str:
+        ext_rel = f"benchmark/extracted/{paper_id}.txt"
+        if raw_bytes is not None:
+            with open(ext_rel, "wb") as f:
+                f.write(raw_bytes)
+        else:
+            write_canonical_text(ext_rel, self.sample_text)
+
+        qs = [self._make_q(f"{paper_id}_q{i:02d}", answerable=(i > n_unans)) for i in range(1, n_qs + 1)]
+        payload = {
+            "paper_id": paper_id,
+            "arxiv_id": paper_id,
+            "extracted_text_path": ext_rel,
+            "questions": qs,
+        }
+        if sha_override == "__AUTO__":
+            payload["extracted_text_sha256"] = compute_canonical_sha256(self.sample_text)
+        elif sha_override is not None:
+            payload["extracted_text_sha256"] = sha_override
+
+        p_rel = f"benchmark/papers/{paper_id}.json"
+        with open(p_rel, "w", encoding="utf-8") as f:
+            json.dump(payload, f)
+        return p_rel
+
+    def _build_pilot(self, **kwargs) -> list[str]:
+        return [
+            self._write_paper("2403.00001", 8, 2, **kwargs),
+            self._write_paper("2403.00002", 8, 2),
+        ]
+
+    def _build_full(self, **kwargs) -> list[str]:
+        return [
+            self._write_paper(f"2403.0000{i}", 8, 1 if i <= 4 else 0, **(kwargs if i == 1 else {}))
+            for i in range(1, 6)
+        ]
+
+    # 1. Correct hash passes in pilot and full modes.
+    def test_correct_hash_passes_pilot_and_full(self):
+        errors_p, sum_p = validate_files(self._build_pilot(), pilot=True)
+        self.assertEqual(errors_p, [])
+        self.assertTrue(all(t["status"] == "matched" for t in sum_p["text_integrity"]))
+
+        errors_f, sum_f = validate_files(self._build_full(), pilot=False)
+        self.assertEqual(errors_f, [])
+        self.assertTrue(all(t["status"] == "matched" for t in sum_f["text_integrity"]))
+
+    # 2 & 3. Missing hash warns in pilot mode and fails in full mode.
+    def test_missing_hash_warns_in_pilot_fails_in_full(self):
+        errors_p, sum_p = validate_files(self._build_pilot(sha_override=None), pilot=True)
+        self.assertEqual(errors_p, [])
+        self.assertTrue(any("missing extracted_text_sha256" in w for w in sum_p["warnings"]))
+        self.assertEqual(sum_p["text_integrity"][0]["status"], "missing")
+
+        errors_f, sum_f = validate_files(self._build_full(sha_override=None), pilot=False)
+        self.assertTrue(any("missing required field 'extracted_text_sha256'" in e for e in errors_f))
+        self.assertEqual(sum_f["text_integrity"][0]["status"], "missing")
+
+    # 4. Invalid hash format fails in both modes.
+    def test_invalid_hash_format_fails_both_modes(self):
+        for bad_hash in ("not-a-hex-digest", "A" * 64, "0" * 63):
+            errors_p, _ = validate_files(self._build_pilot(sha_override=bad_hash), pilot=True)
+            self.assertTrue(any("64 lowercase hexadecimal" in e for e in errors_p))
+            errors_f, _ = validate_files(self._build_full(sha_override=bad_hash), pilot=False)
+            self.assertTrue(any("64 lowercase hexadecimal" in e for e in errors_f))
+
+    # 5. Modified extracted text causes hash mismatch in both modes.
+    def test_modified_extracted_text_mismatch_both_modes(self):
+        modified_bytes = (self.sample_text + " ").encode("utf-8")
+        errors_p, sum_p = validate_files(self._build_pilot(raw_bytes=modified_bytes), pilot=True)
+        self.assertTrue(any("extracted_text_sha256 mismatch" in e for e in errors_p))
+        self.assertEqual(sum_p["text_integrity"][0]["status"], "mismatch")
+
+        errors_f, sum_f = validate_files(self._build_full(raw_bytes=modified_bytes), pilot=False)
+        self.assertTrue(any("extracted_text_sha256 mismatch" in e for e in errors_f))
+        self.assertEqual(sum_f["text_integrity"][0]["status"], "mismatch")
+
+    # 6 & 7. LF and CRLF produce identical canonical hashes and identical character offsets.
+    def test_lf_and_crlf_identical_hash_and_offsets(self):
+        crlf_bytes = self.sample_text.replace("\n", "\r\n").encode("utf-8")
+        lf_bytes = self.sample_text.encode("utf-8")
+        self.assertNotEqual(crlf_bytes, lf_bytes)
+
+        paths = [
+            self._write_paper("2403.00001", 8, 2, raw_bytes=crlf_bytes),
+            self._write_paper("2403.00002", 8, 2, raw_bytes=lf_bytes),
+        ]
+        errors, summary = validate_files(paths, pilot=True)
+        self.assertEqual(errors, [])
+        h1 = summary["text_integrity"][0]["computed_sha256"]
+        h2 = summary["text_integrity"][1]["computed_sha256"]
+        self.assertEqual(h1, h2)
+        self.assertEqual(read_canonical_text("benchmark/extracted/2403.00001.txt"), read_canonical_text("benchmark/extracted/2403.00002.txt"))
+
+    # 8 & 9. Headers, separators, whitespace, and punctuation all affect the hash.
+    def test_headers_separators_whitespace_punctuation_affect_hash(self):
+        base = compute_canonical_sha256(self.sample_text)
+        diff_header = compute_canonical_sha256(self.sample_text.replace("Page: 1", "Page: 2"))
+        diff_sep = compute_canonical_sha256(self.sample_text.replace("\n\n", "\n"))
+        diff_ws = compute_canonical_sha256(self.sample_text.replace("long-context", "long- context"))
+        diff_punct = compute_canonical_sha256(self.sample_text.replace("128.", "128"))
+        self.assertEqual(len({base, diff_header, diff_sep, diff_ws, diff_punct}), 5)
+
+
+class TestAnnotateHelperWorkflow(unittest.TestCase):
+    def setUp(self):
+        self._orig_cwd = os.getcwd()
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.root = self._tmpdir.name
+        os.chdir(self.root)
+        os.makedirs("benchmark/papers", exist_ok=True)
+        os.makedirs("benchmark/extracted", exist_ok=True)
+
+    def tearDown(self):
+        os.chdir(self._orig_cwd)
+        self._tmpdir.cleanup()
+
+    def _create_temp_pdf(self, pdf_path: str) -> None:
+        import pymupdf
+
+        doc = pymupdf.open()
+        p1 = doc.new_page()
+        p1.insert_text((72, 72), "1 Introduction", fontsize=14)
+        p1.insert_text((72, 100), "We introduce TestModel for dense retrieval.", fontsize=11)
+        p2 = doc.new_page()
+        p2.insert_text((72, 72), "2 Methods", fontsize=14)
+        p2.insert_text((72, 100), "TestModel uses 12 layers and achieves 42.1 BLEU.", fontsize=11)
+        doc.save(pdf_path)
+        doc.close()
+
+    def test_cmd_extract_lf_only_and_hash_matches_validator(self):
+        pdf_path = os.path.join(self.root, "2404.00001.pdf")
+        out_path = "benchmark/extracted/2404.00001.txt"
+        paper_json = "benchmark/papers/2404.00001.json"
+        self._create_temp_pdf(pdf_path)
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cmd_extract(pdf_path, out_path, paper_json=paper_json)
+
+        with open(out_path, "rb") as f:
+            raw = f.read()
+        self.assertNotIn(b"\r\n", raw)
+        self.assertNotIn(b"\r", raw)
+        self.assertIn(b"\n", raw)
+
+        with open(paper_json, encoding="utf-8") as f:
+            pdata = json.load(f)
+        self.assertEqual(pdata["extracted_text_path"], out_path)
+        self.assertRegex(pdata["extracted_text_sha256"], r"^[0-9a-f]{64}$")
+
+        # Validate hash independently via validate_files
+        _, summary = validate_files([paper_json], pilot=True)
+        self.assertEqual(summary["text_integrity"][0]["computed_sha256"], pdata["extracted_text_sha256"])
+        self.assertEqual(summary["text_integrity"][0]["status"], "matched")
+
+    def test_paper_json_preserves_existing_metadata_and_gold_annotations(self):
+        pdf_path = os.path.join(self.root, "2404.00002.pdf")
+        out_path = "benchmark/extracted/2404.00002.txt"
+        paper_json = "benchmark/papers/2404.00002.json"
+        self._create_temp_pdf(pdf_path)
+
+        extracted = extract_pipeline_text(pdf_path)
+        quote = "TestModel uses 12 layers and achieves 42.1 BLEU."
+        start = extracted.index(quote)
+        existing_payload = {
+            "paper_id": "custom_paper_id",
+            "arxiv_id": "2404.00002",
+            "custom_note": "preserve me",
+            "extracted_text_path": out_path,
+            "questions": [
+                {
+                    "id": "custom_q01",
+                    "question": "How many layers does TestModel use?",
+                    "type": "numeric_fact",
+                    "gold_direct": [{"quote": quote, "start": start, "end": start + len(quote)}],
+                    "gold_supporting": [],
+                    "expected_answer": "12 layers.",
+                    "answerable": True,
+                    "annotated_at": "2026-11-01T10:00:00+00:00",
+                    "annotator_notes": "keep untouched",
+                }
+            ],
+        }
+        with open(paper_json, "w", encoding="utf-8") as f:
+            json.dump(existing_payload, f)
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            cmd_extract(pdf_path, out_path, paper_json=paper_json)
+
+        with open(paper_json, encoding="utf-8") as f:
+            updated = json.load(f)
+        self.assertEqual(updated["paper_id"], "custom_paper_id")
+        self.assertEqual(updated["custom_note"], "preserve me")
+        self.assertEqual(updated["questions"], existing_payload["questions"])
+        self.assertEqual(updated["extracted_text_sha256"], compute_canonical_sha256(extracted))
+
+    def test_cmd_show_and_cmd_find_consistent_with_canonical_offsets(self):
+        pdf_path = os.path.join(self.root, "2404.00003.pdf")
+        out_path = "benchmark/extracted/2404.00003.txt"
+        self._create_temp_pdf(pdf_path)
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            cmd_extract(pdf_path, out_path)
+
+        quote = "We introduce TestModel for dense retrieval."
+        find_buf = io.StringIO()
+        with contextlib.redirect_stdout(find_buf):
+            cmd_find(out_path, quote)
+        matches = json.loads(find_buf.getvalue())
+        self.assertEqual(len(matches), 1)
+        m = matches[0]
+        canonical = read_canonical_text(out_path)
+        self.assertEqual(canonical[m["start"]:m["end"]], quote)
+
+        show_buf = io.StringIO()
+        with contextlib.redirect_stdout(show_buf):
+            cmd_show(out_path, 0, None)
+        self.assertIn(f"[{m['start']}:", show_buf.getvalue())
+        self.assertIn(quote, show_buf.getvalue())
+
+    def test_write_canonical_text_preserves_internal_whitespace_and_punctuation(self):
+        raw_text = "Section: abstract | Page: 1\r\nDouble  space, and trailing space.  \r\n"
+        out_path = "benchmark/extracted/ws_check.txt"
+        written = write_canonical_text(out_path, raw_text)
+        self.assertEqual(written, "Section: abstract | Page: 1\nDouble  space, and trailing space.  \n")
+        self.assertEqual(read_canonical_text(out_path), written)
 
 
 if __name__ == "__main__":

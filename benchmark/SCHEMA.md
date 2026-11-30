@@ -9,7 +9,8 @@ One JSON file per held-out paper (e.g. `benchmark/papers/<arxiv_id>.json`).
 | :--- | :--- | :--- |
 | `paper_id` | `str` | Canonical paper identifier (e.g., `"2005.11401"`). Must NOT be `"1706.03762"`. |
 | `arxiv_id` | `str` | arXiv identifier (e.g., `"2005.11401"`). |
-| `extracted_text_path` | `str` | Workspace-relative path to the exact UTF-8 text extracted via `PDFParser` → `SectionParser` → `PaperChunker.clean_extraction_noise` (e.g., `"benchmark/extracted/2005.11401.txt"`). |
+| `extracted_text_path` | `str` | Workspace-relative path to the exact UTF-8 LF text extracted via `PDFParser` → `SectionParser` → `PaperChunker.clean_extraction_noise` (e.g., `"benchmark/extracted/2005.11401.txt"`). |
+| `extracted_text_sha256` | `str` | 64-char lowercase SHA-256 hex digest of the canonical LF-normalized UTF-8 extracted text (required in full mode; warning if missing in `--pilot`). |
 | `questions` | `list[Question]` | List of annotated questions for this paper. |
 
 ## `Question` Object
@@ -33,6 +34,12 @@ One JSON file per held-out paper (e.g. `benchmark/papers/<arxiv_id>.json`).
 | `quote` | `str` | Exact substring of `extracted_text_path`. |
 | `start` | `int` | 0-based inclusive start character offset in `extracted_text_path`. |
 | `end` | `int` | 0-based exclusive end character offset (`text[start:end] == quote`). |
+
+## Extracted Text Canonicalization & SHA-256 Integrity
+- `extracted_text_sha256` is the SHA-256 hex digest (`^[0-9a-f]{64}$`) of the canonical extracted text encoded as UTF-8.
+- **Canonicalization:** `CRLF` (`\r\n`) and lone `CR` (`\r`) are normalized to `LF` (`\n`) with **no other text transformations** (all spaces, punctuation, section/page headers, and separators are preserved verbatim).
+- Gold `start`/`end` character offsets index this canonical LF-normalized text, so newline-only representation changes (`LF` vs. `CRLF` on Windows) do not change `extracted_text_sha256` or character offsets.
+- **Validation behavior:** A missing `extracted_text_sha256` emits a warning in `--pilot` mode and an error in full mode; an invalid hex format or hash mismatch is an error in **both** modes.
 
 ## Corpus Minimums (`docs/review/05_frozen_preregistration.md`)
 
