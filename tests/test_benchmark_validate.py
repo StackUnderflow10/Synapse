@@ -15,7 +15,7 @@ from benchmark.text_integrity import (
     read_canonical_text,
     write_canonical_text,
 )
-from benchmark.validate import validate_files, main as validate_main
+from benchmark.validate import find_structural_spans, validate_files, main as validate_main
 
 
 class TestBenchmarkValidate(unittest.TestCase):
@@ -977,6 +977,126 @@ class TestOptionalAnnotatorNotes(unittest.TestCase):
         self.assertTrue(any("missing keys ['expected_answer']" in e for e in errors_p))
         errors_f, _ = validate_files(self._write_papers(5, q1_override=q_missing), pilot=False)
         self.assertTrue(any("missing keys ['expected_answer']" in e for e in errors_f))
+
+
+class TestStructuralBoundaryValidation(unittest.TestCase):
+    def setUp(self):
+        self._orig_cwd = os.getcwd()
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.root = self._tmpdir.name
+        os.chdir(self.root)
+        os.makedirs("benchmark/papers", exist_ok=True)
+        os.makedirs("benchmark/extracted", exist_ok=True)
+        self.doc_text = (
+            "Section: introduction | Page: 1\n"
+            "First paragraph introduces SparseAttention.\n\n"
+            "Second paragraph notes: Section: 3.1 explains the kernel.\n\n"
+            "Section: methods | Page: 2\n"
+            "The model uses 12 layers."
+        )
+
+    def tearDown(self):
+        os.chdir(self._orig_cwd)
+        self._tmpdir.cleanup()
+
+    def _make_q(self, qid: str, quote: str | None = None, field: str = "gold_direct", answerable: bool = True) -> dict:
+        if not answerable:
+            gd, gs = [], []
+        else:
+            assert quote is not None
+            s = self.doc_text.index(quote)
+            span = {"quote": quote, "start": s, "end": s + len(quote)}
+            if field == "gold_direct":
+                gd, gs = [span], []
+            else:
+                prose = "The model uses 12 layers."
+                ps = self.doc_text.index(prose)
+                gd = [{"quote": prose, "start": ps, "end": ps + len(prose)}]
+                gs = [span]
+        return {
+            "id": qid,
+            "question": f"Question {qid}?",
+            "type": "definition" if answerable else "unanswerable",
+            "gold_direct": gd,
+            "gold_supporting": gs,
+            "expected_answer": "Ans." if answerable else "Not stated.",
+            "answerable": answerable,
+            "annotated_at": "2026-11-01T10:00:00+00:00",
+        }
+
+    def _write_pilot_with_q1(self, q1: dict, use_crlf: bool = False) -> list[str]:
+        raw = (self.doc_text.replace("\n", "\r\n") if use_crlf else self.doc_text).encode("utf-8")
+        sha = compute_canonical_sha256(self.doc_text)
+        paths = []
+        for pid_idx in (1, 2):
+            pid = f"2406.0000{pid_idx}"
+            ext_rel = f"benchmark/extracted/{pid}.txt"
+            with open(ext_rel, "wb") as f:
+                f.write(raw)
+            qs = []
+            for q_idx in range(1, 9):
+                if pid_idx == 1 and q_idx == 1:
+                    qs.append(q1)
+                elif q_idx >= 7:
+                    qs.append(self._make_q(f"{pid}_q{q_idx:02d}", answerable=False))
+                else:
+                    qs.append(self._make_q(f"{pid}_q{q_idx:02d}", quote="The model uses 12 layers."))
+            p_rel = f"benchmark/papers/{pid}.json"
+            with open(p_rel, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "paper_id": pid,
+                        "arxiv_id": pid,
+                        "extracted_text_path": ext_rel,
+                        "extracted_text_sha256": sha,
+                        "questions": qs,
+                    },
+                    f,
+                )
+            paths.append(p_rel)
+        return paths
+
+    # 5 & 6. Header/separator offsets exact; "Section:" in prose ignored.
+    def test_structural_span_detection_and_prose_section_word(self):
+        headers, seps = find_structural_spans(self.doc_text)
+        self.assertEqual(len(headers), 2)
+        self.assertEqual(self.doc_text[headers[0][0]:headers[0][1]], "Section: introduction | Page: 1\n")
+        self.assertEqual(self.doc_text[headers[1][0]:headers[1][1]], "Section: methods | Page: 2\n")
+        self.assertEqual(len(seps), 1)
+        self.assertEqual(self.doc_text[seps[0][0]:seps[0][1]], "\n\n")
+        self.assertEqual(seps[0][1], headers[1][0])
+
+        # "Section: 3.1" inside prose passes
+        q1 = self._make_q("2406.00001_q01", quote="Second paragraph notes: Section: 3.1 explains the kernel.")
+        errors, _ = validate_files(self._write_pilot_with_q1(q1), pilot=True)
+        self.assertEqual(errors, [])
+
+    # 1, 4 & 7. Prose and intra-block paragraph break pass across LF and CRLF.
+    def test_prose_and_intrablock_paragraph_pass_across_lf_and_crlf(self):
+        para_quote = "First paragraph introduces SparseAttention.\n\nSecond paragraph notes: Section: 3.1 explains the kernel."
+        q1 = self._make_q("2406.00001_q01", quote=para_quote)
+        self.assertEqual(validate_files(self._write_pilot_with_q1(q1, use_crlf=False), pilot=True)[0], [])
+        self.assertEqual(validate_files(self._write_pilot_with_q1(q1, use_crlf=True), pilot=True)[0], [])
+
+    # 2, 3 & 8. Header overlap, inter-block separator span, and whitespace-only rejected in BOTH gold_direct and gold_supporting.
+    def test_header_separator_and_empty_rejected_in_direct_and_supporting(self):
+        header_overlap = "Page: 1\nFirst paragraph introduces SparseAttention."
+        sep_cross = "Second paragraph notes: Section: 3.1 explains the kernel.\n\nSection: methods | Page: 2\nThe model"
+        sep_only = "\n\n"
+
+        for field in ("gold_direct", "gold_supporting"):
+            q_hdr = self._make_q("2406.00001_q01", quote=header_overlap, field=field)
+            errs_hdr, _ = validate_files(self._write_pilot_with_q1(q_hdr), pilot=True)
+            self.assertTrue(any("overlaps structural section/page header" in e for e in errs_hdr))
+
+            q_cross = self._make_q("2406.00001_q01", quote=sep_cross, field=field)
+            errs_cross, _ = validate_files(self._write_pilot_with_q1(q_cross), pilot=True)
+            self.assertTrue(any("overlaps structural section/page header" in e or "overlaps inter-block separator" in e for e in errs_cross))
+
+            # Whitespace-only quote (inside prose double-newline)
+            q_ws = self._make_q("2406.00001_q01", quote=sep_only, field=field)
+            errs_ws, _ = validate_files(self._write_pilot_with_q1(q_ws), pilot=True)
+            self.assertTrue(any("empty or whitespace-only" in e for e in errs_ws))
 
 
 if __name__ == "__main__":

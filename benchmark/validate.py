@@ -7,6 +7,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -65,6 +66,24 @@ MIN_UNANSWERABLE = 4
 PILOT_MIN_PAPERS = 2
 PILOT_MIN_TOTAL_QUESTIONS = 16
 DEV_PAPER_ID = "1706.03762"
+BLOCK_HEADER_RE = re.compile(r"Section: [a-z0-9_]+ \| Page: [1-9]\d*\n")
+
+
+def find_structural_spans(ext_text: str) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+    """
+    Identify actual generated section/page header spans ('Section: ... | Page: N\\n')
+    and inter-block '\\n\\n' separator spans in canonical LF extracted text.
+    """
+    header_spans: list[tuple[int, int]] = []
+    separator_spans: list[tuple[int, int]] = []
+    for m in BLOCK_HEADER_RE.finditer(ext_text):
+        pos = m.start()
+        if pos == 0:
+            header_spans.append((m.start(), m.end()))
+        elif pos >= 2 and ext_text[pos - 2 : pos] == "\n\n":
+            separator_spans.append((pos - 2, pos))
+            header_spans.append((m.start(), m.end()))
+    return header_spans, separator_spans
 
 
 def _scan_forbidden_keys(obj, path: str, errors: list[str]) -> None:
@@ -261,6 +280,7 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
             continue
 
         ext_text = read_canonical_text(ext_path)
+        header_spans, separator_spans = find_structural_spans(ext_text)
         computed_sha256 = compute_canonical_sha256(ext_text)
         expected_sha256 = data.get("extracted_text_sha256")
         if expected_sha256 is None:
@@ -354,6 +374,19 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
                     actual = ext_text[start:end]
                     if actual != quote:
                         errors.append(f"{q_loc} ({qid}).{field}[{s_idx}]: text[{start}:{end}] does not match quote exactly")
+                        continue
+                    if not quote.strip():
+                        errors.append(f"{q_loc} ({qid}).{field}[{s_idx}]: quote must not be empty or whitespace-only")
+                        continue
+                    if any(not (end <= hs or start >= he) for hs, he in header_spans):
+                        errors.append(
+                            f"{q_loc} ({qid}).{field}[{s_idx}]: span [{start}:{end}] overlaps structural section/page header"
+                        )
+                        continue
+                    if any(not (end <= ss or start >= se) for ss, se in separator_spans):
+                        errors.append(
+                            f"{q_loc} ({qid}).{field}[{s_idx}]: span [{start}:{end}] overlaps inter-block separator"
+                        )
 
             try:
                 ann_dt = datetime.fromisoformat(q["annotated_at"])
