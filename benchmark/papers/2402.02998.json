@@ -1,0 +1,155 @@
+{
+  "paper_id": "2402.02998",
+  "arxiv_id": "2402.02998",
+  "extracted_text_path": "benchmark/extracted/2402.02998.txt",
+  "questions": [
+    {
+      "id": "2402.02998_q01",
+      "question": "What does π(gaux; gmain) represent in the Bloop method?",
+      "type": "definition",
+      "gold_direct": [
+        {
+          "quote": "π(gaux; gmain) is the projection of gaux orthogonal to gmain.",
+          "start": 9168,
+          "end": 9229
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "The projection of the auxiliary gradient onto the direction orthogonal to the main gradient.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T00:48:23+05:30"
+    },
+    {
+      "id": "2402.02998_q02",
+      "question": "What is the Bloop update direction in the full-batch setting, including the definition of its orthogonal projection?",
+      "type": "equation",
+      "gold_direct": [
+        {
+          "quote": "d = gmain + λπ(gaux, gmain), where π(gaux; gmain) = gaux −⟨gaux, gmain⟩ ∥gmain∥2 gmain (3)",
+          "start": 9022,
+          "end": 9112
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "d = gmain + λπ(gaux, gmain), where π(gaux; gmain) = gaux −⟨gaux, gmain⟩ ∥gmain∥2 gmain.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T00:50:46+05:30"
+    },
+    {
+      "id": "2402.02998_q03",
+      "question": "Why does the simple mini-batch update fail to preserve the desired orthogonality property in expectation?",
+      "type": "multi_target",
+      "gold_direct": [
+        {
+          "quote": "nonlinear with respect to its second argument: in general, E[π(gbatch aux ; gbatch main )]̸ = π(gaux; gmain).",
+          "start": 12680,
+          "end": 12789
+        },
+        {
+          "quote": "As a consequence, it is not true anymore that ⟨dbatch simple, gmain⟩= ∥gmain∥2, even in expectation, which in turn leads to a behavior starkly different from SGD on Lmain.",
+          "start": 12790,
+          "end": 12961
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "Because the projection is nonlinear in its second argument, the expected projection of mini-batch gradients generally differs from the projection of the full-batch gradients. Consequently, the desired orthogonality property is not preserved, even in expectation.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T00:59:06+05:30"
+    },
+    {
+      "id": "2402.02998_q04",
+      "question": "How does the exponential moving average (EMA) help improve the estimate of the main gradient?",
+      "type": "definition",
+      "gold_direct": [
+        {
+          "quote": "This can be a much better estimator of gmain than gbatch main , because it averages gradients over the optimization trajectory, drastically reduc- ing the variance.",
+          "start": 14051,
+          "end": 14215
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "It averages gradients over the optimization trajectory, reducing variance and providing a better estimate of the full-batch main gradient.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T01:00:41+05:30"
+    },
+    {
+      "id": "2402.02998_q05",
+      "question": "How did Bloop's Pareto-front performance differ between training loss and test loss in the explicit-bias experiments?",
+      "type": "comparison",
+      "gold_direct": [
+        {
+          "quote": "In both experiments, we observe that Bloop leads to a significantly better Pareto front when looking at the training loss (Figure 3a, left and Figure 3b, left). Whether this translates or not to a better Pareto front in terms of test loss is problem dependent: in Figure 3a, right, the Pareto front of Bloop is only slightly better than that of the other methods, while in Figure 3b, right, it is significantly better.",
+          "start": 33013,
+          "end": 33431
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "Bloop achieved a significantly better Pareto front for training loss in both experiments. For test loss, the improvement was slight in the MNIST experiment and significant in the ResNet50 experiment.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T01:02:39+05:30"
+    },
+    {
+      "id": "2402.02998_q06",
+      "question": "In the three-loss hierarchical optimization example, in what order are the three losses minimized?",
+      "type": "multi_target",
+      "gold_direct": [
+        {
+          "quote": "The hierarchy means that we minimize Lmain, and then, among this set of minimizers, we minimize L1 aux. Finally, we minimize L2 aux among this new set.",
+          "start": 16957,
+          "end": 17108
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "First Lmain, then L1 aux among the minimizers of the main loss, and finally L2 aux among the minimizers of the previous level.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T01:03:41+05:30"
+    },
+    {
+      "id": "2402.02998_q07",
+      "question": "Under Theorem 2's stated step-size and EMA schedules, what convergence rate does the average expected squared norm of the main-loss gradient achieve?",
+      "type": "equation",
+      "gold_direct": [
+        {
+          "quote": "taking a step size η ≃T −3 4 and an EMA parameter ρ ≃η 2 3 gives 1 T T −1 X t=0 E[∥∇Lmain(θt)∥2] = O(T −1 4 )",
+          "start": 21337,
+          "end": 21446
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "O(T^(-1/4)), under the stated step-size and EMA schedules.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T01:04:47+05:30"
+    },
+    {
+      "id": "2402.02998_q08",
+      "question": "Which GPU model was used to conduct the experiments reported in the paper?",
+      "type": "unanswerable",
+      "gold_direct": [],
+      "gold_supporting": [],
+      "expected_answer": "The paper does not specify the GPU model used for its experiments.",
+      "answerable": false,
+      "annotated_at": "2026-12-05T01:06:59+05:30"
+    },
+    {
+      "id": "2402.02998_q09",
+      "question": "What random seed did the authors use for their experiments?",
+      "type": "unanswerable",
+      "gold_direct": [],
+      "gold_supporting": [],
+      "expected_answer": "The paper does not report the random seed used for its experiments.",
+      "answerable": false,
+      "annotated_at": "2026-12-05T01:08:38+05:30"
+    },
+    {
+      "id": "2402.02998_q10",
+      "question": "How many independent training runs were performed for each experimental configuration?",
+      "type": "unanswerable",
+      "gold_direct": [],
+      "gold_supporting": [],
+      "expected_answer": "The paper does not report the number of independent runs performed.",
+      "answerable": false,
+      "annotated_at": "2026-12-05T01:09:13+05:30"
+    }
+  ],
+  "extracted_text_sha256": "ba4fc4fed0710eabeeede616239a05a53eace05d003280b98021031a132c7c95"
+}

@@ -1,0 +1,150 @@
+{
+  "paper_id": "2305.13062",
+  "arxiv_id": "2305.13062",
+  "extracted_text_path": "benchmark/extracted/2305.13062.txt",
+  "questions": [
+    {
+      "id": "2305.13062_q01",
+      "question": "According to the paper, what is self-augmented prompting?",
+      "type": "definition",
+      "gold_direct": [
+        {
+          "quote": "Self-augmented prompting is a straightforward idea that invokes a LLM twice to enhance its ability to understand structured data, as illustrated in Figure 3.",
+          "start": 29772,
+          "end": 29929
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "A method that invokes an LLM twice to improve its ability to understand structured data.",
+      "answerable": true,
+      "annotated_at": "2026-12-01T01:33:58+05:30"
+    },
+    {
+      "id": "2305.13062_q02",
+      "question": "What was the highest average performance reported across the seven key structural-understanding tasks?",
+      "type": "numeric_fact",
+      "gold_direct": [
+        {
+          "quote": "The line marked with ∗indicates the highest average performance (65.43%) across seven key tasks, achieved through the use of HTML markup with format explanations, role prompts, and by preserving the original sequence of inputs, i.e., placing external texts like questions and statements behind the tables.",
+          "start": 32392,
+          "end": 32697
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "65.43%.",
+      "answerable": true,
+      "annotated_at": "2026-12-01T01:35:05+05:30"
+    },
+    {
+      "id": "2305.13062_q03",
+      "question": "According to Table 2, what accuracy did the HTML input format achieve on the Cell Lookup task, excluding the GPT-4 result?",
+      "type": "table_specific",
+      "gold_direct": [
+        {
+          "quote": "Format Table Partition Cell Lookup Reverse Lookup Column Retrieval Row Retrieval Size Detection Merged Cell Detection Acc GPT-4 Acc",
+          "start": 31299,
+          "end": 31430
+        },
+        {
+          "quote": "HTML 96.67% 98.32% 44.00% 73.34% 47.33% 59.45% 63.33% 69.32% 42.00% 50.19% 67.00% 83.43% 76.67% 81.28%",
+          "start": 31906,
+          "end": 32008
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "44.00%.",
+      "answerable": true,
+      "annotated_at": "2026-12-01T01:36:32+05:30"
+    },
+    {
+      "id": "2305.13062_q04",
+      "question": "According to the paper, by how much did HTML outperform the NL+Sep input format?",
+      "type": "comparison",
+      "gold_direct": [
+        {
+          "quote": "using markup languages, specifically HTML, outperforms “NL+Sep” with a 6.76% improvement.",
+          "start": 40405,
+          "end": 40494
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "By 6.76%.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T00:27:05+05:30"
+    },
+    {
+      "id": "2305.13062_q05",
+      "question": "What happens in the two stages of self-augmented prompting?",
+      "type": "multi_target",
+      "gold_direct": [
+        {
+          "quote": "In the first stage, the model is prompted to focus on identifying crucial values and patterns in the data. Instead of directly asking the LLM to solve the primary task, it is initially tasked with extracting significant data points or determining ranges that are relevant to the downstream process.",
+          "start": 30059,
+          "end": 30357
+        },
+        {
+          "quote": "Once the relevant data has been identified and outlined by the LLM, the second stage involves using this refined data as part of a new prompt that now focuses on the original task.",
+          "start": 30524,
+          "end": 30704
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "First, the LLM identifies crucial values, patterns and relevant data points or ranges. Second, it incorporates the identified information into a new prompt to solve the original task.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T00:30:00+05:30"
+    },
+    {
+      "id": "2305.13062_q06",
+      "question": "In Figure 3's example, what overall position did Antoine Salamin achieve in 1989?",
+      "type": "figure_specific",
+      "gold_direct": [
+        {
+          "quote": "In 1989, Antoine Salamin drove a Porsche 962C for the Swiss Team Salamin, powered by a Porsche turbo Flat-6 engine. He competed in two races, achieving one podium and 17 points, finishing 7th overall.",
+          "start": 25631,
+          "end": 25831
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "7th overall.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T00:37:05+05:30"
+    },
+    {
+      "id": "2305.13062_q07",
+      "question": "According to Table 3, by how many percentage points did removing one-shot prompting change the Table Partition accuracy compared with the full input design?",
+      "type": "table_specific",
+      "gold_direct": [
+        {
+          "quote": "All the Δ score denotes the performance gap compared to the first row, which includes all input design variants.",
+          "start": 32078,
+          "end": 32190
+        },
+        {
+          "quote": "Input Design Table Partition Cell Lookup",
+          "start": 32740,
+          "end": 32780
+        },
+        {
+          "quote": "w/o 1-shot 63.00% -33.67%",
+          "start": 33478,
+          "end": 33503
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "It decreased by 33.67 percentage points.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T00:43:18+05:30"
+    },
+    {
+      "id": "2305.13062_q08",
+      "question": "What optimizer and learning rate did the authors use to update GPT-3.5's model weights during the benchmark experiments?",
+      "type": "unanswerable",
+      "gold_direct": [],
+      "gold_supporting": [],
+      "expected_answer": "The paper does not report these settings. The experiments were conducted through the public OpenAI GPT-3.5 playground.",
+      "answerable": false,
+      "annotated_at": "2026-12-05T00:45:17+05:30"
+    }
+  ],
+  "extracted_text_sha256": "185799ce0385dd208caa5794410691f670304ed4de0d57fd43a4f8f1d86a0d83"
+}
