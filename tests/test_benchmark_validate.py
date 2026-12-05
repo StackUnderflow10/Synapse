@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -258,7 +259,12 @@ class TestBenchmarkValidate(unittest.TestCase):
         os.makedirs("benchmark/outputs", exist_ok=True)
         ret_path = "benchmark/outputs/retrieval_run.json"
         with open(ret_path, "w", encoding="utf-8") as f:
-            json.dump({}, f)
+            json.dump({
+                "run_metadata": {"paper_json_paths": [paths[0], paths[1]]},
+                "gold_chunk_mappings": [
+                    {"id": p1_data["questions"][0]["id"], "paper_id": p1_data["paper_id"], "answerable": True, "mapped_spans": []},
+                ],
+            }, f)
         old_ts = (datetime.now(timezone.utc) - timedelta(days=1)).timestamp()
         os.utime(ret_path, (old_ts, old_ts))
         future_ts = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
@@ -367,11 +373,18 @@ class TestBenchmarkGitAudit(unittest.TestCase):
             )
         return p_rel, ext_rel
 
-    def _write_retrieval_output(self, iso_date: str) -> str:
+    def _write_retrieval_output(self, iso_date: str, paper_ids: list[str] | None = None) -> str:
         os.makedirs("benchmark/outputs", exist_ok=True)
         rp = "benchmark/outputs/retrieval_run.json"
+        pids = paper_ids if paper_ids is not None else [f"2402.0000{i}" for i in range(1, 6)]
         with open(rp, "w", encoding="utf-8") as f:
-            json.dump({"ok": True}, f)
+            json.dump({
+                "run_metadata": {"paper_json_paths": [f"benchmark/papers/{pid}.json" for pid in pids]},
+                "gold_chunk_mappings": [
+                    {"id": f"{pid}_q01", "paper_id": pid, "answerable": True, "mapped_spans": []}
+                    for pid in pids
+                ],
+            }, f)
         ts = datetime.fromisoformat(iso_date).timestamp()
         os.utime(rp, (ts, ts))
         return rp
@@ -529,7 +542,7 @@ class TestBenchmarkGitAudit(unittest.TestCase):
             self.assertTrue(any("outside Git repository" in w for w in summary["warnings"]))
 
             # Full mode with retrieval output fails cleanly without crashing
-            self._write_retrieval_output("2026-11-15T10:00:00+00:00")
+            self._write_retrieval_output("2026-11-15T10:00:00+00:00", paper_ids=["2402.00099", "2402.00002"])
             errors, _ = validate_files([p_out, p2], pilot=False)
             self.assertTrue(any("outside Git repository" in e for e in errors))
 
@@ -1246,6 +1259,232 @@ class TestSpanOverlapValidation(unittest.TestCase):
         direct_hits_sentence = not (right_half["end"] <= sent_start or right_half["start"] >= sent_end)
         supporting_hits_sentence = not (left_half["end"] <= sent_start or left_half["start"] >= sent_end)
         self.assertTrue(direct_hits_sentence and supporting_hits_sentence)
+
+
+class TestPaperSpecificTemporalValidation(unittest.TestCase):
+    def setUp(self):
+        self.tmp_dir = tempfile.mkdtemp(prefix="synapse_paper_scope_")
+        self.orig_cwd = os.getcwd()
+        os.chdir(self.tmp_dir)
+        os.makedirs("benchmark/papers", exist_ok=True)
+        os.makedirs("benchmark/extracted", exist_ok=True)
+        os.makedirs("benchmark/outputs", exist_ok=True)
+
+    def tearDown(self):
+        os.chdir(self.orig_cwd)
+        shutil.rmtree(self.tmp_dir, ignore_errors=True)
+
+    def _init_git(self):
+        subprocess.run(["git", "init"], cwd=self.tmp_dir, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Test User"], cwd=self.tmp_dir, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=self.tmp_dir, check=True, capture_output=True)
+
+    def _commit(self, rel_paths: list[str], message: str, iso_date: str):
+        subprocess.run(["git", "add", *rel_paths], cwd=self.tmp_dir, check=True, capture_output=True)
+        env = os.environ.copy()
+        env["GIT_AUTHOR_DATE"] = iso_date
+        env["GIT_COMMITTER_DATE"] = iso_date
+        subprocess.run(["git", "commit", "-m", message], cwd=self.tmp_dir, check=True, capture_output=True, env=env)
+
+    def _write_paper(
+        self,
+        paper_id: str,
+        annotated_at: str = "2026-12-05T14:34:00+05:30",
+        n_qs: int = 8,
+        n_unans: int = 2,
+    ) -> str:
+        ext_rel = f"benchmark/extracted/{paper_id}.txt"
+        body = f"Section: introduction | Page: 1\n{paper_id} introduces a test method for benchmark validation."
+        canonical = write_canonical_text(ext_rel, body)
+        sha = compute_canonical_sha256(canonical)
+        quote = f"{paper_id} introduces a test method for benchmark validation."
+        start = canonical.index(quote)
+        end = start + len(quote)
+
+        questions = []
+        for idx in range(1, n_qs + 1):
+            is_unans = idx > (n_qs - n_unans)
+            questions.append({
+                "id": f"{paper_id}_q{idx:02d}",
+                "question": f"Question {idx} for {paper_id}?",
+                "type": "unanswerable" if is_unans else "definition",
+                "gold_direct": [] if is_unans else [{"quote": quote, "start": start, "end": end}],
+                "gold_supporting": [],
+                "expected_answer": "Not stated." if is_unans else "A test method.",
+                "answerable": not is_unans,
+                "annotated_at": annotated_at,
+            })
+
+        p_rel = f"benchmark/papers/{paper_id}.json"
+        with open(p_rel, "w", encoding="utf-8") as f:
+            json.dump({
+                "paper_id": paper_id,
+                "arxiv_id": paper_id,
+                "extracted_text_path": ext_rel,
+                "extracted_text_sha256": sha,
+                "questions": questions,
+            }, f, indent=2)
+        return p_rel
+
+    def _write_scoped_result(
+        self,
+        rel_path: str,
+        iso_date: str,
+        paper_ids: list[str] | None = None,
+        raw_payload: dict | str | None = None,
+    ) -> str:
+        os.makedirs(os.path.dirname(rel_path), exist_ok=True)
+        with open(rel_path, "w", encoding="utf-8") as f:
+            if isinstance(raw_payload, str):
+                f.write(raw_payload)
+            elif raw_payload is not None:
+                json.dump(raw_payload, f)
+            else:
+                pids = paper_ids or []
+                json.dump({
+                    "run_metadata": {
+                        "paper_json_paths": [f"benchmark/papers/{pid}.json" for pid in pids],
+                    },
+                    "gold_chunk_mappings": [
+                        {"id": f"{pid}_q01", "paper_id": pid, "answerable": True, "mapped_spans": []}
+                        for pid in pids
+                    ],
+                }, f)
+        ts = datetime.fromisoformat(iso_date).timestamp()
+        os.utime(rel_path, (ts, ts))
+        return rel_path
+
+    def test_unrelated_old_retrieval_output_does_not_fail_new_paper(self):
+        self._init_git()
+        p_old1 = self._write_paper("2305.13062", annotated_at="2026-12-01T10:00:00+00:00")
+        p_old2 = self._write_paper("2402.02998", annotated_at="2026-12-01T10:00:00+00:00")
+        self._commit([p_old1, p_old2], "Pilot papers", "2026-12-01T12:00:00+00:00")
+        self._write_scoped_result(
+            "benchmark/outputs/pilot/gate1_results.json",
+            "2026-12-04T19:51:25+00:00",
+            paper_ids=["2305.13062", "2402.02998"],
+        )
+        p_new = self._write_paper("2402.01149", annotated_at="2026-12-05T14:34:00+05:30")
+        errors, summary = validate_files([p_old1, p_old2, p_new], pilot=True)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("untracked" in w for w in summary["warnings"]))
+
+    def test_included_paper_with_later_annotation_fails(self):
+        self._init_git()
+        p1 = self._write_paper("2305.13062", annotated_at="2026-12-01T10:00:00+00:00")
+        p2 = self._write_paper("2402.01149", annotated_at="2026-12-05T10:00:00+00:00")
+        self._commit([p1, p2], "Commit both", "2026-12-01T12:00:00+00:00")
+        self._write_scoped_result(
+            "benchmark/outputs/run1/gate1_results.json",
+            "2026-12-04T12:00:00+00:00",
+            paper_ids=["2305.13062", "2402.01149"],
+        )
+        errors, _ = validate_files([p1, p2], pilot=True)
+        self.assertTrue(any("2402.01149_q01" in e and "does not precede retrieval output" in e for e in errors))
+        self.assertFalse(any("2305.13062" in e for e in errors))
+
+    def test_paper_in_multiple_outputs_checked_against_all_of_them(self):
+        self._init_git()
+        p1 = self._write_paper("2305.13062", annotated_at="2026-12-03T10:00:00+00:00")
+        p2 = self._write_paper("2402.02998", annotated_at="2026-12-01T10:00:00+00:00")
+        self._commit([p1, p2], "Commit before runs", "2026-12-01T12:00:00+00:00")
+        self._write_scoped_result(
+            "benchmark/outputs/run_early/gate1_results.json",
+            "2026-12-02T12:00:00+00:00",
+            paper_ids=["2305.13062", "2402.02998"],
+        )
+        self._write_scoped_result(
+            "benchmark/outputs/run_late/gate1_results.json",
+            "2026-12-04T12:00:00+00:00",
+            paper_ids=["2305.13062", "2402.02998"],
+        )
+        errors, _ = validate_files([p1, p2], pilot=True)
+        self.assertTrue(any("run_early" in e and "2305.13062_q01" in e for e in errors))
+        self.assertFalse(any("run_late" in e and "2305.13062_q01" in e for e in errors))
+
+    def test_paper_excluded_from_old_run_included_in_new_run_checks_only_new_run(self):
+        self._init_git()
+        p1 = self._write_paper("2305.13062", annotated_at="2026-12-01T10:00:00+00:00")
+        p2 = self._write_paper("2402.01149", annotated_at="2026-12-05T10:00:00+00:00")
+        self._commit([p1], "Commit p1", "2026-12-01T12:00:00+00:00")
+        self._commit([p2], "Commit p2", "2026-12-05T10:05:00+00:00")
+        self._write_scoped_result(
+            "benchmark/outputs/pilot/gate1_results.json",
+            "2026-12-04T12:00:00+00:00",
+            paper_ids=["2305.13062"],
+        )
+        self._write_scoped_result(
+            "benchmark/outputs/full/gate1_results.json",
+            "2026-12-06T12:00:00+00:00",
+            paper_ids=["2305.13062", "2402.01149"],
+        )
+        errors, _ = validate_files([p1, p2], pilot=True)
+        self.assertEqual(errors, [])
+
+    def test_git_commit_timestamp_check_follows_paper_specific_scope(self):
+        self._init_git()
+        p1 = self._write_paper("2305.13062", annotated_at="2026-12-01T10:00:00+00:00")
+        p2 = self._write_paper("2402.01149", annotated_at="2026-12-01T10:00:00+00:00")
+        p3 = self._write_paper("2212.10535", annotated_at="2026-12-01T10:00:00+00:00")
+        p4 = self._write_paper("2111.08647", annotated_at="2026-12-01T10:00:00+00:00")
+        p5 = self._write_paper("2402.02998", annotated_at="2026-12-01T10:00:00+00:00")
+        self._commit([p1, p3, p4, p5], "Commit four", "2026-12-01T12:00:00+00:00")
+        # Commit p2 AFTER pilot run (which excludes p2), BEFORE full run (which includes p2)
+        self._commit([p2], "Commit p2 later", "2026-12-05T12:00:00+00:00")
+        self._write_scoped_result(
+            "benchmark/outputs/pilot/gate1_results.json",
+            "2026-12-04T12:00:00+00:00",
+            paper_ids=["2305.13062", "2402.02998"],
+        )
+        self._write_scoped_result(
+            "benchmark/outputs/full/gate1_results.json",
+            "2026-12-06T12:00:00+00:00",
+            paper_ids=["2305.13062", "2402.01149", "2212.10535", "2111.08647", "2402.02998"],
+        )
+        errors, _ = validate_files([p1, p2, p3, p4, p5], pilot=False)
+        self.assertEqual(errors, [])
+
+    def test_missing_or_malformed_scope_warns_in_pilot_errors_in_full_and_does_not_apply_to_all(self):
+        self._init_git()
+        papers = [
+            self._write_paper(f"2402.0000{i}", annotated_at="2026-12-05T10:00:00+00:00")
+            for i in range(1, 6)
+        ]
+        self._commit(papers, "Commit papers", "2026-12-05T10:05:00+00:00")
+        self._write_scoped_result(
+            "benchmark/outputs/unscoped/gate1_results.json",
+            "2026-12-01T12:00:00+00:00",
+            raw_payload={"rankings": {}},
+        )
+        self._write_scoped_result(
+            "benchmark/outputs/malformed/retrieval_results.json",
+            "2026-12-01T12:00:00+00:00",
+            raw_payload="{not valid json",
+        )
+
+        pilot_errors, pilot_summary = validate_files(papers[:2], pilot=True)
+        self.assertEqual(pilot_errors, [])
+        self.assertTrue(any("no identifiable paper scope" in w for w in pilot_summary["warnings"]))
+        self.assertTrue(any("failed to parse retrieval output JSON" in w for w in pilot_summary["warnings"]))
+
+        full_errors, _ = validate_files(papers, pilot=False)
+        self.assertTrue(any("no identifiable paper scope" in e for e in full_errors))
+        self.assertTrue(any("failed to parse retrieval output JSON" in e for e in full_errors))
+        self.assertFalse(any("does not precede retrieval output" in e for e in full_errors))
+
+    def test_exact_paper_id_matching_does_not_confuse_substrings(self):
+        self._init_git()
+        p_short = self._write_paper("2402.0114", annotated_at="2026-12-05T10:00:00+00:00")
+        p_other = self._write_paper("2402.02998", annotated_at="2026-12-01T10:00:00+00:00")
+        self._commit([p_other], "Commit p_other", "2026-12-01T12:00:00+00:00")
+        self._commit([p_short], "Commit p_short", "2026-12-05T10:05:00+00:00")
+        self._write_scoped_result(
+            "benchmark/outputs/pilot/gate1_results.json",
+            "2026-12-04T12:00:00+00:00",
+            paper_ids=["2402.01149", "2402.02998"],
+        )
+        errors, _ = validate_files([p_short, p_other], pilot=True)
+        self.assertEqual(errors, [])
 
 
 if __name__ == "__main__":

@@ -141,7 +141,54 @@ def _scan_forbidden_keys(obj, path: str, errors: list[str]) -> None:
             _scan_forbidden_keys(item, f"{path}[{idx}]", errors)
 
 
-def _find_benchmark_retrieval_outputs() -> list[tuple[str, datetime]]:
+def _extract_retrieval_paper_scope(path: str) -> tuple[set[str], str | None]:
+    """Return exact paper_ids covered by a retrieval output and an optional diagnostic."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as exc:
+        return set(), f"{path}: failed to parse retrieval output JSON for paper scope ({exc})"
+
+    if not isinstance(data, dict):
+        return set(), f"{path}: retrieval output JSON root must be an object to determine paper scope"
+
+    mapping_ids: set[str] = set()
+    mappings = data.get("gold_chunk_mappings")
+    if isinstance(mappings, list):
+        for entry in mappings:
+            if isinstance(entry, dict):
+                pid = entry.get("paper_id")
+                if isinstance(pid, str) and pid.strip():
+                    mapping_ids.add(pid.strip())
+
+    meta_ids: set[str] = set()
+    run_meta = data.get("run_metadata")
+    if isinstance(run_meta, dict):
+        pj_paths = run_meta.get("paper_json_paths")
+        if isinstance(pj_paths, list):
+            for pj in pj_paths:
+                if isinstance(pj, str) and pj.strip():
+                    stem = Path(pj.strip()).stem
+                    if stem:
+                        meta_ids.add(stem)
+
+    if mapping_ids and meta_ids and mapping_ids != meta_ids:
+        return (
+            mapping_ids | meta_ids,
+            f"{path}: gold_chunk_mappings paper_ids {sorted(mapping_ids)} differ from "
+            f"run_metadata.paper_json_paths stems {sorted(meta_ids)}; using union.",
+        )
+    if mapping_ids:
+        return mapping_ids, None
+    if meta_ids:
+        return meta_ids, None
+    return set(), (
+        f"{path}: retrieval output has no identifiable paper scope "
+        "(missing gold_chunk_mappings[].paper_id and run_metadata.paper_json_paths)"
+    )
+
+
+def _find_benchmark_retrieval_outputs() -> list[dict]:
     patterns = [
         "benchmark/**/*retrieval*.json",
         "benchmark/**/*results*.json",
@@ -149,10 +196,22 @@ def _find_benchmark_retrieval_outputs() -> list[tuple[str, datetime]]:
         "eval/**/*results*.json",
     ]
     found = []
+    seen_paths: set[str] = set()
     for pat in patterns:
-        for p in glob.glob(pat, recursive=True):
+        for p in sorted(glob.glob(pat, recursive=True)):
+            norm_p = os.path.normcase(os.path.normpath(p))
+            if norm_p in seen_paths:
+                continue
+            seen_paths.add(norm_p)
             mtime = datetime.fromtimestamp(os.path.getmtime(p), tz=timezone.utc)
-            found.append((p, mtime))
+            paper_ids, scope_note = _extract_retrieval_paper_scope(p)
+            found.append({
+                "path": p,
+                "mtime": mtime,
+                "paper_ids": paper_ids,
+                "has_scope": bool(paper_ids),
+                "scope_note": scope_note,
+            })
     return found
 
 
@@ -244,15 +303,43 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
     type_counts: dict[str, int] = {t: 0 for t in sorted(ALLOWED_TYPES)}
     total_questions = 0
     retrieval_files = _find_benchmark_retrieval_outputs()
+    for rf in retrieval_files:
+        if not rf["has_scope"]:
+            msg = rf["scope_note"] or f"{rf['path']}: retrieval output has no identifiable paper scope"
+            if pilot:
+                warnings.append(msg)
+            else:
+                errors.append(msg)
+        elif rf["scope_note"]:
+            warnings.append(rf["scope_note"])
 
     for jp in json_paths:
+        try:
+            with open(jp, encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception as exc:
+            errors.append(f"{jp}: failed to parse JSON ({exc})")
+            continue
+
+        if not isinstance(data, dict):
+            errors.append(f"{jp}: top-level JSON must be an object")
+            continue
+
+        raw_pid = data.get("paper_id")
+        paper_id = raw_pid.strip() if isinstance(raw_pid, str) and raw_pid.strip() else None
+        relevant_retrieval_files = (
+            [rf for rf in retrieval_files if rf["has_scope"] and paper_id in rf["paper_ids"]]
+            if paper_id is not None
+            else []
+        )
+
         audit = _audit_git_file(jp)
         file_warning = audit["warning"]
 
         if not audit["git_available"]:
             warnings.append(file_warning)
         elif audit["outside_repo"]:
-            if pilot or not retrieval_files:
+            if pilot or not relevant_retrieval_files:
                 warnings.append(file_warning)
             else:
                 errors.append(f"{jp}: file is outside Git repository while retrieval outputs exist.")
@@ -260,15 +347,16 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
             if not audit["tracked"] or not audit["clean"]:
                 file_warning = f"{jp}: annotation file is untracked or has uncommitted changes (allowed in pilot mode)."
                 warnings.append(file_warning)
-            elif retrieval_files and audit["latest_commit_cI"]:
+            elif relevant_retrieval_files and audit["latest_commit_cI"]:
                 commit_dt = datetime.fromisoformat(audit["latest_commit_cI"]).astimezone(timezone.utc)
-                for rf_path, rf_mtime in retrieval_files:
+                for rf in relevant_retrieval_files:
+                    rf_path, rf_mtime = rf["path"], rf["mtime"]
                     if commit_dt >= rf_mtime:
                         errors.append(
                             f"{jp}: latest Git commit ({audit['latest_commit_cI']}) does not precede retrieval output '{rf_path}' ({rf_mtime.isoformat()})"
                         )
         else:
-            if retrieval_files:
+            if relevant_retrieval_files:
                 if not audit["tracked"]:
                     errors.append(f"{jp}: full mode with retrieval outputs requires annotation file to be tracked in Git.")
                 elif not audit["clean"]:
@@ -277,7 +365,8 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
                     errors.append(f"{jp}: could not determine latest Git committer timestamp.")
                 else:
                     commit_dt = datetime.fromisoformat(audit["latest_commit_cI"]).astimezone(timezone.utc)
-                    for rf_path, rf_mtime in retrieval_files:
+                    for rf in relevant_retrieval_files:
+                        rf_path, rf_mtime = rf["path"], rf["mtime"]
                         if commit_dt >= rf_mtime:
                             errors.append(
                                 f"{jp}: latest Git commit ({audit['latest_commit_cI']}) does not precede retrieval output '{rf_path}' ({rf_mtime.isoformat()})"
@@ -294,17 +383,6 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
             "latest_commit_cI": audit["latest_commit_cI"],
             "warning": file_warning,
         })
-
-        try:
-            with open(jp, encoding="utf-8") as f:
-                data = json.load(f)
-        except Exception as exc:
-            errors.append(f"{jp}: failed to parse JSON ({exc})")
-            continue
-
-        if not isinstance(data, dict):
-            errors.append(f"{jp}: top-level JSON must be an object")
-            continue
 
         _scan_forbidden_keys(data, jp, errors)
 
@@ -443,7 +521,8 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
                 if ann_dt.tzinfo is None:
                     errors.append(f"{q_loc} ({qid}): annotated_at must include timezone offset")
                 else:
-                    for rf_path, rf_mtime in retrieval_files:
+                    for rf in relevant_retrieval_files:
+                        rf_path, rf_mtime = rf["path"], rf["mtime"]
                         if ann_dt.astimezone(timezone.utc) >= rf_mtime:
                             errors.append(
                                 f"{q_loc} ({qid}): annotated_at ({q['annotated_at']}) does not precede retrieval output '{rf_path}' ({rf_mtime.isoformat()})"
@@ -466,7 +545,7 @@ def validate_files(json_paths: list[str], pilot: bool = False) -> tuple[list[str
         "papers": len(seen_papers),
         "total_questions": total_questions,
         "type_counts": type_counts,
-        "retrieval_outputs_checked": [p for p, _ in retrieval_files],
+        "retrieval_outputs_checked": [rf["path"] for rf in retrieval_files],
         "warnings": warnings,
         "git_audit": git_audit,
         "text_integrity": text_integrity,
