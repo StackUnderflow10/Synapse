@@ -1,0 +1,401 @@
+{
+  "paper_id": "2212.10535",
+  "arxiv_id": "2212.10535",
+  "extracted_text_path": "benchmark/extracted/2212.10535.txt",
+  "extracted_text_sha256": "2c18ea0fbc1695b33eb8be6b5af13f7fb002160d8b0bcf0f4ed4252c30f3801b",
+  "questions": [
+    {
+      "id": "2212.10535_q01",
+      "question": "Into which three high-level categories does Figure 1's taxonomy divide deep learning methods for mathematical reasoning?",
+      "type": "definition",
+      "gold_direct": [
+        {
+          "quote": "Neural Networks (§3)",
+          "start": 5309,
+          "end": 5329
+        },
+        {
+          "quote": "Pre-trained Language Models (§4)",
+          "start": 5651,
+          "end": 5683
+        },
+        {
+          "quote": "In-context Learning (§5)",
+          "start": 5886,
+          "end": 5910
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Figure 1: Taxonomy of deep learning for mathematical reasoning. The associated tasks are elaborated in §2, with a comprehensive dataset list found in §A. Deep learning methods are further discussed in §3, §4, and §5.",
+          "start": 6108,
+          "end": 6324
+        }
+      ],
+      "expected_answer": "Neural Networks (§3), Pre-trained Language Models (§4), and In-context Learning (§5).",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:55:00+05:30"
+    },
+    {
+      "id": "2212.10535_q02",
+      "question": "Roughly how many papers from the NLP and AI communities are surveyed in this paper, and how did the annual paper count change from 2018 to 2022 according to Section 1?",
+      "type": "multi_target",
+      "gold_direct": [
+        {
+          "quote": "In this paper, we survey over 180 papers from the NLP and AI communities in the field of deep learn- ing for mathematical reasoning.",
+          "start": 3697,
+          "end": 3829
+        },
+        {
+          "quote": "In recent years, there has been a surge of interest in this area: for instance, the number of papers has grown from approximately 10 in 2018 to 66 in 2022 (see Figure 3 in the Appendix).",
+          "start": 2226,
+          "end": 2412
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "Over 180 papers are surveyed, and the annual number of papers grew from approximately 10 in 2018 to 66 in 2022.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:55:00+05:30"
+    },
+    {
+      "id": "2212.10535_q03",
+      "question": "What equation does the worked apple example use, and what numerical answer does it produce?",
+      "type": "table_specific",
+      "gold_direct": [
+        {
+          "quote": "Question: Bod has 2 apples and David has 5 apples. How many apples do they have in total? Rationale: x = 2 + 5 Solution: 7",
+          "start": 7519,
+          "end": 7641
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Table 1: A typical math word problem.",
+          "start": 7642,
+          "end": 7679
+        }
+      ],
+      "expected_answer": "Equation x = 2 + 5 and numerical answer 7.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:01:00+05:30"
+    },
+    {
+      "id": "2212.10535_q04",
+      "question": "What two input modalities make up a geometry problem solving (GPS) problem as illustrated in Figure 2 and described in Section 2?",
+      "type": "figure_specific",
+      "gold_direct": [
+        {
+          "quote": "As shown in Figure 2, a geom- etry problem consists of a textual description and a diagram.",
+          "start": 8349,
+          "end": 8440
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "The multimodal inputs describe the entities, attributes, and relationships of geometric elements, and the goal is to find the numeric solu- tion to an unknown variable.",
+          "start": 8441,
+          "end": 8609
+        }
+      ],
+      "expected_answer": "A textual description and a diagram.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:01:00+05:30"
+    },
+    {
+      "id": "2212.10535_q05",
+      "question": "According to Section 4.1 and Table 2, what is the parameter count of `Minerva` and how many tokens are in its pre-training dataset?",
+      "type": "numeric_fact",
+      "gold_direct": [
+        {
+          "quote": "Minerva (Lewkowycz et al., 2022) PaLM (2022) 540B Science & Math Causal language modeling",
+          "start": 18644,
+          "end": 18733
+        },
+        {
+          "quote": "Minerva (Lewkowycz et al., 2022) col- lects a high-quality dataset containing scientific and mathematical data, which contains 38.5B tokens from webpages filtered for mathematical content and from papers submitted to the arXiv preprint server.",
+          "start": 19613,
+          "end": 19856
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Paper Backbone Size Corpus Pre-training task",
+          "start": 17939,
+          "end": 17983
+        },
+        {
+          "quote": "Table 2: Comparison of pre-training language models for mathematical reasoning.",
+          "start": 19040,
+          "end": 19119
+        }
+      ],
+      "expected_answer": "540B parameters and 38.5B tokens.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:05:00+05:30"
+    },
+    {
+      "id": "2212.10535_q06",
+      "question": "In Table 2, what backbone architectures, parameter counts, and pre-training tasks are listed for `TaPEx` and `GenBERT`?",
+      "type": "table_specific",
+      "gold_direct": [
+        {
+          "quote": "TaPEx (Liu et al., 2022b) BART (2020) 406M SQL Query result generation",
+          "start": 18318,
+          "end": 18388
+        },
+        {
+          "quote": "GenBERT (Geva et al., 2020) BERT (2019) 110M Number, Text Masked/Causal language modeling",
+          "start": 18734,
+          "end": 18823
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Paper Backbone Size Corpus Pre-training task",
+          "start": 17939,
+          "end": 17983
+        },
+        {
+          "quote": "Table 2: Comparison of pre-training language models for mathematical reasoning.",
+          "start": 19040,
+          "end": 19119
+        }
+      ],
+      "expected_answer": "TaPEx uses BART (2020), has 406M parameters, and uses Query result generation as its pre-training task. GenBERT uses BERT (2019), has 110M parameters, and uses Masked/Causal language modeling as its pre-training task.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:05:00+05:30"
+    },
+    {
+      "id": "2212.10535_q07",
+      "question": "According to Table 3, which pre-trained backbones are fine-tuned by `Inter-GPS`, `UniGeo`, and `NaturalProver`?",
+      "type": "table_specific",
+      "gold_direct": [
+        {
+          "quote": "NaturalProver (2022a) GPT-3 (2020) TP",
+          "start": 21382,
+          "end": 21419
+        },
+        {
+          "quote": "Inter-GPS (2021a) BART (2020) GPS",
+          "start": 21420,
+          "end": 21453
+        },
+        {
+          "quote": "UniGeo (2022a) VL-T5 (2021) GPS",
+          "start": 21454,
+          "end": 21485
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Paper Backbone Task",
+          "start": 20998,
+          "end": 21017
+        },
+        {
+          "quote": "Table 3: Finetuned pre-trained language models for downstream mathematical reasoning tasks.",
+          "start": 21751,
+          "end": 21842
+        }
+      ],
+      "expected_answer": "Inter-GPS fine-tunes BART (2020), UniGeo fine-tunes VL-T5 (2021), and NaturalProver fine-tunes GPT-3 (2020).",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:01:00+05:30"
+    },
+    {
+      "id": "2212.10535_q08",
+      "question": "According to Section 5.2, how do process-based in-context learning approaches differ from outcome-based approaches?",
+      "type": "comparison",
+      "gold_direct": [
+        {
+          "quote": "Process-based approaches aim to improve the chain-of-thought reasoning quality, especially for complex reasoning tasks.",
+          "start": 28716,
+          "end": 28835
+        },
+        {
+          "quote": "Outcome-based approaches acknowledge the potential incorrectness of an individual reason- ing path, and instead use multiple reasoning paths (Wang et al., 2023; Li et al., 2022a).",
+          "start": 29784,
+          "end": 29963
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "In least-to-most prompt- ing (Zhou et al., 2023), the problem-solving pro- cess is implemented through two-stage prompting: (i) reducing a complex problem into a list of sub- problems; (ii) solving these sub-problems sequen- tially, so that solving a given sub-problem is fa- cilitated by the answers to previously solved sub- problems.",
+          "start": 28836,
+          "end": 29172
+        },
+        {
+          "quote": "Self- consistency (Wang et al., 2023) generates a set of reasoning paths by sampling from the language model, and marginalizes out the reasoning paths by choosing the most common answer.",
+          "start": 29964,
+          "end": 30150
+        }
+      ],
+      "expected_answer": "Process-based approaches aim to improve chain-of-thought reasoning quality for complex tasks (e.g., decomposing problems sequentially as in least-to-most prompting), whereas outcome-based approaches acknowledge that an individual reasoning path may be incorrect and instead use multiple reasoning paths (e.g., marginalizing via self-consistency).",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:05:00+05:30"
+    },
+    {
+      "id": "2212.10535_q09",
+      "question": "In Table 5, what outputs do `T5 (Large)`, `UnifiedQA (Large)`, `GPT-3 (davinci-002)`, and `GPT-3 (davinci-003)` produce for `3 balls + 5 balls =` versus `23 balls + 1,855 balls =`?",
+      "type": "table_specific",
+      "gold_direct": [
+        {
+          "quote": "3 balls + 5 balls = ✗ 5 balls 8 balls 8 balls",
+          "start": 32334,
+          "end": 32379
+        },
+        {
+          "quote": "23 balls + 1,855 balls = ✗ ✗ 2,878 balls 2,988 balls",
+          "start": 32426,
+          "end": 32478
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "T5 UnifiedQA GPT-3 GPT-3 (Large) (Large) (davinci-002) (davinci-003)",
+          "start": 32265,
+          "end": 32333
+        },
+        {
+          "quote": "Table 5: Language models struggle with large numbers.",
+          "start": 32479,
+          "end": 32532
+        }
+      ],
+      "expected_answer": "For 3 balls + 5 balls =: ✗, 5 balls, 8 balls, and 8 balls respectively. For 23 balls + 1,855 balls =: ✗, ✗, 2,878 balls, and 2,988 balls respectively.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:05:00+05:30"
+    },
+    {
+      "id": "2212.10535_q10",
+      "question": "In Table 6, what contradictory responses does `GPT-3 (text-davinci-002)` give when asked `\"Who has more balls now?\"` versus `\"Does John have more balls now?\"` after John gives 3 or 4 of his 8 balls to Mary?",
+      "type": "table_specific",
+      "gold_direct": [
+        {
+          "quote": "John had 8 balls and he gave 3 to Mary. Who has more balls now? John has more balls.",
+          "start": 34963,
+          "end": 35047
+        },
+        {
+          "quote": "John had 8 balls and he gave 3 to Mary. Does John have more balls now? No, John has 5 balls now.",
+          "start": 35048,
+          "end": 35144
+        },
+        {
+          "quote": "John had 8 balls and he gave 4 to Mary. Does John have more balls now? No, John has 4 balls now.",
+          "start": 35145,
+          "end": 35241
+        },
+        {
+          "quote": "John had 8 balls and he gave 4 to Mary. Who has more balls now? John has more balls.",
+          "start": 35242,
+          "end": 35326
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Problems GPT-3 (text-davinci-002)",
+          "start": 34724,
+          "end": 34757
+        },
+        {
+          "quote": "Table 6: Examples where large language models are not consistent for mathematical reasoning.",
+          "start": 35327,
+          "end": 35419
+        }
+      ],
+      "expected_answer": "In both cases (giving 3 or 4 balls), GPT-3 answers \"John has more balls.\" to \"Who has more balls now?\", yet answers \"No, John has 5 balls now.\" (when giving 3) and \"No, John has 4 balls now.\" (when giving 4) to \"Does John have more balls now?\".",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:05:00+05:30"
+    },
+    {
+      "id": "2212.10535_q11",
+      "question": "What accuracies do `Graph2Tree` and zero-shot-CoT `GPT-3 (175B)` achieve on the `SVAMP` dataset as reported in Section 6.2?",
+      "type": "numeric_fact",
+      "gold_direct": [
+        {
+          "quote": "It is surprising that current state-of-the-art (SOTA) methods perform poorly on this dataset, with Graph2Tree achieving only a 43.8% accuracy and zero-shot-CoT GPT-3 (175B) only reaching 63.7%, which is just above an “F” grade.",
+          "start": 36497,
+          "end": 36724
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "The SVAMP (Patel et al., 2021) dataset is a collection of one-unknown arithmetic word problems up to grade 4, with slight word vari- ations from previous datasets.",
+          "start": 36333,
+          "end": 36496
+        }
+      ],
+      "expected_answer": "43.8% for Graph2Tree and 63.7% for zero-shot-CoT GPT-3 (175B).",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:05:00+05:30"
+    },
+    {
+      "id": "2212.10535_q12",
+      "question": "What two types of pre-training corpora for mathematical language models are distinguished in Section 4.1, and what are representative examples of each?",
+      "type": "multi_target",
+      "gold_direct": [
+        {
+          "quote": "There are generally two types of pre-training corpus for mathematical lan- guage models.",
+          "start": 19191,
+          "end": 19279
+        },
+        {
+          "quote": "(i) Curated datasets from openly accessible sources.",
+          "start": 19280,
+          "end": 19332
+        },
+        {
+          "quote": "(ii) Synthetic datasets based on templates or interaction with engines.",
+          "start": 19976,
+          "end": 20047
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "For example, Hendrycks et al. (2021b) present the first large-scale mathematics pre-training dataset with step-by-step solutions in natural language and LATEX, called the Auxil- iary Mathematics Problems and Solutions (AMPS).",
+          "start": 19333,
+          "end": 19558
+        },
+        {
+          "quote": "Representative work includes TaPEX (Liu et al., 2022b), which obtains a pre-training corpus by au- tomatically synthesizing executable SQL queries and their execution outputs.",
+          "start": 20305,
+          "end": 20480
+        },
+        {
+          "quote": "LISA (Jiang et al., 2021) extracts lemmas and theorems by interacting with the Isabelle standard library and the Archive of Formal Proofs.",
+          "start": 20481,
+          "end": 20619
+        },
+        {
+          "quote": "GenBERT (Geva et al., 2020) gen- erates numerical and textual pre-training datasets based on manually crafted and extracted templates.",
+          "start": 20620,
+          "end": 20754
+        }
+      ],
+      "expected_answer": "(i) Curated datasets from openly accessible sources, represented by AMPS; and (ii) synthetic datasets based on templates or interaction with engines, represented by TaPEx, LISA and GenBERT.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T18:05:00+05:30"
+    },
+    {
+      "id": "2212.10535_q13",
+      "question": "What exact pass@1 accuracy does GPT-4 achieve on the GSM8K and MATH benchmarks in this survey?",
+      "type": "unanswerable",
+      "gold_direct": [],
+      "gold_supporting": [],
+      "expected_answer": "Unanswerable from the paper; GPT-4 is not mentioned or evaluated in this survey.",
+      "answerable": false,
+      "annotated_at": "2026-12-06T18:09:00+05:30"
+    },
+    {
+      "id": "2212.10535_q14",
+      "question": "What is the total GPU-hour training budget used to pre-train `LIME` (11B) as reported in Table 2?",
+      "type": "unanswerable",
+      "gold_direct": [],
+      "gold_supporting": [],
+      "expected_answer": "Unanswerable from the paper; Table 2 does not report GPU-hour training budgets.",
+      "answerable": false,
+      "annotated_at": "2026-12-06T18:09:00+05:30"
+    }
+  ]
+}

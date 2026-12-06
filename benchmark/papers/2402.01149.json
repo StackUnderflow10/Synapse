@@ -1,0 +1,317 @@
+{
+  "paper_id": "2402.01149",
+  "arxiv_id": "2402.01149",
+  "extracted_text_path": "benchmark/extracted/2402.01149.txt",
+  "extracted_text_sha256": "767a04694a30bfad2c7555a02715877bc3b3954d942731db63d546adb484c46a",
+  "questions": [
+    {
+      "id": "2402.01149_q01",
+      "question": "What is 'scale disequilibrium' in multi-level feature fusion, and why does it occur according to the authors?",
+      "type": "definition",
+      "gold_direct": [
+        {
+          "quote": "How- ever, we found that multi-level features from par- allel branches are on different scales.",
+          "start": 429,
+          "end": 524
+        },
+        {
+          "quote": "We discover that scale disequilibrium is caused by bilinear upsampling, which is supported by both theoretical and empirical evidence.",
+          "start": 683,
+          "end": 817
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "The scale disequilibrium is a universal and unwanted flaw that leads to detrimental gradient descent, thereby degrading performance in semantic segmentation.",
+          "start": 525,
+          "end": 682
+        }
+      ],
+      "expected_answer": "Scale disequilibrium refers to multi-level features from parallel branches being on different scales, which is caused by bilinear upsampling.",
+      "answerable": true,
+      "annotated_at": "2026-12-05T14:34:00+05:30"
+    },
+    {
+      "id": "2402.01149_q02",
+      "question": "Under Proposition 3.1, for a linear combination $y = w_1 x_1 + w_2 x_2 + b$, what condition on the input feature variances causes unequal gradient variances $\\mathrm{Var}[\\partial y / \\partial w_1] \\neq \\mathrm{Var}[\\partial y / \\partial w_2]$?",
+      "type": "equation",
+      "gold_direct": [
+        {
+          "quote": "When the two features x1 and x2 are on different scales, i.e., Var[x1]̸ = Var[x2], the gradients of the fused feature with respect to the correspond- ing weight exhibit scale disequilibrium, i.e., Var[ ∂y ∂w1 ]̸ = Var[ ∂y ∂w2 ]. ",
+          "start": 16154,
+          "end": 16383
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Proposition 3.1. Consider a multi-level feature fusion, where a concatenated feature [x1; x2] is subjected to a lin- ear layer with weight [w1, w2] and bias b to yield the fused feature y = w1x1 + w2x2 + b. ",
+          "start": 15947,
+          "end": 16154
+        }
+      ],
+      "expected_answer": "The two input features x1 and x2 are on different scales, i.e., Var[x1] != Var[x2].",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:44:00+05:30"
+    },
+    {
+      "id": "2402.01149_q03",
+      "question": "According to Equations (6) and (7), what are the expectation and variance of the output of a [Conv–BatchNorm–ReLU] block?",
+      "type": "equation",
+      "gold_direct": [
+        {
+          "quote": "E[ReLU(BatchNorm(Wx))] = 1 √ 2π , (6)",
+          "start": 21549,
+          "end": 21586
+        },
+        {
+          "quote": "Var[ReLU(BatchNorm(Wx))] = π −1 2π . (7)",
+          "start": 21587,
+          "end": 21627
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "Expectation E[ReLU(BatchNorm(Wx))] = 1 / sqrt(2*pi) (Eq. 6) and variance Var[ReLU(BatchNorm(Wx))] = (pi - 1) / (2*pi) (Eq. 7).",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:52:00+05:30"
+    },
+    {
+      "id": "2402.01149_q04",
+      "question": "How does Theorem 3.2 characterize the effect of bilinear upsampling $\\mathrm{UP}_r(X)$ with scale factor $r > 1$ on the mean and variance of a feature map $X$?",
+      "type": "equation",
+      "gold_direct": [
+        {
+          "quote": "Theorem 3.2. Bilinear upsampling decreases feature vari- ance, i.e., Var[UPr(X)] < Var[X] for upsampling ratio r > 1 and feature X that is not a constant feature.",
+          "start": 23323,
+          "end": 23485
+        },
+        {
+          "quote": "Note that bilinear upsampling conserves feature mean—but not feature variance.",
+          "start": 23564,
+          "end": 23642
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "For r > 1 and a non-constant feature X, bilinear upsampling conserves the feature mean but decreases the feature variance (Var[UP_r(X)] < Var[X]).",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:44:00+05:30"
+    },
+    {
+      "id": "2402.01149_q05",
+      "question": "How does Algorithm 1 incorporate ScaleEqualizer into the initialization process without adding computational cost during main training?",
+      "type": "definition",
+      "gold_direct": [
+        {
+          "quote": "Thus, injecting scale equalizers is equivalent to adopt- ing an auxiliary initializer with w′ i = wi/σi and b′ = b−P i wiµi/σi.",
+          "start": 29701,
+          "end": 29828
+        },
+        {
+          "quote": "In summary, after primary initialization of the decoder, we compute the global mean and std for each target feature, apply the auxiliary initializer to weights, and then proceed with the main training (Algorithm 1).",
+          "start": 30429,
+          "end": 30644
+        },
+        {
+          "quote": "This implementation requires no additional computational cost during main training, which enables us to achieve scale equilibrium for free.",
+          "start": 30645,
+          "end": 30784
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "After primary initialization of the decoder, Algorithm 1 computes the global mean and standard deviation for each target feature, applies an auxiliary initializer to adjust both the fusion weights (w'_i = w_i / sigma_i) and bias (b' = b - sum_i w_i * mu_i / sigma_i), and then runs main training with no additional computational cost.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:44:00+05:30"
+    },
+    {
+      "id": "2402.01149_q06",
+      "question": "Which semantic segmentation decoder architectures are listed in Figure 1 to illustrate modern multi-level feature fusion?",
+      "type": "figure_specific",
+      "gold_direct": [
+        {
+          "quote": "Figure 1. Visualization of the architecture of modern decoders: (a) UPerHead, (b) PSPHead, (c) ASPPHead and SepASPPHead, and (d) their general form.",
+          "start": 10514,
+          "end": 10662
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "UPerHead, PSPHead, ASPPHead, and SepASPPHead.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:44:00+05:30"
+    },
+    {
+      "id": "2402.01149_q07",
+      "question": "What upsampling ratios $r$ are evaluated in Figure 3 to empirically demonstrate decreased variance after bilinear upsampling?",
+      "type": "figure_specific",
+      "gold_direct": [
+        {
+          "quote": "Then we applied r× bilinear upsam- pling to P with r ∈{2, 4, 8} and measured the variance of each outcome.",
+          "start": 25475,
+          "end": 25581
+        },
+        {
+          "quote": "Figure 3 summarizes the results across various choices of σ ∈(0, 1).",
+          "start": 25582,
+          "end": 25650
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Figure 3. Empirical observation on decreased variance after bilin- ear upsampling.",
+          "start": 23879,
+          "end": 23961
+        }
+      ],
+      "expected_answer": "r in {2, 4, 8}.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:52:00+05:30"
+    },
+    {
+      "id": "2402.01149_q08",
+      "question": "In Table 1, what mIoU improvement does `ScaleEqualizer` achieve with a `ConvNeXt-B` backbone and UPerHead on ADE20K, and with a `Twins-SVT-B` backbone on PASCAL VOC 2012 Aug?",
+      "type": "table_specific",
+      "gold_direct": [
+        {
+          "quote": "TWINS-SVT-B 47.224 47.500 +0.276 82.048 82.524 +0.476",
+          "start": 34260,
+          "end": 34313
+        },
+        {
+          "quote": "CONVNEXT-B 48.376 48.684 +0.308 82.934 83.038 +0.104",
+          "start": 34493,
+          "end": 34545
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Table 1. Summarization of mIoU (%) from semantic segmentation experiments with multi-stage feature fusion using UPerHead.",
+          "start": 33674,
+          "end": 33795
+        },
+        {
+          "quote": "DATASET ADE20K PASCAL VOC 2012 AUG ENCODER W/O SCALE EQ W/ SCALE EQ DIFF W/O SCALE EQ W/ SCALE EQ DIFF",
+          "start": 33918,
+          "end": 34020
+        }
+      ],
+      "expected_answer": "+0.308 mIoU points with ConvNeXt-B on ADE20K and +0.476 mIoU points with Twins-SVT-B on PASCAL VOC 2012 Aug.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:52:00+05:30"
+    },
+    {
+      "id": "2402.01149_q09",
+      "question": "According to Table 2, which single-stage decoder head with a ResNet-101 backbone achieves the largest mIoU gain from `ScaleEqualizer` on Cityscapes, and which achieves the largest gain on ADE20K?",
+      "type": "table_specific",
+      "gold_direct": [
+        {
+          "quote": "FCNHEAD (LONG ET AL., 2015) 76.578 76.972 +0.394 39.780 39.958 +0.178 PSPHEAD (ZHAO ET AL., 2017) 79.394 79.858 +0.464 43.970 44.228 +0.258 ASPPHEAD (CHEN ET AL., 2017) 79.312 79.720 +0.408 44.854 45.004 +0.150 SEPASPPHEAD (CHEN ET AL., 2018B) 80.448 80.592 +0.144 45.144 45.486 +0.342",
+          "start": 34768,
+          "end": 35053
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Table 2. Summarization of mIoU (%) from semantic segmentation experiments with single-stage feature fusion using various heads. DATASET CITYSCAPES ADE20K DECODER W/O SCALE EQ W/ SCALE EQ DIFF W/O SCALE EQ W/ SCALE EQ DIFF",
+          "start": 34546,
+          "end": 34767
+        },
+        {
+          "quote": "The target encoder was ResNet-101 (He et al., 2016), which was modified to exhibit output stride s = 8 and was pre- trained on ImageNet-1K.",
+          "start": 35217,
+          "end": 35356
+        }
+      ],
+      "expected_answer": "PSPHead (+0.464 mIoU points) on Cityscapes and SepASPPHead (+0.342 mIoU points) on ADE20K.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:52:00+05:30"
+    },
+    {
+      "id": "2402.01149_q10",
+      "question": "Across how many different backbones is UPerHead evaluated in Table 1?",
+      "type": "numeric_fact",
+      "gold_direct": [
+        {
+          "quote": "SWIN-T (LIU ET AL., 2021) 43.384 43.576 +0.192 78.750 78.996 +0.246 SWIN-S 47.298 47.486 +0.188 81.940 82.138 +0.198 SWIN-B 47.490 47.648 +0.158 82.200 82.378 +0.178 TWINS-SVT-S (CHU ET AL., 2021) 44.914 45.018 +0.104 80.448 80.732 +0.284 TWINS-SVT-B 47.224 47.500 +0.276 82.048 82.524 +0.476 TWINS-SVT-L 48.648 48.894 +0.246 82.168 82.404 +0.236 CONVNEXT-T (LIU ET AL., 2022) 45.024 45.300 +0.276 80.668 80.932 +0.264 CONVNEXT-S 47.736 47.866 +0.130 82.472 82.650 +0.178 CONVNEXT-B 48.376 48.684 +0.308 82.934 83.038 +0.104",
+          "start": 34021,
+          "end": 34545
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "Table 1. Summarization of mIoU (%) from semantic segmentation experiments with multi-stage feature fusion using UPerHead.",
+          "start": 33674,
+          "end": 33795
+        }
+      ],
+      "expected_answer": "9 backbones (Swin-T, Swin-S, Swin-B, Twins-SVT-S, Twins-SVT-B, Twins-SVT-L, ConvNeXt-T, ConvNeXt-S, and ConvNeXt-B).",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:52:00+05:30"
+    },
+    {
+      "id": "2402.01149_q11",
+      "question": "How does ScaleEqualizer differ from common normalization operations such as BatchNorm and LayerNorm in how it uses statistics and in computational cost?",
+      "type": "comparison",
+      "gold_direct": [
+        {
+          "quote": "Once the global mean and std are obtained, they can be set as fixed constants during training, which simplifies forward and backward operations for the scale equalizer.",
+          "start": 27502,
+          "end": 27670
+        },
+        {
+          "quote": "By contrast, mean and std are not constants for common normalization operations such as batch normaliza- tion or layer normalization because they use a mean and std of a current incoming feature.",
+          "start": 27671,
+          "end": 27866
+        },
+        {
+          "quote": "Thus, compared with existing normalization operations, the proposed scale equalizer can be implemented with little extra cost.",
+          "start": 27867,
+          "end": 27993
+        }
+      ],
+      "gold_supporting": [],
+      "expected_answer": "ScaleEqualizer treats the obtained global mean and standard deviation as fixed constants during training, simplifying forward and backward operations. In contrast, BatchNorm and LayerNorm use the mean and standard deviation of the current incoming feature. The paper states that ScaleEqualizer can be implemented with little extra cost.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:52:00+05:30"
+    },
+    {
+      "id": "2402.01149_q12",
+      "question": "What normalization transformation does ScaleEqualizer apply to a target feature x?",
+      "type": "equation",
+      "gold_direct": [
+        {
+          "quote": "Specifically, our proposed scale equalizer normalizes target feature x using global mean µ and global std σ as ScaleEqualizer(x) := (x −µ)/σ.",
+          "start": 27218,
+          "end": 27359
+        }
+      ],
+      "gold_supporting": [
+        {
+          "quote": "The global mean and std are scalars computed from the target fea- ture x across the training dataset, which can be performed before training.",
+          "start": 27360,
+          "end": 27501
+        }
+      ],
+      "expected_answer": "ScaleEqualizer transforms the target feature using (x - μ) / σ, where μ is the global mean and σ is the global standard deviation.",
+      "answerable": true,
+      "annotated_at": "2026-12-06T17:55:00+05:30"
+    },
+    {
+      "id": "2402.01149_q13",
+      "question": "What wall-clock training time speedup (in hours) is reported for `ScaleEqualizer` on ADE20K when using a `Swin-L` backbone?",
+      "type": "unanswerable",
+      "gold_direct": [],
+      "gold_supporting": [],
+      "expected_answer": "Unanswerable from the paper; neither Swin-L nor wall-clock training time speedups in hours are reported.",
+      "answerable": false,
+      "annotated_at": "2026-12-06T17:55:00+05:30"
+    },
+    {
+      "id": "2402.01149_q14",
+      "question": "What mIoU score does `ScaleEqualizer` achieve on the COCO-Stuff-164k benchmark when paired with SegFormer-B5?",
+      "type": "unanswerable",
+      "gold_direct": [],
+      "gold_supporting": [],
+      "expected_answer": "Unanswerable from the paper; neither COCO-Stuff-164k nor SegFormer-B5 is evaluated or mentioned.",
+      "answerable": false,
+      "annotated_at": "2026-12-06T17:55:00+05:30"
+    }
+  ]
+}
