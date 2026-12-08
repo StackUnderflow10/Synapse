@@ -1,0 +1,360 @@
+{
+  "chunk_5_qa01": {
+    "old_to_new_mapping": {
+      "E1.S1": [
+        "E1.H1"
+      ],
+      "E1.S2": [
+        "E1.S1"
+      ],
+      "E1.S3": [
+        "E1.S2",
+        "E1.H2",
+        "E1.S3"
+      ],
+      "E1.S4": [
+        "E1.S4"
+      ],
+      "E1.S5": [
+        "E1.S5"
+      ],
+      "E1.S6": [
+        "E1.S6"
+      ],
+      "E1.S7": [
+        "E1.S7"
+      ],
+      "E1.S8": [
+        "E1.S8"
+      ],
+      "E1.S9": [
+        "E1.S9"
+      ],
+      "E1.S10": [
+        "E1.S10"
+      ],
+      "E1.S11": [
+        "E1.S11"
+      ],
+      "E1.S12": [
+        "E1.S12"
+      ],
+      "E1.S13": [
+        "E1.S13",
+        "E1.H3",
+        "E1.S14"
+      ],
+      "E1.S14": [
+        "E1.S15"
+      ]
+    },
+    "old_E1_S13": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i. 3.2 Attention An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.",
+    "new_items_for_E1_S13": [
+      {
+        "id": "E1.S13",
+        "evidence_group": "E1",
+        "chunk_id": "1706.03762_chunk_5",
+        "paper_id": "1706.03762",
+        "section": "model_architecture",
+        "page": 3,
+        "unit_type": "prose",
+        "block_id": 5,
+        "subsection": "3.1",
+        "figure_attribution": null,
+        "start": 1444,
+        "end": 1638,
+        "text": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i."
+      },
+      {
+        "id": "E1.H3",
+        "evidence_group": "E1",
+        "chunk_id": "1706.03762_chunk_5",
+        "paper_id": "1706.03762",
+        "section": "model_architecture",
+        "page": 3,
+        "unit_type": "heading",
+        "block_id": 6,
+        "subsection": "3.2",
+        "figure_attribution": null,
+        "start": 1639,
+        "end": 1652,
+        "text": "3.2 Attention"
+      },
+      {
+        "id": "E1.S14",
+        "evidence_group": "E1",
+        "chunk_id": "1706.03762_chunk_5",
+        "paper_id": "1706.03762",
+        "section": "model_architecture",
+        "page": 3,
+        "unit_type": "prose",
+        "block_id": 6,
+        "subsection": "3.2",
+        "figure_attribution": null,
+        "start": 1653,
+        "end": 1812,
+        "text": "An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors."
+      }
+    ]
+  },
+  "chunk_6_qa02": {
+    "old_to_new_mapping": {
+      "E1.S1": [
+        "E1.H1"
+      ],
+      "E1.S2": [
+        "E1.S1"
+      ],
+      "E1.S3": [
+        "E1.S2",
+        "E1.H2",
+        "E1.S3"
+      ],
+      "E1.S4": [
+        "E1.S4"
+      ],
+      "E1.S5": [
+        "E1.S5"
+      ],
+      "E1.S6": [
+        "E1.S6"
+      ],
+      "E1.S7": [
+        "E1.S7"
+      ],
+      "E1.S8": [
+        "E1.S8"
+      ],
+      "E1.S9": [
+        "E1.S9"
+      ],
+      "E1.S10": [
+        "E1.S10"
+      ],
+      "E1.S11": [
+        "E1.S11"
+      ],
+      "E1.S12": [
+        "E1.S12"
+      ],
+      "E1.S13": [
+        "E1.S13"
+      ],
+      "E1.S14": [
+        "E1.S14",
+        "E1.H3",
+        "E1.S15"
+      ],
+      "E1.S15": [
+        "E1.S16"
+      ],
+      "E1.S16": [
+        "E1.S17"
+      ]
+    },
+    "old_E1_S14": "To counteract this effect, we scale the dot products by 1 √dk . 3.2.2 Multi-Head Attention Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively.",
+    "new_items_for_E1_S14": [
+      {
+        "id": "E1.S14",
+        "evidence_group": "E1",
+        "chunk_id": "1706.03762_chunk_6",
+        "paper_id": "1706.03762",
+        "section": "model_architecture",
+        "page": 4,
+        "unit_type": "prose",
+        "block_id": 1,
+        "subsection": "3.2.1",
+        "figure_attribution": null,
+        "start": 1818,
+        "end": 1881,
+        "text": "To counteract this effect, we scale the dot products by 1 √dk ."
+      },
+      {
+        "id": "E1.H3",
+        "evidence_group": "E1",
+        "chunk_id": "1706.03762_chunk_6",
+        "paper_id": "1706.03762",
+        "section": "model_architecture",
+        "page": 4,
+        "unit_type": "heading",
+        "block_id": 2,
+        "subsection": "3.2.2",
+        "figure_attribution": null,
+        "start": 1882,
+        "end": 1908,
+        "text": "3.2.2 Multi-Head Attention"
+      },
+      {
+        "id": "E1.S15",
+        "evidence_group": "E1",
+        "chunk_id": "1706.03762_chunk_6",
+        "paper_id": "1706.03762",
+        "section": "model_architecture",
+        "page": 4,
+        "unit_type": "prose",
+        "block_id": 2,
+        "subsection": "3.2.2",
+        "figure_attribution": null,
+        "start": 1909,
+        "end": 2174,
+        "text": "Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively."
+      }
+    ]
+  },
+  "chunk_23_qa10_fig3": [
+    {
+      "id": "E2.S1",
+      "evidence_group": "E2",
+      "chunk_id": "1706.03762_chunk_23",
+      "paper_id": "1706.03762",
+      "section": "attention_visualizations",
+      "page": 13,
+      "unit_type": "figure_caption",
+      "block_id": 1,
+      "subsection": "root",
+      "figure_attribution": {
+        "figure_number": "3",
+        "figure_label": "Figure 3",
+        "caption_unit_id": "E2.S1"
+      },
+      "start": 35,
+      "end": 166,
+      "text": "Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6."
+    },
+    {
+      "id": "E2.S2",
+      "evidence_group": "E2",
+      "chunk_id": "1706.03762_chunk_23",
+      "paper_id": "1706.03762",
+      "section": "attention_visualizations",
+      "page": 13,
+      "unit_type": "prose",
+      "block_id": 1,
+      "subsection": "root",
+      "figure_attribution": {
+        "figure_number": "3",
+        "figure_label": "Figure 3",
+        "caption_unit_id": "E2.S1"
+      },
+      "start": 167,
+      "end": 296,
+      "text": "Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’."
+    },
+    {
+      "id": "E2.S3",
+      "evidence_group": "E2",
+      "chunk_id": "1706.03762_chunk_23",
+      "paper_id": "1706.03762",
+      "section": "attention_visualizations",
+      "page": 13,
+      "unit_type": "prose",
+      "block_id": 1,
+      "subsection": "root",
+      "figure_attribution": {
+        "figure_number": "3",
+        "figure_label": "Figure 3",
+        "caption_unit_id": "E2.S1"
+      },
+      "start": 297,
+      "end": 346,
+      "text": "Attentions here shown only for the word ‘making’."
+    },
+    {
+      "id": "E2.S4",
+      "evidence_group": "E2",
+      "chunk_id": "1706.03762_chunk_23",
+      "paper_id": "1706.03762",
+      "section": "attention_visualizations",
+      "page": 13,
+      "unit_type": "prose",
+      "block_id": 1,
+      "subsection": "root",
+      "figure_attribution": {
+        "figure_number": "3",
+        "figure_label": "Figure 3",
+        "caption_unit_id": "E2.S1"
+      },
+      "start": 347,
+      "end": 390,
+      "text": "Different colors represent different heads."
+    },
+    {
+      "id": "E2.S5",
+      "evidence_group": "E2",
+      "chunk_id": "1706.03762_chunk_23",
+      "paper_id": "1706.03762",
+      "section": "attention_visualizations",
+      "page": 13,
+      "unit_type": "prose",
+      "block_id": 1,
+      "subsection": "root",
+      "figure_attribution": {
+        "figure_number": "3",
+        "figure_label": "Figure 3",
+        "caption_unit_id": "E2.S1"
+      },
+      "start": 391,
+      "end": 415,
+      "text": "Best viewed in color. 13"
+    }
+  ],
+  "chunk_25_qa10_fig5": [
+    {
+      "id": "E1.S1",
+      "evidence_group": "E1",
+      "chunk_id": "1706.03762_chunk_25",
+      "paper_id": "1706.03762",
+      "section": "attention_visualizations",
+      "page": 15,
+      "unit_type": "figure_caption",
+      "block_id": 1,
+      "subsection": "root",
+      "figure_attribution": {
+        "figure_number": "5",
+        "figure_label": "Figure 5",
+        "caption_unit_id": "E1.S1"
+      },
+      "start": 35,
+      "end": 143,
+      "text": "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence."
+    },
+    {
+      "id": "E1.S2",
+      "evidence_group": "E1",
+      "chunk_id": "1706.03762_chunk_25",
+      "paper_id": "1706.03762",
+      "section": "attention_visualizations",
+      "page": 15,
+      "unit_type": "prose",
+      "block_id": 1,
+      "subsection": "root",
+      "figure_attribution": {
+        "figure_number": "5",
+        "figure_label": "Figure 5",
+        "caption_unit_id": "E1.S1"
+      },
+      "start": 144,
+      "end": 250,
+      "text": "We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6."
+    },
+    {
+      "id": "E1.S3",
+      "evidence_group": "E1",
+      "chunk_id": "1706.03762_chunk_25",
+      "paper_id": "1706.03762",
+      "section": "attention_visualizations",
+      "page": 15,
+      "unit_type": "prose",
+      "block_id": 1,
+      "subsection": "root",
+      "figure_attribution": {
+        "figure_number": "5",
+        "figure_label": "Figure 5",
+        "caption_unit_id": "E1.S1"
+      },
+      "start": 251,
+      "end": 307,
+      "text": "The heads clearly learned to perform different tasks. 15"
+    }
+  ]
+}
