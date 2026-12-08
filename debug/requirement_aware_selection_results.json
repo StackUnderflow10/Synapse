@@ -1,0 +1,3774 @@
+{
+  "live_ollama_calls": 10,
+  "examples": {
+    "qa_01": {
+      "question": "What is the overall architecture of the Transformer encoder and decoder stacks, including layer counts, sub-layers, and hidden dimensionality?",
+      "num_requirements": 5,
+      "expected_chunks": [
+        "1706.03762_chunk_5"
+      ],
+      "gold_e_units_in_retrieved": [
+        "E1.S3",
+        "E1.S4",
+        "E1.S5",
+        "E1.S6",
+        "E1.S7",
+        "E1.S8",
+        "E1.S9",
+        "E1.S10",
+        "E1.S11",
+        "E1.S12"
+      ],
+      "gold_e_units_in_retained": [
+        "E1.S3",
+        "E1.S4",
+        "E1.S5",
+        "E1.S6",
+        "E1.S7",
+        "E1.S8",
+        "E1.S9",
+        "E1.S10",
+        "E1.S11",
+        "E1.S12"
+      ],
+      "unretrieved_gold_evidence": [],
+      "reqs_with_no_retrieved_support": [],
+      "reqs_with_retrieved_but_no_selected": [],
+      "stage1_routing": {
+        "raw_response": "{\n  \"requirements\": [\n    {\n      \"requirement_id\": \"R1\",\n      \"description\": \"Describe the overall architecture of the Transformer encoder stack, including layer counts and sub-layers.\",\n      \"supporting_chunks\": [\"CHUNK_01\"]\n    ,\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"description\": \"Describe the overall architecture of the Transformer decoder stack, including layer counts and sub-layers.\",\n      \"supporting_chunks\": [\"CHUNK_01\", \"CHUNK_04\"]\n    ,\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R3\",\n      \"description\": \"Describe the architecture of attention mechanisms in both encoder and decoder stacks, including multi-head attention.\",\n      \"supporting_chunks\": [\"CHUNK_01\", \"CHUNK_02\"]\n    ,\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R4\",\n      \"description\": \"Describe the architecture of position-wise feed-forward networks in both encoder and decoder stacks, including their dimensions.\",\n      \"supporting_chunks\": [\"CHUNK_01\", \"CHUNK_04\"]\n    ,\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R5\",\n      \"description\": \"Describe the architecture of embeddings and softmax in both encoder and decoder stacks, including their dimensions.\",\n      \"supporting_chunks\": [\"CHUNK_01\", \"CHUNK_04\"]\n    ,\n      \"status\": \"found\"\n    }\n  ],\n  \"retained_chunks\": [\n    \"CHUNK_01\",\n    \"CHUNK_02\",\n    \"CHUNK_04\"\n  ]\n  , \"rejected_chunks\": []\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Describe the overall architecture of the Transformer encoder stack, including layer counts and sub-layers.",
+            "supporting_chunks": [
+              "CHUNK_01"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Describe the overall architecture of the Transformer decoder stack, including layer counts and sub-layers.",
+            "supporting_chunks": [
+              "CHUNK_01",
+              "CHUNK_04"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R3",
+            "description": "Describe the architecture of attention mechanisms in both encoder and decoder stacks, including multi-head attention.",
+            "supporting_chunks": [
+              "CHUNK_01",
+              "CHUNK_02"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R4",
+            "description": "Describe the architecture of position-wise feed-forward networks in both encoder and decoder stacks, including their dimensions.",
+            "supporting_chunks": [
+              "CHUNK_01",
+              "CHUNK_04"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R5",
+            "description": "Describe the architecture of embeddings and softmax in both encoder and decoder stacks, including their dimensions.",
+            "supporting_chunks": [
+              "CHUNK_01",
+              "CHUNK_04"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_chunk_labels": [
+          "CHUNK_01",
+          "CHUNK_04",
+          "CHUNK_02"
+        ],
+        "retained_chunk_ids": [
+          "1706.03762_chunk_5",
+          "1706.03762_chunk_8",
+          "1706.03762_chunk_7"
+        ],
+        "unknown_chunk_labels": [],
+        "chunk_precision": 0.3333,
+        "chunk_recall": 1.0
+      },
+      "stage2_selection": {
+        "raw_response": "{\n   \"requirements\": [\n     {\n       \"requirement_id\": \"R1\", \"selected_units\": [\"UNIT_003\", \"UNIT_004\"], \"status\": \"supported\"\n     },\n     {\n       \"requirement_id\": \"R2\", \"selected_units\": [\"UNIT_019\", \"UNIT_028\", \"UNIT_035\", \"UNIT_043\"], \"status\": \"supported\"\n     },\n     {\n       \"requirement_id\": \"R3\", \"selected_units\": [\"UNIT_014\", \"UNIT_024\", \"UNIT_025\", \"UNIT_026\", \"UNIT_027\", \"UNIT_029\"], \"status\": \"supported\"\n     },\n     {\n       \"requirement_id\": \"R4\", \"selected_units\": [\"UNIT_021\", \"UNIT_038\", \"UNIT_039\", \"UNIT_040\", \"UNIT_041\"], \"status\": \"supported\"\n     },\n     {\n       \"requirement_id\": \"R5\", \"selected_units\": [\"UNIT_002\", \"UNIT_017\", \"UNIT_018\", \"UNIT_019\", \"UNIT_020\"], \"status\": \"supported\"\n     }\n   ]\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "selected_units": [
+              "UNIT_003",
+              "UNIT_004"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R2",
+            "selected_units": [
+              "UNIT_019",
+              "UNIT_028",
+              "UNIT_035",
+              "UNIT_043"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R3",
+            "selected_units": [
+              "UNIT_014",
+              "UNIT_024",
+              "UNIT_025",
+              "UNIT_026",
+              "UNIT_027",
+              "UNIT_029"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R4",
+            "selected_units": [
+              "UNIT_021",
+              "UNIT_038",
+              "UNIT_039",
+              "UNIT_040",
+              "UNIT_041"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R5",
+            "selected_units": [
+              "UNIT_002",
+              "UNIT_017",
+              "UNIT_018",
+              "UNIT_019",
+              "UNIT_020"
+            ],
+            "status": "supported"
+          }
+        ],
+        "selected_unit_labels": [
+          "UNIT_003",
+          "UNIT_004",
+          "UNIT_019",
+          "UNIT_028",
+          "UNIT_035",
+          "UNIT_043",
+          "UNIT_014",
+          "UNIT_024",
+          "UNIT_025",
+          "UNIT_026",
+          "UNIT_027",
+          "UNIT_029",
+          "UNIT_021",
+          "UNIT_038",
+          "UNIT_039",
+          "UNIT_040",
+          "UNIT_041",
+          "UNIT_002",
+          "UNIT_017",
+          "UNIT_018",
+          "UNIT_020"
+        ],
+        "selected_e_uids": [
+          "E1.S3",
+          "E1.S4",
+          "E4.S4",
+          "E2.S8",
+          "E2.S15",
+          "E2.S23",
+          "E1.S14",
+          "E2.S4",
+          "E2.S5",
+          "E2.S6",
+          "E2.S7",
+          "E2.S9",
+          "E2.S1",
+          "E2.S18",
+          "E2.S19",
+          "E2.S20",
+          "E2.S21",
+          "E1.S2",
+          "E4.S2",
+          "E4.S3",
+          "E4.S5"
+        ],
+        "unknown_unit_labels": [],
+        "conditional_precision": 0.0952,
+        "conditional_recall": 0.2,
+        "end_to_end_metrics": {
+          "total_units": 21,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4"
+          ],
+          "irrelevant_units": [
+            "E4.S4",
+            "E2.S8",
+            "E2.S15",
+            "E2.S23",
+            "E1.S14",
+            "E2.S4",
+            "E2.S5",
+            "E2.S6",
+            "E2.S7",
+            "E2.S9",
+            "E2.S1",
+            "E2.S18",
+            "E2.S19",
+            "E2.S20",
+            "E2.S21",
+            "E1.S2",
+            "E4.S2",
+            "E4.S3",
+            "E4.S5"
+          ],
+          "unit_precision": 0.0952,
+          "unit_recall_within_retrieved": 0.2,
+          "irrelevant_unit_ratio": 0.9048,
+          "gold_chunk_precision": 0.3333,
+          "gold_chunk_recall": 1.0
+        },
+        "selected_units_detail": [
+          {
+            "unit_label": "UNIT_003",
+            "e_uid": "E1.S3",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S3",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "unit_type": "prose",
+            "block_id": 4,
+            "subsection": "3.1",
+            "figure_attribution": null,
+            "start": 322,
+            "end": 392,
+            "sep_before": " ",
+            "text": "Encoder: The encoder is composed of a stack of N = 6 identical layers."
+          },
+          {
+            "unit_label": "UNIT_004",
+            "e_uid": "E1.S4",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S4",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "unit_type": "prose",
+            "block_id": 4,
+            "subsection": "3.1",
+            "figure_attribution": null,
+            "start": 393,
+            "end": 423,
+            "sep_before": " ",
+            "text": "Each layer has two sub-layers."
+          },
+          {
+            "unit_label": "UNIT_019",
+            "e_uid": "E4.S4",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S4",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_8",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "start": 428,
+            "end": 566,
+            "sep_before": " ",
+            "text": "In our model, we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation, similar to [30]."
+          },
+          {
+            "unit_label": "UNIT_028",
+            "e_uid": "E2.S8",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S8",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 681,
+            "end": 822,
+            "sep_before": " ",
+            "text": "Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality."
+          },
+          {
+            "unit_label": "UNIT_035",
+            "e_uid": "E2.S15",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S15",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 1856,
+            "end": 2023,
+            "sep_before": " ",
+            "text": "We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections."
+          },
+          {
+            "unit_label": "UNIT_043",
+            "e_uid": "E2.S23",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S23",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 3,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "start": 2874,
+            "end": 3017,
+            "sep_before": " ",
+            "text": "We also use the usual learned linear transfor- mation and softmax function to convert the decoder output to predicted next-token probabilities."
+          },
+          {
+            "unit_label": "UNIT_014",
+            "e_uid": "E1.S14",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S14",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "unit_type": "prose",
+            "block_id": 6,
+            "subsection": "3.2",
+            "figure_attribution": null,
+            "start": 1653,
+            "end": 1812,
+            "sep_before": " ",
+            "text": "An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors."
+          },
+          {
+            "unit_label": "UNIT_024",
+            "e_uid": "E2.S4",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S4",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 284,
+            "end": 338,
+            "sep_before": " ",
+            "text": "With a single attention head, averaging inhibits this."
+          },
+          {
+            "unit_label": "UNIT_025",
+            "e_uid": "E2.S5",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S5",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 339,
+            "end": 564,
+            "sep_before": " ",
+            "text": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)W O where headi = Attention(QW Q i , KW K i , V W V i ) Where the projections are parameter matrices W Q i ∈Rdmodel×dk, W K i ∈Rdmodel×dk, W V i ∈Rdmodel×dv and W O ∈Rhdv×dmodel."
+          },
+          {
+            "unit_label": "UNIT_026",
+            "e_uid": "E2.S6",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S6",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 565,
+            "end": 630,
+            "sep_before": " ",
+            "text": "In this work we employ h = 8 parallel attention layers, or heads."
+          },
+          {
+            "unit_label": "UNIT_027",
+            "e_uid": "E2.S7",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S7",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 631,
+            "end": 680,
+            "sep_before": " ",
+            "text": "For each of these we use dk = dv = dmodel/h = 64."
+          },
+          {
+            "unit_label": "UNIT_029",
+            "e_uid": "E2.S9",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S9",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 855,
+            "end": 1093,
+            "sep_before": " ",
+            "text": "in our Model The Transformer uses multi-head attention in three different ways: • In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder."
+          },
+          {
+            "unit_label": "UNIT_021",
+            "e_uid": "E2.S1",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S1",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 29,
+            "end": 43,
+            "sep_before": "\n\n",
+            "text": "output values."
+          },
+          {
+            "unit_label": "UNIT_038",
+            "e_uid": "E2.S18",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S18",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.3",
+            "figure_attribution": null,
+            "start": 2272,
+            "end": 2350,
+            "sep_before": " ",
+            "text": "This consists of two linear transformations with a ReLU activation in between."
+          },
+          {
+            "unit_label": "UNIT_039",
+            "e_uid": "E2.S19",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S19",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.3",
+            "figure_attribution": null,
+            "start": 2351,
+            "end": 2512,
+            "sep_before": " ",
+            "text": "FFN(x) = max(0, xW1 + b1)W2 + b2 (2) While the linear transformations are the same across different positions, they use different parameters from layer to layer."
+          },
+          {
+            "unit_label": "UNIT_040",
+            "e_uid": "E2.S20",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S20",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.3",
+            "figure_attribution": null,
+            "start": 2513,
+            "end": 2586,
+            "sep_before": " ",
+            "text": "Another way of describing this is as two convolutions with kernel size 1."
+          },
+          {
+            "unit_label": "UNIT_041",
+            "e_uid": "E2.S21",
+            "chunk_label": "CHUNK_02",
+            "id": "E2.S21",
+            "evidence_group": "E2",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.3",
+            "figure_attribution": null,
+            "start": 2587,
+            "end": 2693,
+            "sep_before": " ",
+            "text": "The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048."
+          },
+          {
+            "unit_label": "UNIT_002",
+            "e_uid": "E1.S2",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S2",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 77,
+            "end": 290,
+            "sep_before": " ",
+            "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively."
+          },
+          {
+            "unit_label": "UNIT_017",
+            "e_uid": "E4.S2",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S2",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_8",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "start": 131,
+            "end": 283,
+            "sep_before": " ",
+            "text": "Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel."
+          },
+          {
+            "unit_label": "UNIT_018",
+            "e_uid": "E4.S3",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S3",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_8",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "start": 284,
+            "end": 427,
+            "sep_before": " ",
+            "text": "We also use the usual learned linear transfor- mation and softmax function to convert the decoder output to predicted next-token probabilities."
+          },
+          {
+            "unit_label": "UNIT_020",
+            "e_uid": "E4.S5",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S5",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_8",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "start": 567,
+            "end": 631,
+            "sep_before": " ",
+            "text": "In the embedding layers, we multiply those weights by √dmodel. 5"
+          }
+        ]
+      },
+      "stage3_expanded": {
+        "added_e_uids": [
+          "E1.S5",
+          "E1.S15",
+          "E2.S2",
+          "E2.S3",
+          "E2.S10",
+          "E2.S14",
+          "E2.S16",
+          "E2.S17",
+          "E2.S22",
+          "E2.S24"
+        ],
+        "added_relevant_units": [
+          "E1.S5"
+        ],
+        "added_irrelevant_units": [
+          "E1.S15",
+          "E2.S2",
+          "E2.S3",
+          "E2.S10",
+          "E2.S14",
+          "E2.S16",
+          "E2.S17",
+          "E2.S22",
+          "E2.S24"
+        ],
+        "end_to_end_metrics": {
+          "total_units": 31,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S5"
+          ],
+          "irrelevant_units": [
+            "E1.S2",
+            "E1.S14",
+            "E1.S15",
+            "E2.S1",
+            "E2.S2",
+            "E2.S3",
+            "E2.S4",
+            "E2.S5",
+            "E2.S6",
+            "E2.S7",
+            "E2.S8",
+            "E2.S9",
+            "E2.S10",
+            "E2.S14",
+            "E2.S15",
+            "E2.S16",
+            "E2.S17",
+            "E2.S18",
+            "E2.S19",
+            "E2.S20",
+            "E2.S21",
+            "E2.S22",
+            "E2.S23",
+            "E2.S24",
+            "E4.S2",
+            "E4.S3",
+            "E4.S4",
+            "E4.S5"
+          ],
+          "unit_precision": 0.0968,
+          "unit_recall_within_retrieved": 0.3,
+          "irrelevant_unit_ratio": 0.9032,
+          "gold_chunk_precision": 0.3333,
+          "gold_chunk_recall": 1.0
+        },
+        "units": [
+          {
+            "unit_id": "E1.S2",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "start": 77,
+            "end": 290,
+            "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively."
+          },
+          {
+            "unit_id": "E1.S3",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 4,
+            "subsection": "3.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "start": 322,
+            "end": 392,
+            "text": "Encoder: The encoder is composed of a stack of N = 6 identical layers."
+          },
+          {
+            "unit_id": "E1.S4",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 4,
+            "subsection": "3.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "start": 393,
+            "end": 423,
+            "text": "Each layer has two sub-layers."
+          },
+          {
+            "unit_id": "E1.S5",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 4,
+            "subsection": "3.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "start": 424,
+            "end": 556,
+            "text": "The first is a multi-head self-attention mechanism, and the second is a simple, position- wise fully connected feed-forward network."
+          },
+          {
+            "unit_id": "E1.S14",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 6,
+            "subsection": "3.2",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "start": 1653,
+            "end": 1812,
+            "text": "An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors."
+          },
+          {
+            "unit_id": "E1.S15",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 6,
+            "subsection": "3.2",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "start": 1813,
+            "end": 1855,
+            "text": "The output is computed as a weighted sum 3"
+          },
+          {
+            "unit_id": "E2.S1",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 29,
+            "end": 43,
+            "text": "output values."
+          },
+          {
+            "unit_id": "E2.S2",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 44,
+            "end": 148,
+            "text": "These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2."
+          },
+          {
+            "unit_id": "E2.S3",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 149,
+            "end": 283,
+            "text": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions."
+          },
+          {
+            "unit_id": "E2.S4",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 284,
+            "end": 338,
+            "text": "With a single attention head, averaging inhibits this."
+          },
+          {
+            "unit_id": "E2.S5",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 339,
+            "end": 564,
+            "text": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)W O where headi = Attention(QW Q i , KW K i , V W V i ) Where the projections are parameter matrices W Q i ∈Rdmodel×dk, W K i ∈Rdmodel×dk, W V i ∈Rdmodel×dv and W O ∈Rhdv×dmodel."
+          },
+          {
+            "unit_id": "E2.S6",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 565,
+            "end": 630,
+            "text": "In this work we employ h = 8 parallel attention layers, or heads."
+          },
+          {
+            "unit_id": "E2.S7",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 631,
+            "end": 680,
+            "text": "For each of these we use dk = dv = dmodel/h = 64."
+          },
+          {
+            "unit_id": "E2.S8",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 681,
+            "end": 822,
+            "text": "Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality."
+          },
+          {
+            "unit_id": "E2.S9",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 855,
+            "end": 1093,
+            "text": "in our Model The Transformer uses multi-head attention in three different ways: • In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder."
+          },
+          {
+            "unit_id": "E2.S10",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 1094,
+            "end": 1187,
+            "text": "This allows every position in the decoder to attend over all positions in the input sequence."
+          },
+          {
+            "unit_id": "E2.S14",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 1754,
+            "end": 1855,
+            "text": "We need to prevent leftward information flow in the decoder to preserve the auto-regressive property."
+          },
+          {
+            "unit_id": "E2.S15",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 1856,
+            "end": 2023,
+            "text": "We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections."
+          },
+          {
+            "unit_id": "E2.S16",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 2024,
+            "end": 2037,
+            "text": "See Figure 2."
+          },
+          {
+            "unit_id": "E2.S17",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 2078,
+            "end": 2271,
+            "text": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically."
+          },
+          {
+            "unit_id": "E2.S18",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 2272,
+            "end": 2350,
+            "text": "This consists of two linear transformations with a ReLU activation in between."
+          },
+          {
+            "unit_id": "E2.S19",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 2351,
+            "end": 2512,
+            "text": "FFN(x) = max(0, xW1 + b1)W2 + b2 (2) While the linear transformations are the same across different positions, they use different parameters from layer to layer."
+          },
+          {
+            "unit_id": "E2.S20",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 2513,
+            "end": 2586,
+            "text": "Another way of describing this is as two convolutions with kernel size 1."
+          },
+          {
+            "unit_id": "E2.S21",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 2587,
+            "end": 2693,
+            "text": "The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048."
+          },
+          {
+            "unit_id": "E2.S22",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 3,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 2721,
+            "end": 2873,
+            "text": "Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel."
+          },
+          {
+            "unit_id": "E2.S23",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 3,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 2874,
+            "end": 3017,
+            "text": "We also use the usual learned linear transfor- mation and softmax function to convert the decoder output to predicted next-token probabilities."
+          },
+          {
+            "unit_id": "E2.S24",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 3,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 3018,
+            "end": 3096,
+            "text": "In our model, we share the same weight matrix between the two embedding layers"
+          },
+          {
+            "unit_id": "E4.S2",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_8",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 131,
+            "end": 283,
+            "text": "Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel."
+          },
+          {
+            "unit_id": "E4.S3",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_8",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 284,
+            "end": 427,
+            "text": "We also use the usual learned linear transfor- mation and softmax function to convert the decoder output to predicted next-token probabilities."
+          },
+          {
+            "unit_id": "E4.S4",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_8",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 428,
+            "end": 566,
+            "text": "In our model, we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation, similar to [30]."
+          },
+          {
+            "unit_id": "E4.S5",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.4",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_8",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 567,
+            "end": 631,
+            "text": "In the embedding layers, we multiply those weights by √dmodel. 5"
+          }
+        ]
+      },
+      "baselines": {
+        "A_single_stage_expanded": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S5",
+            "E1.S6",
+            "E1.S7",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11",
+            "E1.S12"
+          ],
+          "irrelevant_units": [
+            "E1.S2"
+          ],
+          "unit_precision": 0.9091,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.0909,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0,
+          "fact_coverage": "5/5",
+          "added_relevant_units": [
+            "E1.S12"
+          ],
+          "added_irrelevant_units": []
+        },
+        "B_corrected_two_stage_expanded": {
+          "total_units": 38,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S5",
+            "E1.S6",
+            "E1.S7",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11",
+            "E1.S12"
+          ],
+          "irrelevant_units": [
+            "E1.S2",
+            "E1.S13",
+            "E1.S14",
+            "E1.S15",
+            "E2.S1",
+            "E2.S2",
+            "E2.S3",
+            "E2.S4",
+            "E2.S5",
+            "E2.S6",
+            "E2.S7",
+            "E2.S8",
+            "E2.S9",
+            "E2.S10",
+            "E2.S11",
+            "E2.S12",
+            "E2.S13",
+            "E2.S14",
+            "E2.S15",
+            "E2.S16",
+            "E2.S17",
+            "E2.S18",
+            "E2.S19",
+            "E2.S20",
+            "E2.S21",
+            "E2.S22",
+            "E2.S23",
+            "E2.S24"
+          ],
+          "unit_precision": 0.2632,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.7368,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 1.0
+        }
+      },
+      "exact_source_integrity": true
+    },
+    "qa_02": {
+      "question": "Why does the Transformer scale dot products by 1/sqrt(dk) in Scaled Dot-Product Attention?",
+      "num_requirements": 5,
+      "expected_chunks": [
+        "1706.03762_chunk_6"
+      ],
+      "gold_e_units_in_retrieved": [
+        "E1.S13",
+        "E1.S14"
+      ],
+      "gold_e_units_in_retained": [
+        "E1.S13",
+        "E1.S14"
+      ],
+      "unretrieved_gold_evidence": [],
+      "reqs_with_no_retrieved_support": [],
+      "reqs_with_retrieved_but_no_selected": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "stage1_routing": {
+        "raw_response": "{\n  \"requirements\": [\n    {\n      \"requirement_id\": \"R1\",\n      \"description\": \"Explain why scaling dot products by 1/sqrt(dk) is necessary in Scaled Dot-Product Attention.\",\n      \"supporting_chunks\": [\"CHUNK_01\"]\n   ,\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"description\": \"Describe the effect of large dot products on softmax function and why scaling is applied to counteract this issue.\",\n      \"supporting_chunks\": [\"CHUNK_01\"],\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R3\",\n      \"description\": \"Discuss how Multi-Head Attention improves the Transformer model's performance compared to single-head attention.\",\n      \"supporting_chunks\": [\"CHUNK_02\", \"CHUNK_04\"],\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R4\",\n      \"description\": \"Explain how positional embeddings are used in the Transformer model and why they might be replaced with learned positional embeddings.\",\n      \"supporting_chunks\": [\"CHUNK_02\", \"CHUNK_05\"],\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R5\",\n      \"description\": \"Discuss the impact of different attention mechanisms (e.g., dot-product vs. additive) on model performance and computational efficiency.\",\n      \"supporting_chunks\": [\"CHUNK_01\", \"CHUNK_02\"],\n      \"status\": \"found\"\n    }\n  ],\n  \"retained_chunks\": [\n    \"CHUNK_01\",\n    \"CHUNK_02\",\n    \"CHUNK_04\",\n    \"CHUNK_05\"\n  ]\n  , \"rejected_chunks\": []\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Explain why scaling dot products by 1/sqrt(dk) is necessary in Scaled Dot-Product Attention.",
+            "supporting_chunks": [
+              "CHUNK_01"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Describe the effect of large dot products on softmax function and why scaling is applied to counteract this issue.",
+            "supporting_chunks": [
+              "CHUNK_01"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R3",
+            "description": "Discuss how Multi-Head Attention improves the Transformer model's performance compared to single-head attention.",
+            "supporting_chunks": [
+              "CHUNK_02",
+              "CHUNK_04"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R4",
+            "description": "Explain how positional embeddings are used in the Transformer model and why they might be replaced with learned positional embeddings.",
+            "supporting_chunks": [
+              "CHUNK_02",
+              "CHUNK_05"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R5",
+            "description": "Discuss the impact of different attention mechanisms (e.g., dot-product vs. additive) on model performance and computational efficiency.",
+            "supporting_chunks": [
+              "CHUNK_01",
+              "CHUNK_02"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_chunk_labels": [
+          "CHUNK_01",
+          "CHUNK_02",
+          "CHUNK_04",
+          "CHUNK_05"
+        ],
+        "retained_chunk_ids": [
+          "1706.03762_chunk_6",
+          "1706.03762_chunk_15",
+          "1706.03762_chunk_18",
+          "1706.03762_chunk_3"
+        ],
+        "unknown_chunk_labels": [],
+        "chunk_precision": 0.25,
+        "chunk_recall": 1.0
+      },
+      "stage2_selection": {
+        "raw_response": "{\n    \"requirements\": [\n        {\n            \"requirement_id\": \"title\",\n            \"selected_units\": [\"UNIT_045\", \"UNIT_046\"]\n         ,\n        \"status\": \"partial\"\n    }\n]\n    }\n\n   ",
+        "requirements": [
+          {
+            "requirement_id": "title",
+            "selected_units": [
+              "UNIT_045",
+              "UNIT_046"
+            ],
+            "status": "partial"
+          }
+        ],
+        "selected_unit_labels": [
+          "UNIT_045",
+          "UNIT_046"
+        ],
+        "selected_e_uids": [
+          "E4.S7",
+          "E4.S8"
+        ],
+        "unknown_unit_labels": [],
+        "conditional_precision": 0.0,
+        "conditional_recall": 0.0,
+        "end_to_end_metrics": {
+          "total_units": 2,
+          "relevant_units": [],
+          "irrelevant_units": [
+            "E4.S7",
+            "E4.S8"
+          ],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 1.0,
+          "gold_chunk_precision": 0.0,
+          "gold_chunk_recall": 0.0
+        },
+        "selected_units_detail": [
+          {
+            "unit_label": "UNIT_045",
+            "e_uid": "E4.S7",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S7",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_18",
+            "paper_id": "1706.03762",
+            "section": "conclusion",
+            "page": 10,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 928,
+            "end": 996,
+            "sep_before": " ",
+            "text": "Making generation less sequential is another research goals of ours."
+          },
+          {
+            "unit_label": "UNIT_046",
+            "e_uid": "E4.S8",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S8",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_18",
+            "paper_id": "1706.03762",
+            "section": "conclusion",
+            "page": 10,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 997,
+            "end": 1108,
+            "sep_before": " ",
+            "text": "The code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor."
+          }
+        ]
+      },
+      "stage3_expanded": {
+        "added_e_uids": [
+          "E4.S6"
+        ],
+        "added_relevant_units": [],
+        "added_irrelevant_units": [
+          "E4.S6"
+        ],
+        "end_to_end_metrics": {
+          "total_units": 3,
+          "relevant_units": [],
+          "irrelevant_units": [
+            "E4.S6",
+            "E4.S7",
+            "E4.S8"
+          ],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 1.0,
+          "gold_chunk_precision": 0.0,
+          "gold_chunk_recall": 0.0
+        },
+        "units": [
+          {
+            "unit_id": "E4.S6",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_18",
+            "paper_id": "1706.03762",
+            "section": "conclusion",
+            "page": 10,
+            "start": 690,
+            "end": 927,
+            "text": "We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video."
+          },
+          {
+            "unit_id": "E4.S7",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_18",
+            "paper_id": "1706.03762",
+            "section": "conclusion",
+            "page": 10,
+            "start": 928,
+            "end": 996,
+            "text": "Making generation less sequential is another research goals of ours."
+          },
+          {
+            "unit_id": "E4.S8",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_18",
+            "paper_id": "1706.03762",
+            "section": "conclusion",
+            "page": 10,
+            "start": 997,
+            "end": 1108,
+            "text": "The code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor."
+          }
+        ]
+      },
+      "baselines": {
+        "A_single_stage_expanded": {
+          "total_units": 5,
+          "relevant_units": [
+            "E1.S13",
+            "E1.S14"
+          ],
+          "irrelevant_units": [
+            "E1.S4",
+            "E1.S5",
+            "E1.S6"
+          ],
+          "unit_precision": 0.4,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0,
+          "fact_coverage": "3/3",
+          "added_relevant_units": [
+            "E1.S13"
+          ],
+          "added_irrelevant_units": [
+            "E1.S4",
+            "E1.S6"
+          ]
+        },
+        "B_corrected_two_stage_expanded": {
+          "total_units": 14,
+          "relevant_units": [
+            "E1.S13",
+            "E1.S14"
+          ],
+          "irrelevant_units": [
+            "E1.S1",
+            "E1.S2",
+            "E1.S3",
+            "E1.S4",
+            "E1.S5",
+            "E1.S6",
+            "E1.S7",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11",
+            "E1.S12"
+          ],
+          "unit_precision": 0.1429,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.8571,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        }
+      },
+      "exact_source_integrity": true
+    },
+    "qa_03": {
+      "question": "What is Multi-Head Attention, how many heads and per-head dimensions are used, and why is it beneficial over single-head attention?",
+      "num_requirements": 3,
+      "expected_chunks": [
+        "1706.03762_chunk_6",
+        "1706.03762_chunk_7",
+        "1706.03762_chunk_7"
+      ],
+      "gold_e_units_in_retrieved": [
+        "E4.S15",
+        "E4.S16",
+        "E1.S3",
+        "E1.S4",
+        "E1.S6",
+        "E1.S7"
+      ],
+      "gold_e_units_in_retained": [
+        "E4.S15",
+        "E4.S16",
+        "E1.S3",
+        "E1.S4",
+        "E1.S6",
+        "E1.S7"
+      ],
+      "unretrieved_gold_evidence": [],
+      "reqs_with_no_retrieved_support": [],
+      "reqs_with_retrieved_but_no_selected": [],
+      "stage1_routing": {
+        "raw_response": "{\n  \"requirements\": [\n    {\n      \"requirement_id\": \"R1\",\n      \"description\": \"Explain what Multi-Head Attention is.\",\n      \"supporting_chunks\": [\"CHUNK_04\"]\n   ,\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"description\": \"Describe how many heads and per-head dimensions are used in Multi-Head Attention.\",\n      \"supporting_chunks\": [\"CHUNK_04\"],\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R3\",\n      \"description\": \"Explain why Multi-Head Attention is beneficial over single-head attention.\",\n      \"supporting_chunks\": [\"CHUNK_01\", \"CHUNK_05\"],\n      \"status\": \"found\"\n    }\n  ],\n  \"retained_chunks\": [\n    \"CHUNK_01\",\n    \"CHUNK_02\",\n    \"CHUNK_03\",\n    \"CHUNK_04\",\n    \"CHUNK_05\"\n  ]\n  ,\n  \"rejected_chunks\": []\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Explain what Multi-Head Attention is.",
+            "supporting_chunks": [
+              "CHUNK_04"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Describe how many heads and per-head dimensions are used in Multi-Head Attention.",
+            "supporting_chunks": [
+              "CHUNK_04"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R3",
+            "description": "Explain why Multi-Head Attention is beneficial over single-head attention.",
+            "supporting_chunks": [
+              "CHUNK_01",
+              "CHUNK_05"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_chunk_labels": [
+          "CHUNK_04",
+          "CHUNK_01",
+          "CHUNK_05"
+        ],
+        "retained_chunk_ids": [
+          "1706.03762_chunk_6",
+          "1706.03762_chunk_7",
+          "1706.03762_chunk_11"
+        ],
+        "unknown_chunk_labels": [],
+        "chunk_precision": 0.6667,
+        "chunk_recall": 1.0
+      },
+      "stage2_selection": {
+        "raw_response": "{\n     \"requirements\": [\n       {\"requirement_id\": \"R1\", \"selected_units\": [\"UNIT_003\"], \"status\": \"supported\"},\n       {\"requirement_id\": \"R2\", \"selected_units\": [\"UNIT_004\", \"UNIT_005\", \"UNIT_006\", \"UNIT_007\", \"UNIT_008\", \"UNIT_009\", \"UNIT_010\", \"UNIT_011\", \"UNIT_012\", \"UNIT_013\", \"UNIT_014\"], \"status\": \"supported\"},\n       {\"requirement_id\": \"R3\", \"selected_units\": [\"UNIT_020\", \"UNIT_021\", \"UNIT_022\", \"UNIT_023\", \"UNIT_024\", \"UNIT_025\", \"UNIT_026\", \"UNIT_027\", \"UNIT_028\", \"UNIT_029\", \"UNIT_030\", \"UNIT_031\", \"UNIT_032\", \"UNIT_033\"], \"status\": \"supported\"}\n     ]\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "selected_units": [
+              "UNIT_003"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R2",
+            "selected_units": [
+              "UNIT_004",
+              "UNIT_005",
+              "UNIT_006",
+              "UNIT_007",
+              "UNIT_008",
+              "UNIT_009",
+              "UNIT_010",
+              "UNIT_011",
+              "UNIT_012",
+              "UNIT_013",
+              "UNIT_014"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R3",
+            "selected_units": [
+              "UNIT_020",
+              "UNIT_021",
+              "UNIT_022",
+              "UNIT_023",
+              "UNIT_024",
+              "UNIT_025",
+              "UNIT_026",
+              "UNIT_027",
+              "UNIT_028",
+              "UNIT_029",
+              "UNIT_030",
+              "UNIT_031",
+              "UNIT_032",
+              "UNIT_033"
+            ],
+            "status": "supported"
+          }
+        ],
+        "selected_unit_labels": [
+          "UNIT_003",
+          "UNIT_004",
+          "UNIT_005",
+          "UNIT_006",
+          "UNIT_007",
+          "UNIT_008",
+          "UNIT_009",
+          "UNIT_010",
+          "UNIT_011",
+          "UNIT_012",
+          "UNIT_013",
+          "UNIT_014",
+          "UNIT_020",
+          "UNIT_021",
+          "UNIT_022",
+          "UNIT_023",
+          "UNIT_024",
+          "UNIT_025",
+          "UNIT_026",
+          "UNIT_027",
+          "UNIT_028",
+          "UNIT_029",
+          "UNIT_030",
+          "UNIT_031",
+          "UNIT_032",
+          "UNIT_033"
+        ],
+        "selected_e_uids": [
+          "E4.S3",
+          "E4.S4",
+          "E4.S5",
+          "E4.S6",
+          "E4.S7",
+          "E4.S8",
+          "E4.S9",
+          "E4.S10",
+          "E4.S11",
+          "E4.S12",
+          "E4.S13",
+          "E4.S14",
+          "E1.S3",
+          "E1.S4",
+          "E1.S5",
+          "E1.S6",
+          "E1.S7",
+          "E1.S8",
+          "E1.S9",
+          "E1.S10",
+          "E1.S11",
+          "E1.S12",
+          "E1.S13",
+          "E1.S14",
+          "E1.S15",
+          "E1.S16"
+        ],
+        "unknown_unit_labels": [],
+        "conditional_precision": 0.1538,
+        "conditional_recall": 0.6667,
+        "end_to_end_metrics": {
+          "total_units": 26,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S6",
+            "E1.S7"
+          ],
+          "irrelevant_units": [
+            "E4.S3",
+            "E4.S4",
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E4.S10",
+            "E4.S11",
+            "E4.S12",
+            "E4.S13",
+            "E4.S14",
+            "E1.S5",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11",
+            "E1.S12",
+            "E1.S13",
+            "E1.S14",
+            "E1.S15",
+            "E1.S16"
+          ],
+          "unit_precision": 0.1538,
+          "unit_recall_within_retrieved": 0.6667,
+          "irrelevant_unit_ratio": 0.8462,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "selected_units_detail": [
+          {
+            "unit_label": "UNIT_003",
+            "e_uid": "E4.S3",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S3",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 384,
+            "end": 459,
+            "sep_before": " ",
+            "text": "We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2)."
+          },
+          {
+            "unit_label": "UNIT_004",
+            "e_uid": "E4.S4",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S4",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 460,
+            "end": 543,
+            "sep_before": " ",
+            "text": "The input consists of queries and keys of dimension dk, and values of dimension dv."
+          },
+          {
+            "unit_label": "UNIT_005",
+            "e_uid": "E4.S5",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S5",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 544,
+            "end": 685,
+            "sep_before": " ",
+            "text": "We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values."
+          },
+          {
+            "unit_label": "UNIT_006",
+            "e_uid": "E4.S6",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S6",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 686,
+            "end": 801,
+            "sep_before": " ",
+            "text": "In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix Q."
+          },
+          {
+            "unit_label": "UNIT_007",
+            "e_uid": "E4.S7",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S7",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 802,
+            "end": 870,
+            "sep_before": " ",
+            "text": "The keys and values are also packed together into matrices K and V ."
+          },
+          {
+            "unit_label": "UNIT_008",
+            "e_uid": "E4.S8",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S8",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 871,
+            "end": 1073,
+            "sep_before": " ",
+            "text": "We compute the matrix of outputs as: Attention(Q, K, V ) = softmax(QKT √dk )V (1) The two most commonly used attention functions are additive attention [2], and dot-product (multi- plicative) attention."
+          },
+          {
+            "unit_label": "UNIT_009",
+            "e_uid": "E4.S9",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S9",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 1074,
+            "end": 1167,
+            "sep_before": " ",
+            "text": "Dot-product attention is identical to our algorithm, except for the scaling factor of 1 √dk ."
+          },
+          {
+            "unit_label": "UNIT_010",
+            "e_uid": "E4.S10",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S10",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 1168,
+            "end": 1279,
+            "sep_before": " ",
+            "text": "Additive attention computes the compatibility function using a feed-forward network with a single hidden layer."
+          },
+          {
+            "unit_label": "UNIT_011",
+            "e_uid": "E4.S11",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S11",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 1280,
+            "end": 1486,
+            "sep_before": " ",
+            "text": "While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code."
+          },
+          {
+            "unit_label": "UNIT_012",
+            "e_uid": "E4.S12",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S12",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 1487,
+            "end": 1651,
+            "sep_before": " ",
+            "text": "While for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk [3]."
+          },
+          {
+            "unit_label": "UNIT_013",
+            "e_uid": "E4.S13",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S13",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 1652,
+            "end": 1817,
+            "sep_before": " ",
+            "text": "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients 4."
+          },
+          {
+            "unit_label": "UNIT_014",
+            "e_uid": "E4.S14",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S14",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "start": 1818,
+            "end": 1881,
+            "sep_before": " ",
+            "text": "To counteract this effect, we scale the dot products by 1 √dk ."
+          },
+          {
+            "unit_label": "UNIT_020",
+            "e_uid": "E1.S3",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S3",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 149,
+            "end": 283,
+            "sep_before": " ",
+            "text": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions."
+          },
+          {
+            "unit_label": "UNIT_021",
+            "e_uid": "E1.S4",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S4",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 284,
+            "end": 338,
+            "sep_before": " ",
+            "text": "With a single attention head, averaging inhibits this."
+          },
+          {
+            "unit_label": "UNIT_022",
+            "e_uid": "E1.S5",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S5",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 339,
+            "end": 564,
+            "sep_before": " ",
+            "text": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)W O where headi = Attention(QW Q i , KW K i , V W V i ) Where the projections are parameter matrices W Q i ∈Rdmodel×dk, W K i ∈Rdmodel×dk, W V i ∈Rdmodel×dv and W O ∈Rhdv×dmodel."
+          },
+          {
+            "unit_label": "UNIT_023",
+            "e_uid": "E1.S6",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S6",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 565,
+            "end": 630,
+            "sep_before": " ",
+            "text": "In this work we employ h = 8 parallel attention layers, or heads."
+          },
+          {
+            "unit_label": "UNIT_024",
+            "e_uid": "E1.S7",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S7",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 631,
+            "end": 680,
+            "sep_before": " ",
+            "text": "For each of these we use dk = dv = dmodel/h = 64."
+          },
+          {
+            "unit_label": "UNIT_025",
+            "e_uid": "E1.S8",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S8",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 681,
+            "end": 822,
+            "sep_before": " ",
+            "text": "Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality."
+          },
+          {
+            "unit_label": "UNIT_026",
+            "e_uid": "E1.S9",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S9",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 855,
+            "end": 1093,
+            "sep_before": " ",
+            "text": "in our Model The Transformer uses multi-head attention in three different ways: • In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder."
+          },
+          {
+            "unit_label": "UNIT_027",
+            "e_uid": "E1.S10",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S10",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 1094,
+            "end": 1187,
+            "sep_before": " ",
+            "text": "This allows every position in the decoder to attend over all positions in the input sequence."
+          },
+          {
+            "unit_label": "UNIT_028",
+            "e_uid": "E1.S11",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S11",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 1188,
+            "end": 1345,
+            "sep_before": " ",
+            "text": "This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [38, 2, 9]. • The encoder contains self-attention layers."
+          },
+          {
+            "unit_label": "UNIT_029",
+            "e_uid": "E1.S12",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S12",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 1346,
+            "end": 1496,
+            "sep_before": " ",
+            "text": "In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer in the encoder."
+          },
+          {
+            "unit_label": "UNIT_030",
+            "e_uid": "E1.S13",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S13",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 1497,
+            "end": 1753,
+            "sep_before": " ",
+            "text": "Each position in the encoder can attend to all positions in the previous layer of the encoder. • Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position."
+          },
+          {
+            "unit_label": "UNIT_031",
+            "e_uid": "E1.S14",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S14",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 1754,
+            "end": 1855,
+            "sep_before": " ",
+            "text": "We need to prevent leftward information flow in the decoder to preserve the auto-regressive property."
+          },
+          {
+            "unit_label": "UNIT_032",
+            "e_uid": "E1.S15",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S15",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 1856,
+            "end": 2023,
+            "sep_before": " ",
+            "text": "We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections."
+          },
+          {
+            "unit_label": "UNIT_033",
+            "e_uid": "E1.S16",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S16",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "start": 2024,
+            "end": 2037,
+            "sep_before": " ",
+            "text": "See Figure 2."
+          }
+        ]
+      },
+      "stage3_expanded": {
+        "added_e_uids": [
+          "E1.S2"
+        ],
+        "added_relevant_units": [],
+        "added_irrelevant_units": [
+          "E1.S2"
+        ],
+        "end_to_end_metrics": {
+          "total_units": 27,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S6",
+            "E1.S7"
+          ],
+          "irrelevant_units": [
+            "E1.S2",
+            "E1.S5",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11",
+            "E1.S12",
+            "E1.S13",
+            "E1.S14",
+            "E1.S15",
+            "E1.S16",
+            "E4.S3",
+            "E4.S4",
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E4.S10",
+            "E4.S11",
+            "E4.S12",
+            "E4.S13",
+            "E4.S14"
+          ],
+          "unit_precision": 0.1481,
+          "unit_recall_within_retrieved": 0.6667,
+          "irrelevant_unit_ratio": 0.8519,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "units": [
+          {
+            "unit_id": "E1.S2",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 44,
+            "end": 148,
+            "text": "These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2."
+          },
+          {
+            "unit_id": "E1.S3",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 149,
+            "end": 283,
+            "text": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions."
+          },
+          {
+            "unit_id": "E1.S4",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 284,
+            "end": 338,
+            "text": "With a single attention head, averaging inhibits this."
+          },
+          {
+            "unit_id": "E1.S5",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 339,
+            "end": 564,
+            "text": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)W O where headi = Attention(QW Q i , KW K i , V W V i ) Where the projections are parameter matrices W Q i ∈Rdmodel×dk, W K i ∈Rdmodel×dk, W V i ∈Rdmodel×dv and W O ∈Rhdv×dmodel."
+          },
+          {
+            "unit_id": "E1.S6",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 565,
+            "end": 630,
+            "text": "In this work we employ h = 8 parallel attention layers, or heads."
+          },
+          {
+            "unit_id": "E1.S7",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 631,
+            "end": 680,
+            "text": "For each of these we use dk = dv = dmodel/h = 64."
+          },
+          {
+            "unit_id": "E1.S8",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 681,
+            "end": 822,
+            "text": "Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality."
+          },
+          {
+            "unit_id": "E1.S9",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 855,
+            "end": 1093,
+            "text": "in our Model The Transformer uses multi-head attention in three different ways: • In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder."
+          },
+          {
+            "unit_id": "E1.S10",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 1094,
+            "end": 1187,
+            "text": "This allows every position in the decoder to attend over all positions in the input sequence."
+          },
+          {
+            "unit_id": "E1.S11",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 1188,
+            "end": 1345,
+            "text": "This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [38, 2, 9]. • The encoder contains self-attention layers."
+          },
+          {
+            "unit_id": "E1.S12",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 1346,
+            "end": 1496,
+            "text": "In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer in the encoder."
+          },
+          {
+            "unit_id": "E1.S13",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 1497,
+            "end": 1753,
+            "text": "Each position in the encoder can attend to all positions in the previous layer of the encoder. • Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position."
+          },
+          {
+            "unit_id": "E1.S14",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 1754,
+            "end": 1855,
+            "text": "We need to prevent leftward information flow in the decoder to preserve the auto-regressive property."
+          },
+          {
+            "unit_id": "E1.S15",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 1856,
+            "end": 2023,
+            "text": "We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections."
+          },
+          {
+            "unit_id": "E1.S16",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_7",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 5,
+            "start": 2024,
+            "end": 2037,
+            "text": "See Figure 2."
+          },
+          {
+            "unit_id": "E4.S3",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 384,
+            "end": 459,
+            "text": "We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2)."
+          },
+          {
+            "unit_id": "E4.S4",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 460,
+            "end": 543,
+            "text": "The input consists of queries and keys of dimension dk, and values of dimension dv."
+          },
+          {
+            "unit_id": "E4.S5",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 544,
+            "end": 685,
+            "text": "We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values."
+          },
+          {
+            "unit_id": "E4.S6",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 686,
+            "end": 801,
+            "text": "In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix Q."
+          },
+          {
+            "unit_id": "E4.S7",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 802,
+            "end": 870,
+            "text": "The keys and values are also packed together into matrices K and V ."
+          },
+          {
+            "unit_id": "E4.S8",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 871,
+            "end": 1073,
+            "text": "We compute the matrix of outputs as: Attention(Q, K, V ) = softmax(QKT √dk )V (1) The two most commonly used attention functions are additive attention [2], and dot-product (multi- plicative) attention."
+          },
+          {
+            "unit_id": "E4.S9",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1074,
+            "end": 1167,
+            "text": "Dot-product attention is identical to our algorithm, except for the scaling factor of 1 √dk ."
+          },
+          {
+            "unit_id": "E4.S10",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1168,
+            "end": 1279,
+            "text": "Additive attention computes the compatibility function using a feed-forward network with a single hidden layer."
+          },
+          {
+            "unit_id": "E4.S11",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1280,
+            "end": 1486,
+            "text": "While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code."
+          },
+          {
+            "unit_id": "E4.S12",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1487,
+            "end": 1651,
+            "text": "While for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk [3]."
+          },
+          {
+            "unit_id": "E4.S13",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1652,
+            "end": 1817,
+            "text": "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients 4."
+          },
+          {
+            "unit_id": "E4.S14",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1818,
+            "end": 1881,
+            "text": "To counteract this effect, we scale the dot products by 1 √dk ."
+          }
+        ]
+      },
+      "baselines": {
+        "A_single_stage_expanded": {
+          "total_units": 6,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S6",
+            "E1.S7"
+          ],
+          "irrelevant_units": [
+            "E1.S5",
+            "E1.S8"
+          ],
+          "unit_precision": 0.6667,
+          "unit_recall_within_retrieved": 0.6667,
+          "irrelevant_unit_ratio": 0.3333,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 0.5,
+          "fact_coverage": "2.5/3",
+          "added_relevant_units": [
+            "E1.S3"
+          ],
+          "added_irrelevant_units": [
+            "E1.S5",
+            "E1.S8"
+          ]
+        },
+        "B_corrected_two_stage_expanded": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S6",
+            "E1.S7"
+          ],
+          "irrelevant_units": [
+            "E1.S2",
+            "E1.S5",
+            "E1.S8",
+            "E1.S13",
+            "E1.S14",
+            "E1.S15",
+            "E1.S16"
+          ],
+          "unit_precision": 0.3636,
+          "unit_recall_within_retrieved": 0.6667,
+          "irrelevant_unit_ratio": 0.6364,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 0.5
+        }
+      },
+      "exact_source_integrity": true
+    },
+    "qa_06": {
+      "question": "What datasets, optimizer, and learning rate schedule were used to train the Transformer models?",
+      "num_requirements": 5,
+      "expected_chunks": [
+        "1706.03762_chunk_12",
+        "1706.03762_chunk_12"
+      ],
+      "gold_e_units_in_retrieved": [
+        "E4.S2",
+        "E4.S3",
+        "E4.S4",
+        "E4.S12",
+        "E4.S13",
+        "E4.S14"
+      ],
+      "gold_e_units_in_retained": [
+        "E4.S2",
+        "E4.S3",
+        "E4.S4",
+        "E4.S12",
+        "E4.S13",
+        "E4.S14"
+      ],
+      "unretrieved_gold_evidence": [],
+      "reqs_with_no_retrieved_support": [],
+      "reqs_with_retrieved_but_no_selected": [
+        "R2",
+        "R5"
+      ],
+      "stage1_routing": {
+        "raw_response": "{\n  \"requirements\": [\n    {\n      \"requirement_id\": \"R1\",\n      \"description\": \"Identify the datasets used for training Transformer models.\",\n      \"supporting_chunks\": [\"CHUNK_04\", \"CHUNK_05\"]\n    ,\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"description\": \"Determine the learning rate schedule applied during training.\",\n      \"supporting_chunks\": [\"CHUNK_04\"]\n    ,\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R3\",\n      \"description\": \"Specify the optimizer used for training Transformer models.\",\n      \"supporting_chunks\": [\"CHUNK_04\"],\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R4\",\n      \"description\": \"Identify any specific learning rate values used during training.\",\n      \"supporting_chunks\": [\"CHUNK_04\", \"CHUNK_05\"],\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R5\",\n      \"description\": \"Determine the hardware configuration used for training Transformer models.\",\n      \"supporting_chunks\": [\"CHUNK_04\"],\n      \"status\": \"found\"\n    }\n  ],\n  \"retained_chunks\": [\n    \"CHUNK_01\",\n    \"CHUNK_02\",\n    \"CHUNK_03\",\n    \"CHUNK_04\",\n    \"CHUNK_05\"\n  ]\n,\n  \"rejected_chunks\": []\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify the datasets used for training Transformer models.",
+            "supporting_chunks": [
+              "CHUNK_04",
+              "CHUNK_05"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Determine the learning rate schedule applied during training.",
+            "supporting_chunks": [
+              "CHUNK_04"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R3",
+            "description": "Specify the optimizer used for training Transformer models.",
+            "supporting_chunks": [
+              "CHUNK_04"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R4",
+            "description": "Identify any specific learning rate values used during training.",
+            "supporting_chunks": [
+              "CHUNK_04",
+              "CHUNK_05"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R5",
+            "description": "Determine the hardware configuration used for training Transformer models.",
+            "supporting_chunks": [
+              "CHUNK_04"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_chunk_labels": [
+          "CHUNK_04",
+          "CHUNK_05"
+        ],
+        "retained_chunk_ids": [
+          "1706.03762_chunk_12",
+          "1706.03762_chunk_14"
+        ],
+        "unknown_chunk_labels": [],
+        "chunk_precision": 0.5,
+        "chunk_recall": 1.0
+      },
+      "stage2_selection": {
+        "raw_response": "{\n     \"requirements\": [\n       {\"requirement_id\": \"R1\", \"selected_units\": [\"UNIT_002\", \"UNIT_003\"], \"status\": \"supported\"},\n       {\"requirement_id\": \"R2\", \"selected_units\": [], \"status\": \"not_found\"},\n       {\"requirement_id\": \"R3\", \"selected_units\": [\"UNIT_012\"], \"status\": \"supported\"},\n       {\"requirement_id\": \"R4\", \"selected_units\": [\"UNIT_019\", \"UNIT_021\"], \"status\": \"supported\"},\n       {\"requirement_id\": \"R5\", \"selected_units\": [], \"status\": \"not_found\"}\n     ]\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "selected_units": [
+              "UNIT_002",
+              "UNIT_003"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R2",
+            "selected_units": [],
+            "status": "not_found"
+          },
+          {
+            "requirement_id": "R3",
+            "selected_units": [
+              "UNIT_012"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R4",
+            "selected_units": [
+              "UNIT_019",
+              "UNIT_021"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R5",
+            "selected_units": [],
+            "status": "not_found"
+          }
+        ],
+        "selected_unit_labels": [
+          "UNIT_002",
+          "UNIT_003",
+          "UNIT_012",
+          "UNIT_019",
+          "UNIT_021"
+        ],
+        "selected_e_uids": [
+          "E4.S2",
+          "E4.S3",
+          "E4.S12",
+          "E5.S4",
+          "E5.S6"
+        ],
+        "unknown_unit_labels": [],
+        "conditional_precision": 0.6,
+        "conditional_recall": 0.5,
+        "end_to_end_metrics": {
+          "total_units": 5,
+          "relevant_units": [
+            "E4.S2",
+            "E4.S3",
+            "E4.S12"
+          ],
+          "irrelevant_units": [
+            "E5.S4",
+            "E5.S6"
+          ],
+          "unit_precision": 0.6,
+          "unit_recall_within_retrieved": 0.5,
+          "irrelevant_unit_ratio": 0.4,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 1.0
+        },
+        "selected_units_detail": [
+          {
+            "unit_label": "UNIT_002",
+            "e_uid": "E4.S2",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S2",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_12",
+            "paper_id": "1706.03762",
+            "section": "training",
+            "page": 7,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "5.1",
+            "figure_attribution": null,
+            "start": 109,
+            "end": 215,
+            "sep_before": " ",
+            "text": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs."
+          },
+          {
+            "unit_label": "UNIT_003",
+            "e_uid": "E4.S3",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S3",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_12",
+            "paper_id": "1706.03762",
+            "section": "training",
+            "page": 7,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "5.1",
+            "figure_attribution": null,
+            "start": 216,
+            "end": 336,
+            "sep_before": " ",
+            "text": "Sentences were encoded using byte-pair encoding [3], which has a shared source- target vocabulary of about 37000 tokens."
+          },
+          {
+            "unit_label": "UNIT_012",
+            "e_uid": "E4.S12",
+            "chunk_label": "CHUNK_04",
+            "id": "E4.S12",
+            "evidence_group": "E4",
+            "chunk_id": "1706.03762_chunk_12",
+            "paper_id": "1706.03762",
+            "section": "training",
+            "page": 7,
+            "unit_type": "prose",
+            "block_id": 3,
+            "subsection": "5.3",
+            "figure_attribution": null,
+            "start": 1140,
+            "end": 1210,
+            "sep_before": " ",
+            "text": "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9."
+          },
+          {
+            "unit_label": "UNIT_019",
+            "e_uid": "E5.S4",
+            "chunk_label": "CHUNK_05",
+            "id": "E5.S4",
+            "evidence_group": "E5",
+            "chunk_id": "1706.03762_chunk_14",
+            "paper_id": "1706.03762",
+            "section": "results",
+            "page": 8,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "6.1",
+            "figure_attribution": null,
+            "start": 412,
+            "end": 557,
+            "sep_before": " ",
+            "text": "Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models."
+          },
+          {
+            "unit_label": "UNIT_021",
+            "e_uid": "E5.S6",
+            "chunk_label": "CHUNK_05",
+            "id": "E5.S6",
+            "evidence_group": "E5",
+            "chunk_id": "1706.03762_chunk_14",
+            "paper_id": "1706.03762",
+            "section": "results",
+            "page": 8,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "6.1",
+            "figure_attribution": null,
+            "start": 791,
+            "end": 895,
+            "sep_before": " ",
+            "text": "The Transformer (big) model trained for English-to-French used dropout rate Pdrop = 0.1, instead of 0.3."
+          }
+        ]
+      },
+      "stage3_expanded": {
+        "added_e_uids": [
+          "E4.S4",
+          "E4.S13",
+          "E5.S3",
+          "E5.S5",
+          "E5.S7"
+        ],
+        "added_relevant_units": [
+          "E4.S4",
+          "E4.S13"
+        ],
+        "added_irrelevant_units": [
+          "E5.S3",
+          "E5.S5",
+          "E5.S7"
+        ],
+        "end_to_end_metrics": {
+          "total_units": 10,
+          "relevant_units": [
+            "E4.S2",
+            "E4.S3",
+            "E4.S4",
+            "E4.S12",
+            "E4.S13"
+          ],
+          "irrelevant_units": [
+            "E5.S3",
+            "E5.S4",
+            "E5.S5",
+            "E5.S6",
+            "E5.S7"
+          ],
+          "unit_precision": 0.5,
+          "unit_recall_within_retrieved": 0.8333,
+          "irrelevant_unit_ratio": 0.5,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 1.0
+        },
+        "units": [
+          {
+            "unit_id": "E4.S2",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "5.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_12",
+            "paper_id": "1706.03762",
+            "section": "training",
+            "page": 7,
+            "start": 109,
+            "end": 215,
+            "text": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs."
+          },
+          {
+            "unit_id": "E4.S3",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "5.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_12",
+            "paper_id": "1706.03762",
+            "section": "training",
+            "page": 7,
+            "start": 216,
+            "end": 336,
+            "text": "Sentences were encoded using byte-pair encoding [3], which has a shared source- target vocabulary of about 37000 tokens."
+          },
+          {
+            "unit_id": "E4.S4",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "5.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_12",
+            "paper_id": "1706.03762",
+            "section": "training",
+            "page": 7,
+            "start": 337,
+            "end": 507,
+            "text": "For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]."
+          },
+          {
+            "unit_id": "E4.S12",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 3,
+            "subsection": "5.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_12",
+            "paper_id": "1706.03762",
+            "section": "training",
+            "page": 7,
+            "start": 1140,
+            "end": 1210,
+            "text": "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9."
+          },
+          {
+            "unit_id": "E4.S13",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 3,
+            "subsection": "5.3",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_12",
+            "paper_id": "1706.03762",
+            "section": "training",
+            "page": 7,
+            "start": 1211,
+            "end": 1558,
+            "text": "We varied the learning rate over the course of training, according to the formula: lrate = d−0.5 model · min(step_num−0.5, step_num · warmup_steps−1.5) (3) This corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number."
+          },
+          {
+            "unit_id": "E5.S3",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "6.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_14",
+            "paper_id": "1706.03762",
+            "section": "results",
+            "page": 8,
+            "start": 373,
+            "end": 411,
+            "text": "Training took 3.5 days on 8 P100 GPUs."
+          },
+          {
+            "unit_id": "E5.S4",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "6.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_14",
+            "paper_id": "1706.03762",
+            "section": "results",
+            "page": 8,
+            "start": 412,
+            "end": 557,
+            "text": "Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models."
+          },
+          {
+            "unit_id": "E5.S5",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "6.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_14",
+            "paper_id": "1706.03762",
+            "section": "results",
+            "page": 8,
+            "start": 558,
+            "end": 790,
+            "text": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model."
+          },
+          {
+            "unit_id": "E5.S6",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "6.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_14",
+            "paper_id": "1706.03762",
+            "section": "results",
+            "page": 8,
+            "start": 791,
+            "end": 895,
+            "text": "The Transformer (big) model trained for English-to-French used dropout rate Pdrop = 0.1, instead of 0.3."
+          },
+          {
+            "unit_id": "E5.S7",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "6.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_14",
+            "paper_id": "1706.03762",
+            "section": "results",
+            "page": 8,
+            "start": 896,
+            "end": 1028,
+            "text": "For the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals."
+          }
+        ]
+      },
+      "baselines": {
+        "A_single_stage_expanded": {
+          "total_units": 18,
+          "relevant_units": [
+            "E4.S2",
+            "E4.S3",
+            "E4.S4",
+            "E4.S12",
+            "E4.S13",
+            "E4.S14"
+          ],
+          "irrelevant_units": [
+            "E2.S2",
+            "E2.S3",
+            "E2.S4",
+            "E2.S5",
+            "E2.S6",
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E4.S10",
+            "E4.S11"
+          ],
+          "unit_precision": 0.3333,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6667,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 1.0,
+          "fact_coverage": "3/3",
+          "added_relevant_units": [],
+          "added_irrelevant_units": [
+            "E2.S2"
+          ]
+        },
+        "B_corrected_two_stage_expanded": {
+          "total_units": 7,
+          "relevant_units": [
+            "E4.S2",
+            "E4.S3",
+            "E4.S12",
+            "E4.S13"
+          ],
+          "irrelevant_units": [
+            "E4.S8",
+            "E4.S9",
+            "E4.S10"
+          ],
+          "unit_precision": 0.5714,
+          "unit_recall_within_retrieved": 0.6667,
+          "irrelevant_unit_ratio": 0.4286,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        }
+      },
+      "exact_source_integrity": true
+    },
+    "qa_10": {
+      "question": "What linguistic behaviors do the attention visualizations in Figures 3, 4, and 5 illustrate in encoder self-attention layer 5 of 6?",
+      "num_requirements": 5,
+      "expected_chunks": [
+        "1706.03762_chunk_23",
+        "1706.03762_chunk_24",
+        "1706.03762_chunk_25"
+      ],
+      "gold_e_units_in_retrieved": [
+        "E2.S1",
+        "E2.S2",
+        "E1.S1",
+        "E1.S2",
+        "E1.S3"
+      ],
+      "gold_e_units_in_retained": [
+        "E1.S1",
+        "E1.S2",
+        "E1.S3"
+      ],
+      "unretrieved_gold_evidence": [
+        {
+          "chunk_id": "1706.03762_chunk_24",
+          "section": "attention_visualizations",
+          "page": 14
+        }
+      ],
+      "reqs_with_no_retrieved_support": [],
+      "reqs_with_retrieved_but_no_selected": [
+        "R2",
+        "R4"
+      ],
+      "stage1_routing": {
+        "raw_response": "{\n  \"requirements\": [\n    {\n      \"requirement_id\": \"R1\",\n      \"description\": \"Illustrate linguistic behaviors in encoder self-attention layer 5 of 6 using attention visualizations.\",\n      \"supporting_chunks\": [\"CHUNK_01\", \"CHUNK_04\"]\n    \t,\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"description\": \"Compare self-attention layers to recurrent and convolutional layers in terms of computational complexity.\",\n      \"supporting_chunks\": [\"CHUNK_04\"],\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R3\",\n      \"description\": \"Discuss the impact of attention visualizations on understanding encoder self-attention layer 5 of 6.\",\n      \"supporting_chunks\": [\"CHUNK_01\", \"CHUNK_05\"],\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R4\",\n      \"description\": \"Explain the benefits and limitations of using self-attention in sequence transduction tasks.\",\n      \"supporting_chunks\": [\"CHUNK_04\", \"CHUNK_05\"],\n      \"status\": \"found\"\n    },\n    {\n      \"requirement_id\": \"R5\",\n      \"description\": \"Discuss how attention visualizations can be used to interpret the encoder self-attention layer 5 of 6.\",\n      \"supporting_chunks\": [\"CHUNK_01\", \"CHUNK_05\"],\n      \"status\": \"found\"\n    }\n  ],\n  \"retained_chunks\": [\n    \"CHUNK_01\",\n    \"CHUNK_04\",\n    \"CHUNK_05\"\n  ]\n  ,\n  \"rejected_chunks\": []\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Illustrate linguistic behaviors in encoder self-attention layer 5 of 6 using attention visualizations.",
+            "supporting_chunks": [
+              "CHUNK_01",
+              "CHUNK_04"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Compare self-attention layers to recurrent and convolutional layers in terms of computational complexity.",
+            "supporting_chunks": [
+              "CHUNK_04"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R3",
+            "description": "Discuss the impact of attention visualizations on understanding encoder self-attention layer 5 of 6.",
+            "supporting_chunks": [
+              "CHUNK_01",
+              "CHUNK_05"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R4",
+            "description": "Explain the benefits and limitations of using self-attention in sequence transduction tasks.",
+            "supporting_chunks": [
+              "CHUNK_04",
+              "CHUNK_05"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R5",
+            "description": "Discuss how attention visualizations can be used to interpret the encoder self-attention layer 5 of 6.",
+            "supporting_chunks": [
+              "CHUNK_01",
+              "CHUNK_05"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_chunk_labels": [
+          "CHUNK_01",
+          "CHUNK_04",
+          "CHUNK_05"
+        ],
+        "retained_chunk_ids": [
+          "1706.03762_chunk_25",
+          "1706.03762_chunk_10",
+          "1706.03762_chunk_11"
+        ],
+        "unknown_chunk_labels": [],
+        "chunk_precision": 0.3333,
+        "chunk_recall": 0.3333
+      },
+      "stage2_selection": {
+        "raw_response": "{\n     \"requirements\": [\n       {\"requirement_id\": \"R1\", \"selected_units\": [\"UNIT_003\"], \"status\": \"supported\"},\n       {\"requirement_id\": \"R2\", \"selected_units\": [], \"status\": \"not_found\"},\n       {\"requirement_id\": \"R3\", \"selected_units\": [\"UNIT_019\", \"UNIT_024\", \"UNIT_025\"], \"status\": \"supported\"},\n       {\"requirement_id\": \"R4\", \"selected_units\": [], \"status\": \"not_found\"},\n       {\"requirement_id\": \"R5\", \"selected_units\": [\"UNIT_026\"], \"status\": \"supported\"}\n     ]\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "selected_units": [
+              "UNIT_003"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R2",
+            "selected_units": [],
+            "status": "not_found"
+          },
+          {
+            "requirement_id": "R3",
+            "selected_units": [
+              "UNIT_019",
+              "UNIT_024",
+              "UNIT_025"
+            ],
+            "status": "supported"
+          },
+          {
+            "requirement_id": "R4",
+            "selected_units": [],
+            "status": "not_found"
+          },
+          {
+            "requirement_id": "R5",
+            "selected_units": [
+              "UNIT_026"
+            ],
+            "status": "supported"
+          }
+        ],
+        "selected_unit_labels": [
+          "UNIT_003",
+          "UNIT_019",
+          "UNIT_024",
+          "UNIT_025",
+          "UNIT_026"
+        ],
+        "selected_e_uids": [
+          "E1.S3",
+          "E5.S5",
+          "E5.S10",
+          "E5.S11",
+          "E5.S12"
+        ],
+        "unknown_unit_labels": [],
+        "conditional_precision": 0.2,
+        "conditional_recall": 0.3333,
+        "end_to_end_metrics": {
+          "total_units": 5,
+          "relevant_units": [
+            "E1.S3"
+          ],
+          "irrelevant_units": [
+            "E5.S5",
+            "E5.S10",
+            "E5.S11",
+            "E5.S12"
+          ],
+          "unit_precision": 0.2,
+          "unit_recall_within_retrieved": 0.2,
+          "irrelevant_unit_ratio": 0.8,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 0.3333
+        },
+        "selected_units_detail": [
+          {
+            "unit_label": "UNIT_003",
+            "e_uid": "E1.S3",
+            "chunk_label": "CHUNK_01",
+            "id": "E1.S3",
+            "evidence_group": "E1",
+            "chunk_id": "1706.03762_chunk_25",
+            "paper_id": "1706.03762",
+            "section": "attention_visualizations",
+            "page": 15,
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "root",
+            "figure_attribution": {
+              "figure_number": "5",
+              "figure_label": "Figure 5",
+              "caption_unit_id": "E1.S1"
+            },
+            "start": 251,
+            "end": 307,
+            "sep_before": " ",
+            "text": "The heads clearly learned to perform different tasks. 15"
+          },
+          {
+            "unit_label": "UNIT_019",
+            "e_uid": "E5.S5",
+            "chunk_label": "CHUNK_05",
+            "id": "E5.S5",
+            "evidence_group": "E5",
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 611,
+            "end": 721,
+            "sep_before": " ",
+            "text": "A single convolutional layer with kernel width k < n does not connect all pairs of input and output positions."
+          },
+          {
+            "unit_label": "UNIT_024",
+            "e_uid": "E5.S10",
+            "chunk_label": "CHUNK_05",
+            "id": "E5.S10",
+            "evidence_group": "E5",
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 1341,
+            "end": 1411,
+            "sep_before": " ",
+            "text": "As side benefit, self-attention could yield more interpretable models."
+          },
+          {
+            "unit_label": "UNIT_025",
+            "e_uid": "E5.S11",
+            "chunk_label": "CHUNK_05",
+            "id": "E5.S11",
+            "evidence_group": "E5",
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 1412,
+            "end": 1512,
+            "sep_before": " ",
+            "text": "We inspect attention distributions from our models and present and discuss examples in the appendix."
+          },
+          {
+            "unit_label": "UNIT_026",
+            "e_uid": "E5.S12",
+            "chunk_label": "CHUNK_05",
+            "id": "E5.S12",
+            "evidence_group": "E5",
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "start": 1513,
+            "end": 1693,
+            "sep_before": " ",
+            "text": "Not only do individual attention heads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic and semantic structure of the sentences. 5"
+          }
+        ]
+      },
+      "stage3_expanded": {
+        "added_e_uids": [
+          "E1.S2",
+          "E5.S4",
+          "E5.S6",
+          "E5.S9"
+        ],
+        "added_relevant_units": [
+          "E1.S2"
+        ],
+        "added_irrelevant_units": [
+          "E5.S4",
+          "E5.S6",
+          "E5.S9"
+        ],
+        "end_to_end_metrics": {
+          "total_units": 9,
+          "relevant_units": [
+            "E1.S2",
+            "E1.S3"
+          ],
+          "irrelevant_units": [
+            "E5.S4",
+            "E5.S5",
+            "E5.S6",
+            "E5.S9",
+            "E5.S10",
+            "E5.S11",
+            "E5.S12"
+          ],
+          "unit_precision": 0.2222,
+          "unit_recall_within_retrieved": 0.4,
+          "irrelevant_unit_ratio": 0.7778,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 0.3333
+        },
+        "units": [
+          {
+            "unit_id": "E1.S2",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "root",
+            "figure_attribution": {
+              "figure_number": "5",
+              "figure_label": "Figure 5",
+              "caption_unit_id": "E1.S1"
+            },
+            "chunk_id": "1706.03762_chunk_25",
+            "paper_id": "1706.03762",
+            "section": "attention_visualizations",
+            "page": 15,
+            "start": 144,
+            "end": 250,
+            "text": "We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6."
+          },
+          {
+            "unit_id": "E1.S3",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "root",
+            "figure_attribution": {
+              "figure_number": "5",
+              "figure_label": "Figure 5",
+              "caption_unit_id": "E1.S1"
+            },
+            "chunk_id": "1706.03762_chunk_25",
+            "paper_id": "1706.03762",
+            "section": "attention_visualizations",
+            "page": 15,
+            "start": 251,
+            "end": 307,
+            "text": "The heads clearly learned to perform different tasks. 15"
+          },
+          {
+            "unit_id": "E5.S4",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "start": 550,
+            "end": 610,
+            "text": "We plan to investigate this approach further in future work."
+          },
+          {
+            "unit_id": "E5.S5",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "start": 611,
+            "end": 721,
+            "text": "A single convolutional layer with kernel width k < n does not connect all pairs of input and output positions."
+          },
+          {
+            "unit_id": "E5.S6",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "start": 722,
+            "end": 954,
+            "text": "Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels, or O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths between any two positions in the network."
+          },
+          {
+            "unit_id": "E5.S9",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "start": 1147,
+            "end": 1340,
+            "text": "Even with k = n, however, the complexity of a separable convolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer, the approach we take in our model."
+          },
+          {
+            "unit_id": "E5.S10",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "start": 1341,
+            "end": 1411,
+            "text": "As side benefit, self-attention could yield more interpretable models."
+          },
+          {
+            "unit_id": "E5.S11",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "start": 1412,
+            "end": 1512,
+            "text": "We inspect attention distributions from our models and present and discuss examples in the appendix."
+          },
+          {
+            "unit_id": "E5.S12",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 0,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_11",
+            "paper_id": "1706.03762",
+            "section": "why_self_attention",
+            "page": 7,
+            "start": 1513,
+            "end": 1693,
+            "text": "Not only do individual attention heads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic and semantic structure of the sentences. 5"
+          }
+        ]
+      },
+      "baselines": {
+        "A_single_stage_expanded": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S1",
+            "E1.S2",
+            "E1.S3"
+          ],
+          "irrelevant_units": [
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E5.S8",
+            "E5.S9",
+            "E5.S10"
+          ],
+          "unit_precision": 0.2727,
+          "unit_recall_within_retrieved": 0.6,
+          "irrelevant_unit_ratio": 0.7273,
+          "gold_chunk_precision": 0.3333,
+          "gold_chunk_recall": 0.3333,
+          "fact_coverage": "1/3",
+          "added_relevant_units": [
+            "E1.S3"
+          ],
+          "added_irrelevant_units": [
+            "E4.S5",
+            "E4.S9",
+            "E5.S8",
+            "E5.S10"
+          ]
+        },
+        "B_corrected_two_stage_expanded": {
+          "total_units": 3,
+          "relevant_units": [
+            "E1.S1",
+            "E1.S2",
+            "E1.S3"
+          ],
+          "irrelevant_units": [],
+          "unit_precision": 1.0,
+          "unit_recall_within_retrieved": 0.6,
+          "irrelevant_unit_ratio": 0.0,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 0.3333
+        }
+      },
+      "exact_source_integrity": true
+    }
+  }
+}
