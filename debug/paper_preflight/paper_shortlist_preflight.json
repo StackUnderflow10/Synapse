@@ -1,0 +1,813 @@
+{
+  "duplicate_audit": {
+    "data_papers": [
+      "data/papers/1706.03762.pdf",
+      "data/papers/parsed"
+    ],
+    "data_parsed": [],
+    "benchmark_papers": [],
+    "chroma": {
+      "checked": true,
+      "collections": [
+        {
+          "name": "research_papers",
+          "chunk_count": 26,
+          "paper_ids": [
+            "1706.03762"
+          ]
+        }
+      ],
+      "error": null
+    },
+    "per_candidate": {
+      "2305.13062": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "2402.02998": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "2402.01149": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "2312.08782": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "2212.10535": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "2111.08647": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      }
+    }
+  },
+  "candidates": {
+    "2305.13062": {
+      "intended_role": "Table-heavy empirical/benchmark paper",
+      "arxiv_metadata": {
+        "arxiv_id": "2305.13062",
+        "version": "v5",
+        "id_with_version": "2305.13062v5",
+        "title": "Table Meets LLM: Can Large Language Models Understand Structured Table Data? A Benchmark and Empirical Study",
+        "authors": [
+          "Yuan Sui",
+          "Mengyu Zhou",
+          "Mingjie Zhou",
+          "Shi Han",
+          "Dongmei Zhang"
+        ],
+        "published": "2023-05-22T14:23:46Z",
+        "publication_year": 2023,
+        "abstract": "Large language models (LLMs) are becoming attractive as few-shot reasoners to solve Natural Language (NL)-related tasks. However, the understanding of their capability to process structured data like tables remains an under-explored area. While tables can be serialized as input for LLMs, there is a lack of comprehensive studies on whether LLMs genuinely comprehend this data. In this paper, we try to understand this by designing a benchmark to evaluate the structural understanding capabilities of LLMs through seven distinct tasks, e.g., cell lookup, row retrieval and size detection. Specially, we perform a series of evaluations on the recent most advanced LLM models, GPT-3.5 and GPT-4 and observe that performance varied with different input choices, including table input format, content order, role prompting, and partition marks. Drawing from the insights gained through the benchmark evaluations, we propose $\\textit{self-augmentation}$ for effective structural prompting, such as critical value / range identification using internal knowledge of LLMs. When combined with carefully chosen input choices, these structural prompting methods lead to promising improvements in LLM performance on a variety of tabular tasks, e.g., TabFact($\\uparrow2.31\\%$), HybridQA($\\uparrow2.13\\%$), SQA($\\uparrow2.72\\%$), Feverous($\\uparrow0.84\\%$), and ToTTo($\\uparrow5.68\\%$). We believe that our open source benchmark and proposed prompting methods can serve as a simple yet generic selection for future research. The code and data of this paper will be temporality released at https://anonymous.4open.science/r/StructuredLLM-76F3/README.md and will be replaced with an official one at https://github.com/microsoft/TableProvider later.",
+        "pdf_url": "https://arxiv.org/pdf/2305.13062v5.pdf",
+        "local_pdf_path": "debug/paper_preflight/pdfs/2305.13062v5.pdf",
+        "file_size_bytes": 862977,
+        "pdf_sha256": "04be5b0cc1ed1d5234c74c5096753e7ef8fbac5efae7c94650307261d106cc13",
+        "download_ok": true
+      },
+      "pymupdf_version": "2.1",
+      "pdf_metadata": {
+        "format": "PDF 1.5",
+        "title": "Table Meets LLM: Can Large Language Models Understand Structured Table Data? A Benchmark and Empirical Study",
+        "author": "",
+        "subject": "-  Information systems  ->  Information retrieval query processing.-  Computing methodologies  ->  Natural language processing.Natural language generation.",
+        "keywords": "",
+        "creator": "LaTeX with acmart 2023/03/30 v1.90 Typesetting articles for the Association for Computing Machinery and hyperref 2023-04-22 v7.00x Hypertext links for LaTeX",
+        "producer": "pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) kpathsea version 6.3.5",
+        "creationDate": "D:20240718002427Z",
+        "modDate": "D:20240718002427Z",
+        "trapped": "",
+        "encryption": null
+      },
+      "duplicate_status": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "extraction_quality": {
+        "total_pages": 11,
+        "nonempty_pages": 11,
+        "empty_pages": [],
+        "short_pages_lt50w": [],
+        "total_chars": 68392,
+        "total_words": 10094,
+        "replacement_char_count": 0,
+        "broken_hyphen_count": 108,
+        "repeated_headers_ge3": {
+          "WSDM ’24, March 4–8, 2024, Mérida, Yucatán, Mexico.": 5,
+          "Table Meets LLM: Can Large Language Models Understand Structured Table Data? A Benchmark and Empirical Study": 5
+        },
+        "repeated_footers_ge3": {},
+        "two_column_detected": true
+      },
+      "structural_parsing": {
+        "num_recognized_sections": 10,
+        "recognized_sections": [
+          "front_matter",
+          "abstract",
+          "introduction",
+          "experiments",
+          "results",
+          "methods",
+          "related_work",
+          "conclusion",
+          "references",
+          "appendix"
+        ],
+        "has_abstract": true,
+        "has_conclusion": true,
+        "has_appendix": true,
+        "figure_captions_count": 3,
+        "table_captions_count": 9,
+        "equation_marker_count": 10,
+        "multipanel_marker_count": 0
+      },
+      "chunking": {
+        "chunk_size_words": 500,
+        "chunk_overlap_words": 75,
+        "total_chunks": 32,
+        "chunks_per_section": {
+          "front_matter": 1,
+          "abstract": 1,
+          "introduction": 13,
+          "experiments": 2,
+          "results": 3,
+          "methods": 2,
+          "related_work": 2,
+          "conclusion": 1,
+          "references": 4,
+          "appendix": 3
+        },
+        "avg_words_per_chunk": 347.59,
+        "max_words_per_chunk": 502,
+        "bge_tokens_min": 58,
+        "bge_tokens_median": 663.5,
+        "bge_tokens_max": 1834,
+        "chunks_exceeding_512_bge_tokens": 20,
+        "dropped_short_chunks": 0
+      },
+      "visual_inspection_pages": {
+        "prose": {
+          "page": 1,
+          "fitz_snippet": "Table Meets LLM: Can Large Language Models Understand\nStructured Table Data? A Benchmark and Empirical Study\nYuan Sui∗\nyuan.sui@u.nus.edu\nNational University of Singapore\nSingapore\nMengyu Zhou†\nmezho@microsoft.com\nMicrosoft\nBeijing, China\nMingjie Zhou∗\nmjzhou@connect.hku.hk\nThe University of Hong Kong\nHong Kong, China\nShi Han\nshihan@microsoft.com\nMicrosoft\nBeijing, China\nDongmei Zhang\ndongmeiz@microsoft.com\nMicrosoft\nBeijing, China\nABSTRACT\nLarge language models (LLMs) are becoming attractive as few-\nshot reasoners to solve Natural Language (NL)-related tasks. How-\never, the understanding of t",
+          "pdf_parser_snippet": "Table Meets LLM: Can Large Language Models Understand Structured Table Data? A Benchmark and Empirical Study Yuan Sui∗ yuan.sui@u.nus.edu National University of Singapore Singapore Mengyu Zhou† mezho@microsoft.com Microsoft Beijing, China Mingjie Zhou∗ mjzhou@connect.hku.hk The University of Hong Kong Hong Kong, China Shi Han shihan@microsoft.com Microsoft Beijing, China Dongmei Zhang dongmeiz@microsoft.com Microsoft Beijing, China ABSTRACT Large language models (LLMs) are becoming attractive as few- shot reasoners to solve Natural Language (NL)-related tasks. How- ever, the understanding of t"
+        },
+        "table": {
+          "page": 4,
+          "fitz_snippet": "WSDM ’24, March 4–8, 2024, Mérida, Yucatán, Mexico.\nYuan Sui, Mengyu Zhou, Mingjie Zhou, Shi Han, and Dongmei Zhang\nwe gain valuable insights into the inner learning process of LLMs\nwhen it comes to tabular data.\n3.2\nTask Design\nWe have designed several specific tasks to assess the capabilities\nof LLMs in understanding tables (See concrete prompt design in\nTable 1). These tasks are designed in increasing difficulty.\nTable Partition. This task assesses the capability of LLMs to iden-\ntify the structure of tables. The LLM is required to detect the bound-\naries of the tables within a given user i",
+          "pdf_parser_snippet": "WSDM ’24, March 4–8, 2024, Mérida, Yucatán, Mexico. Yuan Sui, Mengyu Zhou, Mingjie Zhou, Shi Han, and Dongmei Zhang we gain valuable insights into the inner learning process of LLMs when it comes to tabular data. 3.2 Task Design We have designed several specific tasks to assess the capabilities of LLMs in understanding tables (See concrete prompt design in Table 1). These tasks are designed in increasing difficulty. Table Partition. This task assesses the capability of LLMs to iden- tify the structure of tables. The LLM is required to detect the bound- aries of the tables within a given user i"
+        },
+        "figure": {
+          "page": 3,
+          "fitz_snippet": "Table Meets LLM: Can Large Language Models Understand Structured Table Data? A Benchmark and Empirical Study\nWSDM ’24, March 4–8, 2024, Mérida, Yucatán, Mexico.\nTaPEx [25] uses special tokens to indicate components like headers\n<HEAD> and rows <ROW>. TABBIE [20] serialize tables both by\nrow-wise and column-wise. While TableGPT [16] use a template-\nbased method to serialize attribute-value pairs in each table record.\nFurthermore, most LLMs are inefficient in dealing with long\nsentences due to the quadratic complexity of self-attention [33, 35]2.\nHowever, structured data typically contains dozen",
+          "pdf_parser_snippet": "Table Meets LLM: Can Large Language Models Understand Structured Table Data? A Benchmark and Empirical Study WSDM ’24, March 4–8, 2024, Mérida, Yucatán, Mexico. TaPEx [25] uses special tokens to indicate components like headers <HEAD> and rows <ROW>. TABBIE [20] serialize tables both by row-wise and column-wise. While TableGPT [16] use a template- based method to serialize attribute-value pairs in each table record. Furthermore, most LLMs are inefficient in dealing with long sentences due to the quadratic complexity of self-attention [33, 35]2. However, structured data typically contains dozen"
+        },
+        "appendix": {
+          "page": 10,
+          "fitz_snippet": "WSDM ’24, March 4–8, 2024, Mérida, Yucatán, Mexico.\nYuan Sui, Mengyu Zhou, Mingjie Zhou, Shi Han, and Dongmei Zhang\n[19] Madelon Hulsebos, Çağatay Demiralp, and Paul Groth. 2022. GitTables: A Large-\nScale Corpus of Relational Tables.\nhttps://doi.org/10.48550/arXiv.2106.07258\narXiv:2106.07258 [cs]\n[20] Hiroshi Iida, Dung Thai, Varun Manjunatha, and Mohit Iyyer. 2021. TABBIE:\nPretrained Representations of Tabular Data. https://doi.org/10.48550/arXiv.2105.\n02584 arXiv:2105.02584 [cs]\n[21] Mohit Iyyer, Wen-tau Yih, and Ming-Wei Chang. 2017. Search-Based Neural\nStructured Learning for Sequential Qu",
+          "pdf_parser_snippet": "WSDM ’24, March 4–8, 2024, Mérida, Yucatán, Mexico. Yuan Sui, Mengyu Zhou, Mingjie Zhou, Shi Han, and Dongmei Zhang [19] Madelon Hulsebos, Çağatay Demiralp, and Paul Groth. 2022. GitTables: A Large- Scale Corpus of Relational Tables. https://doi.org/10.48550/arXiv.2106.07258 arXiv:2106.07258 [cs] [20] Hiroshi Iida, Dung Thai, Varun Manjunatha, and Mohit Iyyer. 2021. TABBIE: Pretrained Representations of Tabular Data. https://doi.org/10.48550/arXiv.2105. 02584 arXiv:2105.02584 [cs] [21] Mohit Iyyer, Wen-tau Yih, and Ming-Wei Chang. 2017. Search-Based Neural Structured Learning for Sequential Qu"
+        }
+      }
+    },
+    "2402.02998": {
+      "intended_role": "Equations, mathematical derivations and appendix",
+      "arxiv_metadata": {
+        "arxiv_id": "2402.02998",
+        "version": "v2",
+        "id_with_version": "2402.02998v2",
+        "title": "Careful with that Scalpel: Improving Gradient Surgery with an EMA",
+        "authors": [
+          "Yu-Guan Hsieh",
+          "James Thornton",
+          "Eugene Ndiaye",
+          "Michal Klein",
+          "Marco Cuturi",
+          "Pierre Ablin"
+        ],
+        "published": "2024-02-05T13:37:00Z",
+        "publication_year": 2024,
+        "abstract": "Beyond minimizing a single training loss, many deep learning estimation pipelines rely on an auxiliary objective to quantify and encourage desirable properties of the model (e.g. performance on another dataset, robustness, agreement with a prior). Although the simplest approach to incorporating an auxiliary loss is to sum it with the training loss as a regularizer, recent works have shown that one can improve performance by blending the gradients beyond a simple sum; this is known as gradient surgery. We cast the problem as a constrained minimization problem where the auxiliary objective is minimized among the set of minimizers of the training loss. To solve this bilevel problem, we follow a parameter update direction that combines the training loss gradient and the orthogonal projection of the auxiliary gradient to the training gradient. In a setting where gradients come from mini-batches, we explain how, using a moving average of the training loss gradients, we can carefully maintain this critical orthogonality property. We demonstrate that our method, Bloop, can lead to much better performances on NLP and vision experiments than other gradient surgery methods without EMA.",
+        "pdf_url": "https://arxiv.org/pdf/2402.02998v2.pdf",
+        "local_pdf_path": "debug/paper_preflight/pdfs/2402.02998v2.pdf",
+        "file_size_bytes": 2124570,
+        "pdf_sha256": "69235d3f632aa8b1ae1b1150d7bfb2aac3b941868c210b2521a03a3284874d66",
+        "download_ok": true
+      },
+      "pymupdf_version": "2.1",
+      "pdf_metadata": {
+        "format": "PDF 1.5",
+        "title": " Careful with that Scalpel: Improving Gradient Surgery with an EMA ",
+        "author": "Yu-Guan Hsieh, James Thornton, Eugene Ndiaye, Michal Klein, Marco Cuturi, Pierre Ablin",
+        "subject": "Proceedings of the International Conference on Machine Learning 2024",
+        "keywords": "Machine Learning, ICML",
+        "creator": "LaTeX with hyperref",
+        "producer": "pdfTeX-1.40.25",
+        "creationDate": "D:20250307013547Z",
+        "modDate": "D:20250307013547Z",
+        "trapped": "",
+        "encryption": null
+      },
+      "duplicate_status": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "extraction_quality": {
+        "total_pages": 16,
+        "nonempty_pages": 16,
+        "empty_pages": [],
+        "short_pages_lt50w": [],
+        "total_chars": 59726,
+        "total_words": 10007,
+        "replacement_char_count": 0,
+        "broken_hyphen_count": 81,
+        "repeated_headers_ge3": {
+          "Careful with that Scalpel: Improving Gradient Surgery with an EMA": 16
+        },
+        "repeated_footers_ge3": {},
+        "two_column_detected": true
+      },
+      "structural_parsing": {
+        "num_recognized_sections": 12,
+        "recognized_sections": [
+          "front_matter",
+          "abstract",
+          "introduction",
+          "the_bloop_algorithm",
+          "theoretical_analysis",
+          "related_works",
+          "methods",
+          "experiments",
+          "discussion",
+          "acknowledgements",
+          "references",
+          "appendix"
+        ],
+        "has_abstract": true,
+        "has_conclusion": false,
+        "has_appendix": true,
+        "figure_captions_count": 0,
+        "table_captions_count": 0,
+        "equation_marker_count": 242,
+        "multipanel_marker_count": 4
+      },
+      "chunking": {
+        "chunk_size_words": 500,
+        "chunk_overlap_words": 75,
+        "total_chunks": 35,
+        "chunks_per_section": {
+          "front_matter": 1,
+          "abstract": 1,
+          "introduction": 3,
+          "the_bloop_algorithm": 5,
+          "theoretical_analysis": 3,
+          "related_works": 2,
+          "methods": 1,
+          "experiments": 6,
+          "discussion": 1,
+          "acknowledgements": 1,
+          "references": 5,
+          "appendix": 6
+        },
+        "avg_words_per_chunk": 304.49,
+        "max_words_per_chunk": 502,
+        "bge_tokens_min": 18,
+        "bge_tokens_median": 531,
+        "bge_tokens_max": 1213,
+        "chunks_exceeding_512_bge_tokens": 19,
+        "dropped_short_chunks": 0
+      },
+      "visual_inspection_pages": {
+        "prose": {
+          "page": 1,
+          "fitz_snippet": "Careful with that Scalpel: Improving Gradient Surgery with an EMA\nYu-Guan Hsieh 1 James Thornton 1 Eugene Ndiaye 1 Michal Klein 1 Marco Cuturi 1 Pierre Ablin 1\nAbstract\nBeyond minimizing a single training loss, many\ndeep learning estimation pipelines rely on an aux-\niliary objective to quantify and encourage desir-\nable properties of the model (e.g. performance\non another dataset, robustness, agreement with\na prior). Although the simplest approach to in-\ncorporating an auxiliary loss is to sum it with\nthe training loss as a regularizer, recent works\nhave shown that one can improve performance ",
+          "pdf_parser_snippet": "Careful with that Scalpel: Improving Gradient Surgery with an EMA Yu-Guan Hsieh 1 James Thornton 1 Eugene Ndiaye 1 Michal Klein 1 Marco Cuturi 1 Pierre Ablin 1 Abstract Beyond minimizing a single training loss, many deep learning estimation pipelines rely on an aux- iliary objective to quantify and encourage desir- able properties of the model (e.g. performance on another dataset, robustness, agreement with a prior). Although the simplest approach to in- corporating an auxiliary loss is to sum it with the training loss as a regularizer, recent works have shown that one can improve performance "
+        },
+        "equation": {
+          "page": 2,
+          "fitz_snippet": "Careful with that Scalpel: Improving Gradient Surgery with an EMA\n2020). While multi-task methods tend to treat the two losses\nequally, we are interested in our work in cases where there\nis a clear hierarchy between the two.\nTwo types of auxiliary losses. Auxiliary objectives largely\nfall into two categories. The first consists of objectives\nthat guide optimization of the main loss but are not intrin-\nsically meaningful; also known as inductive biases, they are\nonly useful to reach a lower test loss. Weight decay, Laux =\n1\n2∥·∥2, fits this description: using it improves generalization,\nbut pra",
+          "pdf_parser_snippet": "Careful with that Scalpel: Improving Gradient Surgery with an EMA 2020). While multi-task methods tend to treat the two losses equally, we are interested in our work in cases where there is a clear hierarchy between the two. Two types of auxiliary losses. Auxiliary objectives largely fall into two categories. The first consists of objectives that guide optimization of the main loss but are not intrin- sically meaningful; also known as inductive biases, they are only useful to reach a lower test loss. Weight decay, Laux = 1 2∥·∥2, fits this description: using it improves generalization, but pra"
+        },
+        "appendix": {
+          "page": 12,
+          "fitz_snippet": "Careful with that Scalpel: Improving Gradient Surgery with an EMA\nAppendix\nA. Convergence analysis\nIn this appendix we provide proofs for the theoretical results of Section 3.\nA.1. Proof of Proposition 1\nIn the following, we will prove the two implications in the proposition separately.\nSmall Bloop Vector →Near-Stationary Point.\nBy orthogonality, we have ∥d∥2 = ∥gmain∥2 + λ2∥π(gaux; gmain)∥2.\nThis implies immediately ∥gmain∥≤ε and ∥π(gaux; gmain)∥≤ελ−1 provided that ∥d∥≤ε.\nLet us next consider the case where Assumption 1 holds and that the Hessian of Lmain is M-Lipschitz continuous. With\nthe l",
+          "pdf_parser_snippet": "Careful with that Scalpel: Improving Gradient Surgery with an EMA Appendix A. Convergence analysis In this appendix we provide proofs for the theoretical results of Section 3. A.1. Proof of Proposition 1 In the following, we will prove the two implications in the proposition separately. Small Bloop Vector →Near-Stationary Point. By orthogonality, we have ∥d∥2 = ∥gmain∥2 + λ2∥π(gaux; gmain)∥2. This implies immediately ∥gmain∥≤ε and ∥π(gaux; gmain)∥≤ελ−1 provided that ∥d∥≤ε. Let us next consider the case where Assumption 1 holds and that the Hessian of Lmain is M-Lipschitz continuous. With the l"
+        }
+      }
+    },
+    "2402.01149": {
+      "intended_role": "Architecture diagrams and multi-part figures",
+      "arxiv_metadata": {
+        "arxiv_id": "2402.01149",
+        "version": "v1",
+        "id_with_version": "2402.01149v1",
+        "title": "Scale Equalization for Multi-Level Feature Fusion",
+        "authors": [
+          "Bum Jun Kim",
+          "Sang Woo Kim"
+        ],
+        "published": "2024-02-02T05:25:51Z",
+        "publication_year": 2024,
+        "abstract": "Deep neural networks have exhibited remarkable performance in a variety of computer vision fields, especially in semantic segmentation tasks. Their success is often attributed to multi-level feature fusion, which enables them to understand both global and local information from an image. However, we found that multi-level features from parallel branches are on different scales. The scale disequilibrium is a universal and unwanted flaw that leads to detrimental gradient descent, thereby degrading performance in semantic segmentation. We discover that scale disequilibrium is caused by bilinear upsampling, which is supported by both theoretical and empirical evidence. Based on this observation, we propose injecting scale equalizers to achieve scale equilibrium across multi-level features after bilinear upsampling. Our proposed scale equalizers are easy to implement, applicable to any architecture, hyperparameter-free, implementable without requiring extra computational cost, and guarantee scale equilibrium for any dataset. Experiments showed that adopting scale equalizers consistently improved the mIoU index across various target datasets, including ADE20K, PASCAL VOC 2012, and Cityscapes, as well as various decoder choices, including UPerHead, PSPHead, ASPPHead, SepASPPHead, and FCNHead.",
+        "pdf_url": "https://arxiv.org/pdf/2402.01149v1.pdf",
+        "local_pdf_path": "debug/paper_preflight/pdfs/2402.01149v1.pdf",
+        "file_size_bytes": 825778,
+        "pdf_sha256": "5e32e52dde689f910a412533ca8172397b04da62c5e1633fe8d32da2dbc0e287",
+        "download_ok": true
+      },
+      "pymupdf_version": "2.1",
+      "pdf_metadata": {
+        "format": "PDF 1.5",
+        "title": "Scale Equalization for Multi-Level Feature Fusion",
+        "author": "Bum Jun Kim, Sang Woo Kim",
+        "subject": "Proceedings of the International Conference on Machine Learning 2024",
+        "keywords": "Machine Learning, ICML",
+        "creator": "LaTeX with hyperref",
+        "producer": "pdfTeX-1.40.25",
+        "creationDate": "D:20240205014616Z",
+        "modDate": "D:20240205014616Z",
+        "trapped": "",
+        "encryption": null
+      },
+      "duplicate_status": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "extraction_quality": {
+        "total_pages": 10,
+        "nonempty_pages": 10,
+        "empty_pages": [],
+        "short_pages_lt50w": [],
+        "total_chars": 43246,
+        "total_words": 6781,
+        "replacement_char_count": 0,
+        "broken_hyphen_count": 110,
+        "repeated_headers_ge3": {
+          "Scale Equalization for Multi-Level Feature Fusion": 10
+        },
+        "repeated_footers_ge3": {},
+        "two_column_detected": true
+      },
+      "structural_parsing": {
+        "num_recognized_sections": 10,
+        "recognized_sections": [
+          "front_matter",
+          "abstract",
+          "introduction",
+          "background",
+          "scale_disequilibrium",
+          "experiments",
+          "training",
+          "results",
+          "conclusion",
+          "references"
+        ],
+        "has_abstract": true,
+        "has_conclusion": true,
+        "has_appendix": false,
+        "figure_captions_count": 0,
+        "table_captions_count": 0,
+        "equation_marker_count": 110,
+        "multipanel_marker_count": 4
+      },
+      "chunking": {
+        "chunk_size_words": 500,
+        "chunk_overlap_words": 75,
+        "total_chunks": 26,
+        "chunks_per_section": {
+          "front_matter": 1,
+          "abstract": 1,
+          "introduction": 2,
+          "background": 5,
+          "scale_disequilibrium": 7,
+          "experiments": 1,
+          "training": 1,
+          "results": 3,
+          "conclusion": 2,
+          "references": 3
+        },
+        "avg_words_per_chunk": 282.38,
+        "max_words_per_chunk": 502,
+        "bge_tokens_min": 14,
+        "bge_tokens_median": 491.0,
+        "bge_tokens_max": 1231,
+        "chunks_exceeding_512_bge_tokens": 13,
+        "dropped_short_chunks": 0
+      },
+      "visual_inspection_pages": {
+        "prose": {
+          "page": 1,
+          "fitz_snippet": "Scale Equalization for Multi-Level Feature Fusion\nBum Jun Kim 1 Sang Woo Kim 1\nAbstract\nDeep neural networks have exhibited remarkable\nperformance in a variety of computer vision fields,\nespecially in semantic segmentation tasks. Their\nsuccess is often attributed to multi-level feature\nfusion, which enables them to understand both\nglobal and local information from an image. How-\never, we found that multi-level features from par-\nallel branches are on different scales. The scale\ndisequilibrium is a universal and unwanted flaw\nthat leads to detrimental gradient descent, thereby\ndegrading perform",
+          "pdf_parser_snippet": "Scale Equalization for Multi-Level Feature Fusion Bum Jun Kim 1 Sang Woo Kim 1 Abstract Deep neural networks have exhibited remarkable performance in a variety of computer vision fields, especially in semantic segmentation tasks. Their success is often attributed to multi-level feature fusion, which enables them to understand both global and local information from an image. How- ever, we found that multi-level features from par- allel branches are on different scales. The scale disequilibrium is a universal and unwanted flaw that leads to detrimental gradient descent, thereby degrading perform"
+        },
+        "equation": {
+          "page": 2,
+          "fitz_snippet": "Scale Equalization for Multi-Level Feature Fusion\nments on semantic segmentation tasks showed that applying\nscale equalizers for multi-level feature fusion consistently\nimproved the mIoU index across extensive experimental\nsetups, including datasets and backbones.\n2. Background\nFormulation\nThis study considers the standard frame-\nwork for supervised learning of semantic segmentation net-\nworks because it is a representative task using multi-level\nfeature fusion. Let I ∈RH×W ×C be an input image to a se-\nmantic segmentation network, where H, W is the size of the\nimage and C represents the numbe",
+          "pdf_parser_snippet": "Scale Equalization for Multi-Level Feature Fusion ments on semantic segmentation tasks showed that applying scale equalizers for multi-level feature fusion consistently improved the mIoU index across extensive experimental setups, including datasets and backbones. 2. Background Formulation This study considers the standard frame- work for supervised learning of semantic segmentation net- works because it is a representative task using multi-level feature fusion. Let I ∈RH×W ×C be an input image to a se- mantic segmentation network, where H, W is the size of the image and C represents the numbe"
+        }
+      }
+    },
+    "2312.08782": {
+      "intended_role": "Long survey-style paper with taxonomy and multi-panel figures",
+      "arxiv_metadata": {
+        "arxiv_id": "2312.08782",
+        "version": "v3",
+        "id_with_version": "2312.08782v3",
+        "title": "Toward General-Purpose Robots via Foundation Models: A Survey and Meta-Analysis",
+        "authors": [
+          "Yafei Hu",
+          "Quanting Xie",
+          "Vidhi Jain",
+          "Jonathan Francis",
+          "Jay Patrikar",
+          "Nikhil Keetha",
+          "Seungchan Kim",
+          "Yaqi Xie",
+          "Tianyi Zhang",
+          "Hao-Shu Fang",
+          "Shibo Zhao",
+          "Shayegan Omidshafiei",
+          "Dong-Ki Kim",
+          "Ali-akbar Agha-mohammadi",
+          "Katia Sycara",
+          "Matthew Johnson-Roberson",
+          "Dhruv Batra",
+          "Xiaolong Wang",
+          "Sebastian Scherer",
+          "Chen Wang",
+          "Zsolt Kira",
+          "Fei Xia",
+          "Yonatan Bisk"
+        ],
+        "published": "2023-12-14T10:02:55Z",
+        "publication_year": 2023,
+        "abstract": "Building general-purpose robots that operate seamlessly in any environment, with any object, and utilizing various skills to complete diverse tasks has been a long-standing goal in Artificial Intelligence. However, as a community, we have been constraining most robotic systems by designing them for specific tasks, training them on specific datasets, and deploying them within specific environments. These systems require extensively-labeled data and task-specific models. When deployed in real-world scenarios, such systems face several generalization issues and struggle to remain robust to distribution shifts. Motivated by the impressive open-set performance and content generation capabilities of web-scale, large-capacity pre-trained models (i.e., foundation models) in research fields such as Natural Language Processing (NLP) and Computer Vision (CV), we devote this survey to exploring (i) how these existing foundation models from NLP and CV can be applied to the field of general-purpose robotics, and also exploring (ii) what a robotics-specific foundation model would look like. We begin by providing a generalized formulation of how foundation models are used in robotics, and the fundamental barriers to making generalist robots universally applicable. Next, we establish a taxonomy to discuss current work exploring ways to leverage existing foundation models for robotics and develop ones catered to robotics. Finally, we discuss key challenges and promising future directions in using foundation models for enabling general-purpose robotic systems. We encourage readers to view our living GitHub repository 2 of resources, including papers reviewed in this survey, as well as related projects and repositories for developing foundation models for robotics.",
+        "pdf_url": "https://arxiv.org/pdf/2312.08782v3.pdf",
+        "local_pdf_path": "debug/paper_preflight/pdfs/2312.08782v3.pdf",
+        "file_size_bytes": 9191624,
+        "pdf_sha256": "ded6113098331365590da0d88f59f694b87273bbb4b7e7fce28ad6911662d7a6",
+        "download_ok": true
+      },
+      "pymupdf_version": "2.1",
+      "pdf_metadata": {
+        "format": "PDF 1.5",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "creator": "LaTeX with hyperref",
+        "producer": "pdfTeX-1.40.25",
+        "creationDate": "D:20241002003749Z",
+        "modDate": "D:20241002003749Z",
+        "trapped": "",
+        "encryption": null
+      },
+      "duplicate_status": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "extraction_quality": {
+        "total_pages": 42,
+        "nonempty_pages": 42,
+        "empty_pages": [],
+        "short_pages_lt50w": [],
+        "total_chars": 181901,
+        "total_words": 26613,
+        "replacement_char_count": 0,
+        "broken_hyphen_count": 39,
+        "repeated_headers_ge3": {},
+        "repeated_footers_ge3": {},
+        "two_column_detected": false
+      },
+      "structural_parsing": {
+        "num_recognized_sections": 5,
+        "recognized_sections": [
+          "front_matter",
+          "abstract",
+          "introduction",
+          "acknowledgements",
+          "references"
+        ],
+        "has_abstract": true,
+        "has_conclusion": false,
+        "has_appendix": false,
+        "figure_captions_count": 8,
+        "table_captions_count": 7,
+        "equation_marker_count": 26,
+        "multipanel_marker_count": 0
+      },
+      "chunking": {
+        "chunk_size_words": 500,
+        "chunk_overlap_words": 75,
+        "total_chunks": 81,
+        "chunks_per_section": {
+          "front_matter": 1,
+          "abstract": 2,
+          "introduction": 43,
+          "acknowledgements": 4,
+          "references": 31
+        },
+        "avg_words_per_chunk": 363.19,
+        "max_words_per_chunk": 502,
+        "bge_tokens_min": 12,
+        "bge_tokens_median": 603,
+        "bge_tokens_max": 1157,
+        "chunks_exceeding_512_bge_tokens": 49,
+        "dropped_short_chunks": 0
+      },
+      "visual_inspection_pages": {
+        "prose": {
+          "page": 2,
+          "fitz_snippet": "Contents\n1\nOverview\n3\n1.1\nIntroduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n3\n1.2\nRelated Survey Papers\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n4\n2\nProblem Formulation and Preliminaries\n4\n3\nChallenges on General-purpose Robots\n5\n3.1\nGeneralization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n5\n3.2\nData Scarcity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n5\n3.3\nReq",
+          "pdf_parser_snippet": "Contents 1 Overview 3 1.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.2 Related Survey Papers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 2 Problem Formulation and Preliminaries 4 3 Challenges on General-purpose Robots 5 3.1 Generalization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 3.2 Data Scarcity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 3.3 Req"
+        },
+        "table": {
+          "page": 15,
+          "fitz_snippet": "Modules\nFoundation Models\nChallenges\nGeneralization 3.1\nData 3.2\nModel 3.3\nTask Specification 3.4\nUncertainty 3.5\nPerception\nVFM\nConceptgraphs [194]\nConceptgraphs [194]\n-\n-\n-\nVGM\n-\nROSIE [144]\nRoboGen [143]\n-\n-\nVLM\nNLMap [27]\nNLMap [27]\nRT-Traj. [145]\n-\nRT-Traj. [145]\n-\nTask Planning and\nAction Generation\nLLM\nSayCan [26]\nSayCan [143]\nRT-Traj. [145]\nRAP [195] UniSIM [196]\nLILA [197]\nL2R [134]\nKNOWNO [83]\nRFM 4.2\nRT-1 [29]\nRT-2 [30]\nRoboCat [92]\nVINT [31]\nOpenVLA [34]\nCrossFormer [198]\nRT-X [67]\nRH20T [68]\nRT-1 [29]\nRT-2 [30]\nRoboCat [92]\nZest [77]\n-\nTable 1: A quick summary of foundation models",
+          "pdf_parser_snippet": "Modules Foundation Models Challenges Generalization 3.1 Data 3.2 Model 3.3 Task Specification 3.4 Uncertainty 3.5 Perception VFM Conceptgraphs [194] Conceptgraphs [194] - - - VGM - ROSIE [144] RoboGen [143] - - VLM NLMap [27] NLMap [27] RT-Traj. [145] - RT-Traj. [145] - Task Planning and Action Generation LLM SayCan [26] SayCan [143] RT-Traj. [145] RAP [195] UniSIM [196] LILA [197] L2R [134] KNOWNO [83] RFM 4.2 RT-1 [29] RT-2 [30] RoboCat [92] VINT [31] OpenVLA [34] CrossFormer [198] RT-X [67] RH20T [68] RT-1 [29] RT-2 [30] RoboCat [92] Zest [77] - Table 1: A quick summary of foundation models"
+        },
+        "figure": {
+          "page": 1,
+          "fitz_snippet": "Toward General-Purpose Robots via Foundation Models:\nA Survey and Meta-Analysis\nYafei Hu1∗\nQuanting Xie1∗\nVidhi Jain1∗\nJonathan Francis1,2\nJay Patrikar1\nNikhil Keetha1\nSeungchan Kim1\nYaqi Xie1\nTianyi Zhang1\nHao-Shu Fang3\nShibo Zhao1\nShayegan Omidshafiei4\nDong-Ki Kim4 ;\nAli-akbar Agha-mohammadi4\nKatia Sycara1\nMatthew Johnson-Roberson1\nDhruv Batra5,6\nXiaolong Wang7\nSebastian Scherer1\nChen Wang8\nZsolt Kira5\nFei Xia9†\nYonatan Bisk1,6†\n1CMU\n2Bosch Center for AI\n3MIT\n4Field AI\n5Georgia Tech\n6FAIR at Meta\n7UC San Diego\n8SAIR Lab\n9Google DeepMind\nRobotics\nRGB Image\nText\nData Modalities \nRobotic Founda",
+          "pdf_parser_snippet": "Toward General-Purpose Robots via Foundation Models: A Survey and Meta-Analysis Yafei Hu1∗ Quanting Xie1∗ Vidhi Jain1∗ Jonathan Francis1,2 Jay Patrikar1 Nikhil Keetha1 Seungchan Kim1 Yaqi Xie1 Tianyi Zhang1 Hao-Shu Fang3 Shibo Zhao1 Shayegan Omidshafiei4 Dong-Ki Kim4 ; Ali-akbar Agha-mohammadi4 Katia Sycara1 Matthew Johnson-Roberson1 Dhruv Batra5,6 Xiaolong Wang7 Sebastian Scherer1 Chen Wang8 Zsolt Kira5 Fei Xia9† Yonatan Bisk1,6† 1CMU 2Bosch Center for AI 3MIT 4Field AI 5Georgia Tech 6FAIR at Meta 7UC San Diego 8SAIR Lab 9Google DeepMind Robotics RGB Image Text Data Modalities Robotic Foundat"
+        }
+      }
+    },
+    "2212.10535": {
+      "intended_role": "Mathematical reasoning survey with methods, datasets and appendix",
+      "arxiv_metadata": {
+        "arxiv_id": "2212.10535",
+        "version": "v2",
+        "id_with_version": "2212.10535v2",
+        "title": "A Survey of Deep Learning for Mathematical Reasoning",
+        "authors": [
+          "Pan Lu",
+          "Liang Qiu",
+          "Wenhao Yu",
+          "Sean Welleck",
+          "Kai-Wei Chang"
+        ],
+        "published": "2022-12-20T18:46:16Z",
+        "publication_year": 2022,
+        "abstract": "Mathematical reasoning is a fundamental aspect of human intelligence and is applicable in various fields, including science, engineering, finance, and everyday life. The development of artificial intelligence (AI) systems capable of solving math problems and proving theorems has garnered significant interest in the fields of machine learning and natural language processing. For example, mathematics serves as a testbed for aspects of reasoning that are challenging for powerful deep learning models, driving new algorithmic and modeling advances. On the other hand, recent advances in large-scale neural language models have opened up new benchmarks and opportunities to use deep learning for mathematical reasoning. In this survey paper, we review the key tasks, datasets, and methods at the intersection of mathematical reasoning and deep learning over the past decade. We also evaluate existing benchmarks and methods, and discuss future research directions in this domain.",
+        "pdf_url": "https://arxiv.org/pdf/2212.10535v2.pdf",
+        "local_pdf_path": "debug/paper_preflight/pdfs/2212.10535v2.pdf",
+        "file_size_bytes": 792857,
+        "pdf_sha256": "02d0c3642f6b4a582e8eedfe0bca39a79bb2e2e05c29850bace291472168189c",
+        "download_ok": true
+      },
+      "pymupdf_version": "2.1",
+      "pdf_metadata": {
+        "format": "PDF 1.5",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "creator": "LaTeX with hyperref",
+        "producer": "pdfTeX-1.40.25",
+        "creationDate": "D:20230623011541Z",
+        "modDate": "D:20230623011541Z",
+        "trapped": "",
+        "encryption": null
+      },
+      "duplicate_status": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "extraction_quality": {
+        "total_pages": 25,
+        "nonempty_pages": 25,
+        "empty_pages": [],
+        "short_pages_lt50w": [],
+        "total_chars": 116373,
+        "total_words": 17171,
+        "replacement_char_count": 0,
+        "broken_hyphen_count": 461,
+        "repeated_headers_ge3": {},
+        "repeated_footers_ge3": {},
+        "two_column_detected": true
+      },
+      "structural_parsing": {
+        "num_recognized_sections": 6,
+        "recognized_sections": [
+          "front_matter",
+          "abstract",
+          "introduction",
+          "methods",
+          "conclusion",
+          "references"
+        ],
+        "has_abstract": true,
+        "has_conclusion": true,
+        "has_appendix": false,
+        "figure_captions_count": 3,
+        "table_captions_count": 8,
+        "equation_marker_count": 136,
+        "multipanel_marker_count": 0
+      },
+      "chunking": {
+        "chunk_size_words": 500,
+        "chunk_overlap_words": 75,
+        "total_chunks": 51,
+        "chunks_per_section": {
+          "front_matter": 1,
+          "abstract": 1,
+          "introduction": 2,
+          "methods": 15,
+          "conclusion": 2,
+          "references": 30
+        },
+        "avg_words_per_chunk": 369.47,
+        "max_words_per_chunk": 502,
+        "bge_tokens_min": 78,
+        "bge_tokens_median": 577,
+        "bge_tokens_max": 1022,
+        "chunks_exceeding_512_bge_tokens": 34,
+        "dropped_short_chunks": 0
+      },
+      "visual_inspection_pages": {
+        "prose": {
+          "page": 1,
+          "fitz_snippet": "A Survey of Deep Learning for Mathematical Reasoning\nPan Lu1, Liang Qiu1, Wenhao Yu2, Sean Welleck3∗, Kai-Wei Chang1∗\n1UCLA, 2University of Notre Dame, 3University of Washington\nhttps://github.com/lupantech/dl4math\nAbstract\nMathematical reasoning is a fundamental as-\npect of human intelligence and is applicable in\nvarious fields, including science, engineering,\nfinance, and everyday life. The development of\nartificial intelligence (AI) systems capable of\nsolving math problems and proving theorems\nin language has garnered significant interest\nin the fields of machine learning and natural\nlangua",
+          "pdf_parser_snippet": "A Survey of Deep Learning for Mathematical Reasoning Pan Lu1, Liang Qiu1, Wenhao Yu2, Sean Welleck3∗, Kai-Wei Chang1∗ 1UCLA, 2University of Notre Dame, 3University of Washington https://github.com/lupantech/dl4math Abstract Mathematical reasoning is a fundamental as- pect of human intelligence and is applicable in various fields, including science, engineering, finance, and everyday life. The development of artificial intelligence (AI) systems capable of solving math problems and proving theorems in language has garnered significant interest in the fields of machine learning and natural langua"
+        },
+        "table": {
+          "page": 2,
+          "fitz_snippet": "Deep Learning for Mathematical Reasoning\nTasks and\nDatasets (§2)\nMath Word Problem\nSolving (§A.1)\nTextual\nE.g., MathQA (Amini et al., 2019), SVAMP (Patel et al., 2021)\nMultimodal\nE.g., IconQA (Lu et al., 2021b), TabMWP (Lu et al., 2022b)\nTheorem Proving (§A.2)\nFormal\nE.g., CoqGym (Yang and Deng, 2019)\nInformal\nE.g., NaturalProofs (Welleck et al., 2021)\nFormal + Informal\nE.g., miniF2F+informal (Jiang et al., 2022a)\nGeometry Problem\nSolving (§A.3)\nWithout Annotations\nE.g., GEOS (Seo et al., 2015), GEOS++ (Sachan et al., 2017)\nWith Annotations\nE.g., Geometry3K (Lu et al., 2021a), UniGeo (Chen et ",
+          "pdf_parser_snippet": "Deep Learning for Mathematical Reasoning Tasks and Datasets (§2) Math Word Problem Solving (§A.1) Textual E.g., MathQA (Amini et al., 2019), SVAMP (Patel et al., 2021) Multimodal E.g., IconQA (Lu et al., 2021b), TabMWP (Lu et al., 2022b) Theorem Proving (§A.2) Formal E.g., CoqGym (Yang and Deng, 2019) Informal E.g., NaturalProofs (Welleck et al., 2021) Formal + Informal E.g., miniF2F+informal (Jiang et al., 2022a) Geometry Problem Solving (§A.3) Without Annotations E.g., GEOS (Seo et al., 2015), GEOS++ (Sachan et al., 2017) With Annotations E.g., Geometry3K (Lu et al., 2021a), UniGeo (Chen et "
+        },
+        "equation": {
+          "page": 5,
+          "fitz_snippet": "Paper\nBackbone\nSize\nCorpus\nPre-training task\nGPT-f (Polu and Sutskever, 2020)\nTransformer (2017)\n774M\nMath\nCausal language modeling\nLISA (Jiang et al., 2021)\nTransformer (2017)\n163M\nMath\nCausal language modeling\nMATH-PLM (Hendrycks et al., 2021b)\nGPT-2 (2020)\n1.5B\nMath\nCausal language modeling\nMWP-BERT (Liang et al., 2022b)\nRoBERTa (2019b)\n123M\nMath\n8 numeracy augmented tasks\nTaPEx (Liu et al., 2022b)\nBART (2020)\n406M\nSQL\nQuery result generation\nHTPS (Lample et al., 2022)\nTransformer (2017)\n600M\nMath\nMasked Seq2Seq modeling\nThor (Jiang et al., 2022b)\nTransformer (2017)\n700M\nGithub, arXiv\nCausa",
+          "pdf_parser_snippet": "Paper Backbone Size Corpus Pre-training task GPT-f (Polu and Sutskever, 2020) Transformer (2017) 774M Math Causal language modeling LISA (Jiang et al., 2021) Transformer (2017) 163M Math Causal language modeling MATH-PLM (Hendrycks et al., 2021b) GPT-2 (2020) 1.5B Math Causal language modeling MWP-BERT (Liang et al., 2022b) RoBERTa (2019b) 123M Math 8 numeracy augmented tasks TaPEx (Liu et al., 2022b) BART (2020) 406M SQL Query result generation HTPS (Lample et al., 2022) Transformer (2017) 600M Math Masked Seq2Seq modeling Thor (Jiang et al., 2022b) Transformer (2017) 700M Github, arXiv Causa"
+        },
+        "figure": {
+          "page": 2,
+          "fitz_snippet": "Deep Learning for Mathematical Reasoning\nTasks and\nDatasets (§2)\nMath Word Problem\nSolving (§A.1)\nTextual\nE.g., MathQA (Amini et al., 2019), SVAMP (Patel et al., 2021)\nMultimodal\nE.g., IconQA (Lu et al., 2021b), TabMWP (Lu et al., 2022b)\nTheorem Proving (§A.2)\nFormal\nE.g., CoqGym (Yang and Deng, 2019)\nInformal\nE.g., NaturalProofs (Welleck et al., 2021)\nFormal + Informal\nE.g., miniF2F+informal (Jiang et al., 2022a)\nGeometry Problem\nSolving (§A.3)\nWithout Annotations\nE.g., GEOS (Seo et al., 2015), GEOS++ (Sachan et al., 2017)\nWith Annotations\nE.g., Geometry3K (Lu et al., 2021a), UniGeo (Chen et ",
+          "pdf_parser_snippet": "Deep Learning for Mathematical Reasoning Tasks and Datasets (§2) Math Word Problem Solving (§A.1) Textual E.g., MathQA (Amini et al., 2019), SVAMP (Patel et al., 2021) Multimodal E.g., IconQA (Lu et al., 2021b), TabMWP (Lu et al., 2022b) Theorem Proving (§A.2) Formal E.g., CoqGym (Yang and Deng, 2019) Informal E.g., NaturalProofs (Welleck et al., 2021) Formal + Informal E.g., miniF2F+informal (Jiang et al., 2022a) Geometry Problem Solving (§A.3) Without Annotations E.g., GEOS (Seo et al., 2015), GEOS++ (Sachan et al., 2017) With Annotations E.g., Geometry3K (Lu et al., 2021a), UniGeo (Chen et "
+        }
+      }
+    },
+    "2111.08647": {
+      "intended_role": "Alternative benchmark/data-centric paper with tables and experiments",
+      "arxiv_metadata": {
+        "arxiv_id": "2111.08647",
+        "version": "v2",
+        "id_with_version": "2111.08647v2",
+        "title": "DataCLUE: A Benchmark Suite for Data-centric NLP",
+        "authors": [
+          "Liang Xu",
+          "Jiacheng Liu",
+          "Xiang Pan",
+          "Xiaojing Lu",
+          "Xiaofeng Hou"
+        ],
+        "published": "2021-11-16T17:30:56Z",
+        "publication_year": 2021,
+        "abstract": "Data-centric AI has recently proven to be more effective and high-performance, while traditional model-centric AI delivers fewer and fewer benefits. It emphasizes improving the quality of datasets to achieve better model performance. This field has significant potential because of its great practicability and getting more and more attention. However, we have not seen significant research progress in this field, especially in NLP. We propose DataCLUE, which is the first Data-Centric benchmark applied in NLP field. We also provide three simple but effective baselines to foster research in this field (improve Macro-F1 up to 5.7% point). In addition, we conduct comprehensive experiments with human annotators and show the hardness of DataCLUE. We also try an advanced method: the forgetting informed bootstrapping label correction method. All the resources related to DataCLUE, including datasets, toolkit, leaderboard, and baselines, is available online at https://github.com/CLUEbenchmark/DataCLUE",
+        "pdf_url": "https://arxiv.org/pdf/2111.08647v2.pdf",
+        "local_pdf_path": "debug/paper_preflight/pdfs/2111.08647v2.pdf",
+        "file_size_bytes": 637500,
+        "pdf_sha256": "875b5fb7d1b13fd573b143e9b182301212685dfd7fd1c115a4015479b0bde1b5",
+        "download_ok": true
+      },
+      "pymupdf_version": "2.1",
+      "pdf_metadata": {
+        "format": "PDF 1.5",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "creator": "LaTeX with hyperref",
+        "producer": "pdfTeX-1.40.21",
+        "creationDate": "D:20211118013029Z",
+        "modDate": "D:20211118013029Z",
+        "trapped": "",
+        "encryption": null
+      },
+      "duplicate_status": {
+        "exists_as_pdf": false,
+        "in_benchmark": false,
+        "in_chromadb": false,
+        "in_debug_artifacts": false,
+        "duplicate_or_prior_use": false
+      },
+      "extraction_quality": {
+        "total_pages": 10,
+        "nonempty_pages": 10,
+        "empty_pages": [],
+        "short_pages_lt50w": [],
+        "total_chars": 33808,
+        "total_words": 5410,
+        "replacement_char_count": 0,
+        "broken_hyphen_count": 126,
+        "repeated_headers_ge3": {},
+        "repeated_footers_ge3": {},
+        "two_column_detected": true
+      },
+      "structural_parsing": {
+        "num_recognized_sections": 12,
+        "recognized_sections": [
+          "front_matter",
+          "abstract",
+          "introduction",
+          "training",
+          "methods",
+          "related_work",
+          "experiments",
+          "training_dynamic_we_record_the_prediction",
+          "bootstrapping_label_correction_bootstrap",
+          "label_correction_evaluation_we_get_75_35",
+          "conclusion",
+          "references"
+        ],
+        "has_abstract": true,
+        "has_conclusion": true,
+        "has_appendix": false,
+        "figure_captions_count": 5,
+        "table_captions_count": 9,
+        "equation_marker_count": 9,
+        "multipanel_marker_count": 0
+      },
+      "chunking": {
+        "chunk_size_words": 500,
+        "chunk_overlap_words": 75,
+        "total_chunks": 26,
+        "chunks_per_section": {
+          "front_matter": 1,
+          "abstract": 1,
+          "introduction": 1,
+          "training": 2,
+          "methods": 4,
+          "related_work": 5,
+          "experiments": 4,
+          "training_dynamic_we_record_the_prediction": 1,
+          "bootstrapping_label_correction_bootstrap": 2,
+          "label_correction_evaluation_we_get_75_35": 1,
+          "conclusion": 1,
+          "references": 3
+        },
+        "avg_words_per_chunk": 217.62,
+        "max_words_per_chunk": 502,
+        "bge_tokens_min": 22,
+        "bge_tokens_median": 273.5,
+        "bge_tokens_max": 780,
+        "chunks_exceeding_512_bge_tokens": 7,
+        "dropped_short_chunks": 0
+      },
+      "visual_inspection_pages": {
+        "prose": {
+          "page": 2,
+          "fitz_snippet": "other STOA data curation methods in DataCLUE.\nThe results show that tasks in DataCLUE are very\nchallenging, and cannot be solved well by simply\nusing manual annotation or existing methods.\nIn summary, our contribution is three-fold:\n• We introduce DataCLUE, the ﬁrst data-centric\nNLP benchmark suite. It provides a wide\nrange of tasks from different domains.\n• We propose three simple baselines, and con-\nduct comprehensive experiments on them.\nThe results show they are very effective that\ncan beat expensive human annotators and\none of the state-of-the-art data optimization\nmethod.\n• We open-sourc",
+          "pdf_parser_snippet": "other STOA data curation methods in DataCLUE. The results show that tasks in DataCLUE are very challenging, and cannot be solved well by simply using manual annotation or existing methods. In summary, our contribution is three-fold: • We introduce DataCLUE, the ﬁrst data-centric NLP benchmark suite. It provides a wide range of tasks from different domains. • We propose three simple baselines, and con- duct comprehensive experiments on them. The results show they are very effective that can beat expensive human annotators and one of the state-of-the-art data optimization method. • We open-sourc"
+        },
+        "table": {
+          "page": 3,
+          "fitz_snippet": "Corpus\nTrain\nDev\nTest Pub.\nTest Pri.\nClasses\nUnlabeled\nTask\nMetric\nDomain\nCIC\n10000\n2000\n2000\n≥3000\n118\n14790\nIntent\nClassiﬁcation\nMacro-F1\nE-Commrce\nIFLYTEK\n12133\n2599\n2000\n≥3000\n119\n10000\nShort Text\nClassiﬁcation\nMacro-F1\nApp Descriptions\nTNEWS\n53360\n10000\n2000\n≥3000\n15\n10000\nShort Text\nClassiﬁcation\nMacro-F1\nNews Title\nTable 1: Tasks description and statistics. Our experiments report on CIC. We are working on IFLYTEK and\nTNEWS.\n• Representative. In order to truly reﬂect the\ncharacteristics of data in real applications. We\nchoose the training and validation set so that\nthey have a high propo",
+          "pdf_parser_snippet": "Corpus Train Dev Test Pub. Test Pri. Classes Unlabeled Task Metric Domain CIC 10000 2000 2000 ≥3000 118 14790 Intent Classiﬁcation Macro-F1 E-Commrce IFLYTEK 12133 2599 2000 ≥3000 119 10000 Short Text Classiﬁcation Macro-F1 App Descriptions TNEWS 53360 10000 2000 ≥3000 15 10000 Short Text Classiﬁcation Macro-F1 News Title Table 1: Tasks description and statistics. Our experiments report on CIC. We are working on IFLYTEK and TNEWS. • Representative. In order to truly reﬂect the characteristics of data in real applications. We choose the training and validation set so that they have a high propo"
+        },
+        "figure": {
+          "page": 1,
+          "fitz_snippet": "DataCLUE: A Benchmark Suite for Data-centric NLP\nLiang Xu, Jiacheng Liu∗, Xiang Pan, Xiaojing Lu, Xiaofeng Hou\nCLUE team\nCLUE@CLUEbenchmarks.com\nAbstract\nData-centric AI has recently proven to be more\neffective and high-performance, while tradi-\ntional model-centric AI delivers fewer and\nfewer beneﬁts. It emphasizes improving the\nquality of datasets to achieve better model per-\nformance.\nThis ﬁeld has signiﬁcant poten-\ntial because of its great practicability and get-\nting more and more attention. However, we\nhave not seen signiﬁcant research progress in\nthis ﬁeld, especially in NLP. Therefore",
+          "pdf_parser_snippet": "DataCLUE: A Benchmark Suite for Data-centric NLP Liang Xu, Jiacheng Liu∗, Xiang Pan, Xiaojing Lu, Xiaofeng Hou CLUE team CLUE@CLUEbenchmarks.com Abstract Data-centric AI has recently proven to be more effective and high-performance, while tradi- tional model-centric AI delivers fewer and fewer beneﬁts. It emphasizes improving the quality of datasets to achieve better model per- formance. This ﬁeld has signiﬁcant poten- tial because of its great practicability and get- ting more and more attention. However, we have not seen signiﬁcant research progress in this ﬁeld, especially in NLP. Therefore"
+        }
+      }
+    }
+  }
+}
