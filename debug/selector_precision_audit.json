@@ -1,0 +1,772 @@
+{
+  "methodology_note": "Gold unit IDs are derived deterministically by character-span overlap with existing supporting_evidence quotes in debug/qa_evaluation_draft.json. unit_recall_within_retrieved uses retrieved gold units as denominator; unretrieved gold evidence is tracked separately in Category E.",
+  "per_question": {
+    "qa_01": {
+      "failure_categories": {
+        "A_unknown_ids": [],
+        "B_valid_non_gold_chunk_ids": [],
+        "C_valid_gold_chunk_irrelevant_ids": [
+          "E1.S2"
+        ],
+        "D_missed_relevant_ids_in_retrieved": [
+          "E1.S12"
+        ],
+        "E_unretrieved_gold_evidence": []
+      },
+      "gold_unit_ids_in_retrieved": [
+        "E1.S3",
+        "E1.S4",
+        "E1.S5",
+        "E1.S6",
+        "E1.S7",
+        "E1.S8",
+        "E1.S9",
+        "E1.S10",
+        "E1.S11",
+        "E1.S12"
+      ],
+      "condition_A_metrics": {
+        "total_units": 10,
+        "relevant_units": [
+          "E1.S3",
+          "E1.S4",
+          "E1.S5",
+          "E1.S6",
+          "E1.S7",
+          "E1.S8",
+          "E1.S9",
+          "E1.S10",
+          "E1.S11"
+        ],
+        "irrelevant_units": [
+          "E1.S2"
+        ],
+        "unit_precision": 0.9,
+        "unit_recall_within_retrieved": 0.9,
+        "irrelevant_unit_ratio": 0.1,
+        "gold_chunk_precision": 1.0,
+        "gold_chunk_recall": 1.0,
+        "fact_coverage": "4/5"
+      },
+      "condition_B_metrics": {
+        "total_units": 11,
+        "relevant_units": [
+          "E1.S3",
+          "E1.S4",
+          "E1.S5",
+          "E1.S6",
+          "E1.S7",
+          "E1.S8",
+          "E1.S9",
+          "E1.S10",
+          "E1.S11",
+          "E1.S12"
+        ],
+        "irrelevant_units": [
+          "E1.S2"
+        ],
+        "unit_precision": 0.9091,
+        "unit_recall_within_retrieved": 1.0,
+        "irrelevant_unit_ratio": 0.0909,
+        "gold_chunk_precision": 1.0,
+        "gold_chunk_recall": 1.0,
+        "fact_coverage": "5/5",
+        "added_relevant_units": [
+          "E1.S12"
+        ],
+        "added_irrelevant_units": []
+      },
+      "expansion_policies": {
+        "policy_A_expand_all": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S5",
+            "E1.S6",
+            "E1.S7",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11",
+            "E1.S12"
+          ],
+          "irrelevant_units": [
+            "E1.S2"
+          ],
+          "unit_precision": 0.9091,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.0909,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "policy_B_expand_gold_chunks_only_diag": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S5",
+            "E1.S6",
+            "E1.S7",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11",
+            "E1.S12"
+          ],
+          "irrelevant_units": [
+            "E1.S2"
+          ],
+          "unit_precision": 0.9091,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.0909,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "policy_C_skip_if_complete_eval_only": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S5",
+            "E1.S6",
+            "E1.S7",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11",
+            "E1.S12"
+          ],
+          "irrelevant_units": [
+            "E1.S2"
+          ],
+          "unit_precision": 0.9091,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.0909,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        }
+      }
+    },
+    "qa_02": {
+      "failure_categories": {
+        "A_unknown_ids": [],
+        "B_valid_non_gold_chunk_ids": [],
+        "C_valid_gold_chunk_irrelevant_ids": [
+          "E1.S5"
+        ],
+        "D_missed_relevant_ids_in_retrieved": [
+          "E1.S13"
+        ],
+        "E_unretrieved_gold_evidence": []
+      },
+      "gold_unit_ids_in_retrieved": [
+        "E1.S13",
+        "E1.S14"
+      ],
+      "condition_A_metrics": {
+        "total_units": 2,
+        "relevant_units": [
+          "E1.S14"
+        ],
+        "irrelevant_units": [
+          "E1.S5"
+        ],
+        "unit_precision": 0.5,
+        "unit_recall_within_retrieved": 0.5,
+        "irrelevant_unit_ratio": 0.5,
+        "gold_chunk_precision": 1.0,
+        "gold_chunk_recall": 1.0,
+        "fact_coverage": "1/3"
+      },
+      "condition_B_metrics": {
+        "total_units": 5,
+        "relevant_units": [
+          "E1.S13",
+          "E1.S14"
+        ],
+        "irrelevant_units": [
+          "E1.S4",
+          "E1.S5",
+          "E1.S6"
+        ],
+        "unit_precision": 0.4,
+        "unit_recall_within_retrieved": 1.0,
+        "irrelevant_unit_ratio": 0.6,
+        "gold_chunk_precision": 1.0,
+        "gold_chunk_recall": 1.0,
+        "fact_coverage": "3/3",
+        "added_relevant_units": [
+          "E1.S13"
+        ],
+        "added_irrelevant_units": [
+          "E1.S4",
+          "E1.S6"
+        ]
+      },
+      "expansion_policies": {
+        "policy_A_expand_all": {
+          "total_units": 5,
+          "relevant_units": [
+            "E1.S13",
+            "E1.S14"
+          ],
+          "irrelevant_units": [
+            "E1.S4",
+            "E1.S5",
+            "E1.S6"
+          ],
+          "unit_precision": 0.4,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "policy_B_expand_gold_chunks_only_diag": {
+          "total_units": 5,
+          "relevant_units": [
+            "E1.S13",
+            "E1.S14"
+          ],
+          "irrelevant_units": [
+            "E1.S4",
+            "E1.S5",
+            "E1.S6"
+          ],
+          "unit_precision": 0.4,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "policy_C_skip_if_complete_eval_only": {
+          "total_units": 5,
+          "relevant_units": [
+            "E1.S13",
+            "E1.S14"
+          ],
+          "irrelevant_units": [
+            "E1.S4",
+            "E1.S5",
+            "E1.S6"
+          ],
+          "unit_precision": 0.4,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        }
+      }
+    },
+    "qa_03": {
+      "failure_categories": {
+        "A_unknown_ids": [],
+        "B_valid_non_gold_chunk_ids": [],
+        "C_valid_gold_chunk_irrelevant_ids": [],
+        "D_missed_relevant_ids_in_retrieved": [
+          "E4.S15",
+          "E4.S16",
+          "E1.S3"
+        ],
+        "E_unretrieved_gold_evidence": []
+      },
+      "gold_unit_ids_in_retrieved": [
+        "E4.S15",
+        "E4.S16",
+        "E1.S3",
+        "E1.S4",
+        "E1.S6",
+        "E1.S7"
+      ],
+      "condition_A_metrics": {
+        "total_units": 3,
+        "relevant_units": [
+          "E1.S4",
+          "E1.S6",
+          "E1.S7"
+        ],
+        "irrelevant_units": [],
+        "unit_precision": 1.0,
+        "unit_recall_within_retrieved": 0.5,
+        "irrelevant_unit_ratio": 0.0,
+        "gold_chunk_precision": 1.0,
+        "gold_chunk_recall": 0.5,
+        "fact_coverage": "1.5/3"
+      },
+      "condition_B_metrics": {
+        "total_units": 6,
+        "relevant_units": [
+          "E1.S3",
+          "E1.S4",
+          "E1.S6",
+          "E1.S7"
+        ],
+        "irrelevant_units": [
+          "E1.S5",
+          "E1.S8"
+        ],
+        "unit_precision": 0.6667,
+        "unit_recall_within_retrieved": 0.6667,
+        "irrelevant_unit_ratio": 0.3333,
+        "gold_chunk_precision": 1.0,
+        "gold_chunk_recall": 0.5,
+        "fact_coverage": "2.5/3",
+        "added_relevant_units": [
+          "E1.S3"
+        ],
+        "added_irrelevant_units": [
+          "E1.S5",
+          "E1.S8"
+        ]
+      },
+      "expansion_policies": {
+        "policy_A_expand_all": {
+          "total_units": 6,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S6",
+            "E1.S7"
+          ],
+          "irrelevant_units": [
+            "E1.S5",
+            "E1.S8"
+          ],
+          "unit_precision": 0.6667,
+          "unit_recall_within_retrieved": 0.6667,
+          "irrelevant_unit_ratio": 0.3333,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 0.5
+        },
+        "policy_B_expand_gold_chunks_only_diag": {
+          "total_units": 6,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S6",
+            "E1.S7"
+          ],
+          "irrelevant_units": [
+            "E1.S5",
+            "E1.S8"
+          ],
+          "unit_precision": 0.6667,
+          "unit_recall_within_retrieved": 0.6667,
+          "irrelevant_unit_ratio": 0.3333,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 0.5
+        },
+        "policy_C_skip_if_complete_eval_only": {
+          "total_units": 6,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S6",
+            "E1.S7"
+          ],
+          "irrelevant_units": [
+            "E1.S5",
+            "E1.S8"
+          ],
+          "unit_precision": 0.6667,
+          "unit_recall_within_retrieved": 0.6667,
+          "irrelevant_unit_ratio": 0.3333,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 0.5
+        }
+      }
+    },
+    "qa_06": {
+      "failure_categories": {
+        "A_unknown_ids": [],
+        "B_valid_non_gold_chunk_ids": [
+          "E2.S3",
+          "E2.S4",
+          "E2.S5",
+          "E2.S6"
+        ],
+        "C_valid_gold_chunk_irrelevant_ids": [
+          "E4.S5",
+          "E4.S6",
+          "E4.S7",
+          "E4.S8",
+          "E4.S9",
+          "E4.S10",
+          "E4.S11"
+        ],
+        "D_missed_relevant_ids_in_retrieved": [],
+        "E_unretrieved_gold_evidence": []
+      },
+      "gold_unit_ids_in_retrieved": [
+        "E4.S2",
+        "E4.S3",
+        "E4.S4",
+        "E4.S12",
+        "E4.S13",
+        "E4.S14"
+      ],
+      "condition_A_metrics": {
+        "total_units": 17,
+        "relevant_units": [
+          "E4.S2",
+          "E4.S3",
+          "E4.S4",
+          "E4.S12",
+          "E4.S13",
+          "E4.S14"
+        ],
+        "irrelevant_units": [
+          "E2.S3",
+          "E2.S4",
+          "E2.S5",
+          "E2.S6",
+          "E4.S5",
+          "E4.S6",
+          "E4.S7",
+          "E4.S8",
+          "E4.S9",
+          "E4.S10",
+          "E4.S11"
+        ],
+        "unit_precision": 0.3529,
+        "unit_recall_within_retrieved": 1.0,
+        "irrelevant_unit_ratio": 0.6471,
+        "gold_chunk_precision": 0.5,
+        "gold_chunk_recall": 1.0,
+        "fact_coverage": "3/3"
+      },
+      "condition_B_metrics": {
+        "total_units": 18,
+        "relevant_units": [
+          "E4.S2",
+          "E4.S3",
+          "E4.S4",
+          "E4.S12",
+          "E4.S13",
+          "E4.S14"
+        ],
+        "irrelevant_units": [
+          "E2.S2",
+          "E2.S3",
+          "E2.S4",
+          "E2.S5",
+          "E2.S6",
+          "E4.S5",
+          "E4.S6",
+          "E4.S7",
+          "E4.S8",
+          "E4.S9",
+          "E4.S10",
+          "E4.S11"
+        ],
+        "unit_precision": 0.3333,
+        "unit_recall_within_retrieved": 1.0,
+        "irrelevant_unit_ratio": 0.6667,
+        "gold_chunk_precision": 0.5,
+        "gold_chunk_recall": 1.0,
+        "fact_coverage": "3/3",
+        "added_relevant_units": [],
+        "added_irrelevant_units": [
+          "E2.S2"
+        ]
+      },
+      "expansion_policies": {
+        "policy_A_expand_all": {
+          "total_units": 18,
+          "relevant_units": [
+            "E4.S2",
+            "E4.S3",
+            "E4.S4",
+            "E4.S12",
+            "E4.S13",
+            "E4.S14"
+          ],
+          "irrelevant_units": [
+            "E2.S2",
+            "E2.S3",
+            "E2.S4",
+            "E2.S5",
+            "E2.S6",
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E4.S10",
+            "E4.S11"
+          ],
+          "unit_precision": 0.3333,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6667,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 1.0
+        },
+        "policy_B_expand_gold_chunks_only_diag": {
+          "total_units": 17,
+          "relevant_units": [
+            "E4.S2",
+            "E4.S3",
+            "E4.S4",
+            "E4.S12",
+            "E4.S13",
+            "E4.S14"
+          ],
+          "irrelevant_units": [
+            "E2.S3",
+            "E2.S4",
+            "E2.S5",
+            "E2.S6",
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E4.S10",
+            "E4.S11"
+          ],
+          "unit_precision": 0.3529,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6471,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 1.0
+        },
+        "policy_C_skip_if_complete_eval_only": {
+          "total_units": 17,
+          "relevant_units": [
+            "E4.S2",
+            "E4.S3",
+            "E4.S4",
+            "E4.S12",
+            "E4.S13",
+            "E4.S14"
+          ],
+          "irrelevant_units": [
+            "E2.S3",
+            "E2.S4",
+            "E2.S5",
+            "E2.S6",
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E4.S10",
+            "E4.S11"
+          ],
+          "unit_precision": 0.3529,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6471,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 1.0
+        }
+      }
+    },
+    "qa_10": {
+      "failure_categories": {
+        "A_unknown_ids": [],
+        "B_valid_non_gold_chunk_ids": [
+          "E4.S6",
+          "E4.S7",
+          "E4.S8",
+          "E5.S9"
+        ],
+        "C_valid_gold_chunk_irrelevant_ids": [],
+        "D_missed_relevant_ids_in_retrieved": [
+          "E2.S1",
+          "E2.S2",
+          "E1.S3"
+        ],
+        "E_unretrieved_gold_evidence": [
+          {
+            "chunk_id": "1706.03762_chunk_24",
+            "section": "attention_visualizations",
+            "page": 14
+          }
+        ]
+      },
+      "gold_unit_ids_in_retrieved": [
+        "E2.S1",
+        "E2.S2",
+        "E1.S1",
+        "E1.S2",
+        "E1.S3"
+      ],
+      "condition_A_metrics": {
+        "total_units": 6,
+        "relevant_units": [
+          "E1.S1",
+          "E1.S2"
+        ],
+        "irrelevant_units": [
+          "E4.S6",
+          "E4.S7",
+          "E4.S8",
+          "E5.S9"
+        ],
+        "unit_precision": 0.3333,
+        "unit_recall_within_retrieved": 0.4,
+        "irrelevant_unit_ratio": 0.6667,
+        "gold_chunk_precision": 0.3333,
+        "gold_chunk_recall": 0.3333,
+        "fact_coverage": "1/3"
+      },
+      "condition_B_metrics": {
+        "total_units": 11,
+        "relevant_units": [
+          "E1.S1",
+          "E1.S2",
+          "E1.S3"
+        ],
+        "irrelevant_units": [
+          "E4.S5",
+          "E4.S6",
+          "E4.S7",
+          "E4.S8",
+          "E4.S9",
+          "E5.S8",
+          "E5.S9",
+          "E5.S10"
+        ],
+        "unit_precision": 0.2727,
+        "unit_recall_within_retrieved": 0.6,
+        "irrelevant_unit_ratio": 0.7273,
+        "gold_chunk_precision": 0.3333,
+        "gold_chunk_recall": 0.3333,
+        "fact_coverage": "1/3",
+        "added_relevant_units": [
+          "E1.S3"
+        ],
+        "added_irrelevant_units": [
+          "E4.S5",
+          "E4.S9",
+          "E5.S8",
+          "E5.S10"
+        ]
+      },
+      "expansion_policies": {
+        "policy_A_expand_all": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S1",
+            "E1.S2",
+            "E1.S3"
+          ],
+          "irrelevant_units": [
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E5.S8",
+            "E5.S9",
+            "E5.S10"
+          ],
+          "unit_precision": 0.2727,
+          "unit_recall_within_retrieved": 0.6,
+          "irrelevant_unit_ratio": 0.7273,
+          "gold_chunk_precision": 0.3333,
+          "gold_chunk_recall": 0.3333
+        },
+        "policy_B_expand_gold_chunks_only_diag": {
+          "total_units": 7,
+          "relevant_units": [
+            "E1.S1",
+            "E1.S2",
+            "E1.S3"
+          ],
+          "irrelevant_units": [
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E5.S9"
+          ],
+          "unit_precision": 0.4286,
+          "unit_recall_within_retrieved": 0.6,
+          "irrelevant_unit_ratio": 0.5714,
+          "gold_chunk_precision": 0.3333,
+          "gold_chunk_recall": 0.3333
+        },
+        "policy_C_skip_if_complete_eval_only": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S1",
+            "E1.S2",
+            "E1.S3"
+          ],
+          "irrelevant_units": [
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E5.S8",
+            "E5.S9",
+            "E5.S10"
+          ],
+          "unit_precision": 0.2727,
+          "unit_recall_within_retrieved": 0.6,
+          "irrelevant_unit_ratio": 0.7273,
+          "gold_chunk_precision": 0.3333,
+          "gold_chunk_recall": 0.3333
+        }
+      }
+    }
+  },
+  "qa_10_retrieval_audit": {
+    "figure_ranks": {
+      "Figure_5_chunk_25": 1,
+      "Figure_3_chunk_23": 2,
+      "Figure_4_chunk_24": 6
+    },
+    "top_5_chunks": [
+      "1706.03762_chunk_25",
+      "1706.03762_chunk_23",
+      "1706.03762_chunk_3",
+      "1706.03762_chunk_10",
+      "1706.03762_chunk_11"
+    ],
+    "top_6_chunks": [
+      "1706.03762_chunk_25",
+      "1706.03762_chunk_23",
+      "1706.03762_chunk_3",
+      "1706.03762_chunk_10",
+      "1706.03762_chunk_11",
+      "1706.03762_chunk_24"
+    ],
+    "top_10_chunks": [
+      "1706.03762_chunk_25",
+      "1706.03762_chunk_23",
+      "1706.03762_chunk_3",
+      "1706.03762_chunk_10",
+      "1706.03762_chunk_11",
+      "1706.03762_chunk_24",
+      "1706.03762_chunk_7",
+      "1706.03762_chunk_18",
+      "1706.03762_chunk_5",
+      "1706.03762_chunk_9"
+    ],
+    "top_15_chunks": [
+      "1706.03762_chunk_25",
+      "1706.03762_chunk_23",
+      "1706.03762_chunk_3",
+      "1706.03762_chunk_10",
+      "1706.03762_chunk_11",
+      "1706.03762_chunk_24",
+      "1706.03762_chunk_7",
+      "1706.03762_chunk_18",
+      "1706.03762_chunk_5",
+      "1706.03762_chunk_9",
+      "1706.03762_chunk_15",
+      "1706.03762_chunk_1",
+      "1706.03762_chunk_6",
+      "1706.03762_chunk_2",
+      "1706.03762_chunk_4"
+    ],
+    "retrieved_but_unselected": [
+      "1706.03762_chunk_23"
+    ],
+    "retrieval_miss_at_top_5": [
+      "1706.03762_chunk_24"
+    ]
+  }
+}
