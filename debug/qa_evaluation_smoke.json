@@ -1,0 +1,67 @@
+{
+  "provisional_warning": "Judge metrics are PROVISIONAL: produced by the same local model family (qwen2.5:3b) used for answer generation, not human ground truth. Source alignment measures chunk-ID overlap only, not semantic correctness.",
+  "aggregate_metrics": {
+    "total_examples": 1,
+    "completed_generations": 1,
+    "generation_failures": 0,
+    "abstention_count": 1,
+    "abstention_rate": 1.0,
+    "citation_error_count": 1,
+    "citation_error_rate": 1.0,
+    "total_citations_returned": 0,
+    "snapshot_valid_citation_rate": null,
+    "mean_source_precision": null,
+    "mean_source_recall": 0.0,
+    "provisional_judge_valid_count": 0,
+    "provisional_judge_malformed_count": 0,
+    "provisional_judge_error_count": 0,
+    "provisional_mean_fact_coverage_rate": null,
+    "provisional_supported_rate": null,
+    "provisional_semantic_citation_correct_rate": null,
+    "provisional_unsupported_claim_count": 0
+  },
+  "results": [
+    {
+      "id": "qa_01",
+      "question": "What is the overall architecture of the Transformer encoder and decoder stacks, including layer counts, sub-layers, and hidden dimensionality?",
+      "caveat": null,
+      "generation_error": null,
+      "abstained": true,
+      "answer": "I couldn't find sufficient evidence in the selected research papers to answer this question.",
+      "citations": [],
+      "citation_errors": [
+        "The generated answer did not reference any evidence."
+      ],
+      "snapshot_validation": {
+        "valid_snapshot_chunk_ids": [],
+        "missing_snapshot_chunk_ids": [],
+        "snapshot_metadata_mismatches": [],
+        "all_cited_in_snapshot": true
+      },
+      "source_alignment": {
+        "cited_chunk_ids": [],
+        "expected_chunk_ids": [
+          "1706.03762_chunk_5"
+        ],
+        "aligned_chunk_ids": [],
+        "source_precision": null,
+        "source_recall": 0.0,
+        "exact_source_match": false
+      },
+      "provisional_llm_judge": {
+        "provisional": true,
+        "judge_model": "qwen2.5:3b",
+        "judge_status": "skipped_abstention",
+        "judge_error": null,
+        "required_facts_assessment": [],
+        "facts_covered_count": null,
+        "facts_total_count": 5,
+        "facts_coverage_rate": null,
+        "unsupported_claims": [],
+        "supported_by_supplied_evidence": null,
+        "semantic_citation_correct": null,
+        "notes": "Skipped judge because ResearchQA abstained."
+      }
+    }
+  ]
+}
