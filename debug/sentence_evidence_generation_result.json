@@ -1,0 +1,693 @@
+{
+  "question_id": "qa_01",
+  "question": "What is the overall architecture of the Transformer encoder and decoder stacks, including layer counts, sub-layers, and hidden dimensionality?",
+  "pydantic_status": "VALID",
+  "raw_response": "{\n   \"claims\": [\n      {\n         \"text\": \"The Transformer encoder and decoder stacks are composed of stacked self-attention layers with additional mechanisms for the decoder.\",\n         \"evidence_units\": [\"E1.S3\", \"E1.S9\", \"E1.S10\", \"E1.S11\"]\n      },\n      {\n         \"text\": \"Each layer in both encoder and decoder contains two sub-layers: a multi-head self-attention mechanism and a position-wise fully connected feed-forward network.\",\n         \"evidence_units\": [\"E1.S4\", \"E1.S5\", \"E1.S8\", \"E1.S12\"]\n      },\n      {\n         \"text\": \"The decoder includes an additional sub-layer for attention over the output of the encoder stack, preventing positions from attending to subsequent positions.\",\n         \"evidence_units\": [\"E1.S10\", \"E1.S11\", \"E1.S13\", \"E1.S14\"]\n      },\n      {\n         \"text\": \"The hidden dimensionality (dmodel) for both the encoder and decoder is 512, with a feed-forward network having an inner-layer of size 2048.\",\n         \"evidence_units\": [\"E1.S8\", \"E1.S9\", \"E4.S2\", \"E4.S3\"]\n      },\n      {\n         \"text\": \"Positional encoding is used to inject information about the relative or absolute position of tokens in the sequence, with sine and cosine functions applied at different frequencies.\",\n         \"evidence_units\": [\"E5.S6\", \"E5.S7\", \"E5.S8\", \"E5.S9\", \"E5.S10\", \"E5.S11\"]\n      }\n   ]\n}",
+  "validation_errors": [],
+  "unit_map": {
+    "E1.S1": {
+      "text": "Section: model_architecture",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S2": {
+      "text": "Figure 1: The Transformer - model architecture.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S3": {
+      "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively. 3.1 Encoder and Decoder Stacks Encoder: The encoder is composed of a stack of N = 6 identical layers.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S4": {
+      "text": "Each layer has two sub-layers.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S5": {
+      "text": "The first is a multi-head self-attention mechanism, and the second is a simple, position- wise fully connected feed-forward network.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S6": {
+      "text": "We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1].",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S7": {
+      "text": "That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S8": {
+      "text": "To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S9": {
+      "text": "Decoder: The decoder is also composed of a stack of N = 6 identical layers.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S10": {
+      "text": "In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S11": {
+      "text": "Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S12": {
+      "text": "We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S13": {
+      "text": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i. 3.2 Attention An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E1.S14": {
+      "text": "The output is computed as a weighted sum 3",
+      "chunk_id": "1706.03762_chunk_5",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 3
+    },
+    "E2.S1": {
+      "text": "Section: model_architecture",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S2": {
+      "text": "output values.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S3": {
+      "text": "These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S4": {
+      "text": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S5": {
+      "text": "With a single attention head, averaging inhibits this.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S6": {
+      "text": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)W O where headi = Attention(QW Q i , KW K i , V W V i ) Where the projections are parameter matrices W Q i ∈Rdmodel×dk, W K i ∈Rdmodel×dk, W V i ∈Rdmodel×dv and W O ∈Rhdv×dmodel.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S7": {
+      "text": "In this work we employ h = 8 parallel attention layers, or heads.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S8": {
+      "text": "For each of these we use dk = dv = dmodel/h = 64.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S9": {
+      "text": "Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality. 3.2.3 Applications of Attention in our Model The Transformer uses multi-head attention in three different ways: • In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S10": {
+      "text": "This allows every position in the decoder to attend over all positions in the input sequence.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S11": {
+      "text": "This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [38, 2, 9]. • The encoder contains self-attention layers.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S12": {
+      "text": "In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer in the encoder.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S13": {
+      "text": "Each position in the encoder can attend to all positions in the previous layer of the encoder. • Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S14": {
+      "text": "We need to prevent leftward information flow in the decoder to preserve the auto-regressive property.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S15": {
+      "text": "We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S16": {
+      "text": "See Figure 2. 3.3 Position-wise Feed-Forward Networks In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S17": {
+      "text": "This consists of two linear transformations with a ReLU activation in between.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S18": {
+      "text": "FFN(x) = max(0, xW1 + b1)W2 + b2 (2) While the linear transformations are the same across different positions, they use different parameters from layer to layer.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S19": {
+      "text": "Another way of describing this is as two convolutions with kernel size 1.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S20": {
+      "text": "The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048. 3.4 Embeddings and Softmax Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S21": {
+      "text": "We also use the usual learned linear transfor- mation and softmax function to convert the decoder output to predicted next-token probabilities.",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E2.S22": {
+      "text": "In our model, we share the same weight matrix between the two embedding layers",
+      "chunk_id": "1706.03762_chunk_7",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E3.S1": {
+      "text": "Section: conclusion",
+      "chunk_id": "1706.03762_chunk_18",
+      "paper_id": "1706.03762",
+      "section": "conclusion",
+      "page": 10
+    },
+    "E3.S2": {
+      "text": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.",
+      "chunk_id": "1706.03762_chunk_18",
+      "paper_id": "1706.03762",
+      "section": "conclusion",
+      "page": 10
+    },
+    "E3.S3": {
+      "text": "For translation tasks, the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers.",
+      "chunk_id": "1706.03762_chunk_18",
+      "paper_id": "1706.03762",
+      "section": "conclusion",
+      "page": 10
+    },
+    "E3.S4": {
+      "text": "On both WMT 2014 English-to-German and WMT 2014 English-to-French translation tasks, we achieve a new state of the art.",
+      "chunk_id": "1706.03762_chunk_18",
+      "paper_id": "1706.03762",
+      "section": "conclusion",
+      "page": 10
+    },
+    "E3.S5": {
+      "text": "In the former task our best model outperforms even all previously reported ensembles.",
+      "chunk_id": "1706.03762_chunk_18",
+      "paper_id": "1706.03762",
+      "section": "conclusion",
+      "page": 10
+    },
+    "E3.S6": {
+      "text": "We are excited about the future of attention-based models and plan to apply them to other tasks.",
+      "chunk_id": "1706.03762_chunk_18",
+      "paper_id": "1706.03762",
+      "section": "conclusion",
+      "page": 10
+    },
+    "E3.S7": {
+      "text": "We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video.",
+      "chunk_id": "1706.03762_chunk_18",
+      "paper_id": "1706.03762",
+      "section": "conclusion",
+      "page": 10
+    },
+    "E3.S8": {
+      "text": "Making generation less sequential is another research goals of ours.",
+      "chunk_id": "1706.03762_chunk_18",
+      "paper_id": "1706.03762",
+      "section": "conclusion",
+      "page": 10
+    },
+    "E3.S9": {
+      "text": "The code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.",
+      "chunk_id": "1706.03762_chunk_18",
+      "paper_id": "1706.03762",
+      "section": "conclusion",
+      "page": 10
+    },
+    "E4.S1": {
+      "text": "Section: model_architecture",
+      "chunk_id": "1706.03762_chunk_8",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E4.S2": {
+      "text": "output is dmodel = 512, and the inner-layer has dimensionality dff = 2048. 3.4 Embeddings and Softmax Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel.",
+      "chunk_id": "1706.03762_chunk_8",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E4.S3": {
+      "text": "We also use the usual learned linear transfor- mation and softmax function to convert the decoder output to predicted next-token probabilities.",
+      "chunk_id": "1706.03762_chunk_8",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E4.S4": {
+      "text": "In our model, we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation, similar to [30].",
+      "chunk_id": "1706.03762_chunk_8",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E4.S5": {
+      "text": "In the embedding layers, we multiply those weights by √dmodel. 5",
+      "chunk_id": "1706.03762_chunk_8",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 5
+    },
+    "E5.S1": {
+      "text": "Section: model_architecture",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S2": {
+      "text": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S3": {
+      "text": "Layer Type Complexity per Layer Sequential Maximum Path Length Operations Self-Attention O(n2 · d) O(1) O(1) Recurrent O(n · d2) O(n) O(n) Convolutional O(k · n · d2) O(1) O(logk(n)) Self-Attention (restricted) O(r · n · d) O(1) O(n/r) 3.5 Positional Encoding Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence.",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S4": {
+      "text": "To this end, we add \"positional encodings\" to the input embeddings at the bottoms of the encoder and decoder stacks.",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S5": {
+      "text": "The positional encodings have the same dimension dmodel as the embeddings, so that the two can be summed.",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S6": {
+      "text": "There are many choices of positional encodings, learned and fixed [9].",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S7": {
+      "text": "In this work, we use sine and cosine functions of different frequencies: PE(pos,2i) = sin(pos/100002i/dmodel) PE(pos,2i+1) = cos(pos/100002i/dmodel) where pos is the position and i is the dimension.",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S8": {
+      "text": "That is, each dimension of the positional encoding corresponds to a sinusoid.",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S9": {
+      "text": "The wavelengths form a geometric progression from 2π to 10000 · 2π.",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S10": {
+      "text": "We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of PEpos.",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S11": {
+      "text": "We also experimented with using learned positional embeddings [9] instead, and found that the two versions produced nearly identical results (see Table 3 row (E)).",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    },
+    "E5.S12": {
+      "text": "We chose the sinusoidal version because it may allow the model to extrapolate to sequence lengths longer than the ones encountered during training. 4",
+      "chunk_id": "1706.03762_chunk_9",
+      "paper_id": "1706.03762",
+      "section": "model_architecture",
+      "page": 6
+    }
+  },
+  "validated_claims": [
+    {
+      "claim_index": 1,
+      "text": "The Transformer encoder and decoder stacks are composed of stacked self-attention layers with additional mechanisms for the decoder.",
+      "evidence_units": [
+        "E1.S3",
+        "E1.S9",
+        "E1.S10",
+        "E1.S11"
+      ],
+      "passed": true,
+      "errors": [],
+      "resolved_sources": [
+        {
+          "unit_id": "E1.S3",
+          "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively. 3.1 Encoder and Decoder Stacks Encoder: The encoder is composed of a stack of N = 6 identical layers.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S9",
+          "text": "Decoder: The decoder is also composed of a stack of N = 6 identical layers.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S10",
+          "text": "In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S11",
+          "text": "Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "claim_index": 2,
+      "text": "Each layer in both encoder and decoder contains two sub-layers: a multi-head self-attention mechanism and a position-wise fully connected feed-forward network.",
+      "evidence_units": [
+        "E1.S4",
+        "E1.S5",
+        "E1.S8",
+        "E1.S12"
+      ],
+      "passed": true,
+      "errors": [],
+      "resolved_sources": [
+        {
+          "unit_id": "E1.S4",
+          "text": "Each layer has two sub-layers.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S5",
+          "text": "The first is a multi-head self-attention mechanism, and the second is a simple, position- wise fully connected feed-forward network.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S8",
+          "text": "To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S12",
+          "text": "We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "claim_index": 3,
+      "text": "The decoder includes an additional sub-layer for attention over the output of the encoder stack, preventing positions from attending to subsequent positions.",
+      "evidence_units": [
+        "E1.S10",
+        "E1.S11",
+        "E1.S13",
+        "E1.S14"
+      ],
+      "passed": true,
+      "errors": [],
+      "resolved_sources": [
+        {
+          "unit_id": "E1.S10",
+          "text": "In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S11",
+          "text": "Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S13",
+          "text": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i. 3.2 Attention An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S14",
+          "text": "The output is computed as a weighted sum 3",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "claim_index": 4,
+      "text": "The hidden dimensionality (dmodel) for both the encoder and decoder is 512, with a feed-forward network having an inner-layer of size 2048.",
+      "evidence_units": [
+        "E1.S8",
+        "E1.S9",
+        "E4.S2",
+        "E4.S3"
+      ],
+      "passed": true,
+      "errors": [],
+      "resolved_sources": [
+        {
+          "unit_id": "E1.S8",
+          "text": "To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E1.S9",
+          "text": "Decoder: The decoder is also composed of a stack of N = 6 identical layers.",
+          "chunk_id": "1706.03762_chunk_5",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 3
+        },
+        {
+          "unit_id": "E4.S2",
+          "text": "output is dmodel = 512, and the inner-layer has dimensionality dff = 2048. 3.4 Embeddings and Softmax Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel.",
+          "chunk_id": "1706.03762_chunk_8",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 5
+        },
+        {
+          "unit_id": "E4.S3",
+          "text": "We also use the usual learned linear transfor- mation and softmax function to convert the decoder output to predicted next-token probabilities.",
+          "chunk_id": "1706.03762_chunk_8",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "claim_index": 5,
+      "text": "Positional encoding is used to inject information about the relative or absolute position of tokens in the sequence, with sine and cosine functions applied at different frequencies.",
+      "evidence_units": [
+        "E5.S6",
+        "E5.S7",
+        "E5.S8",
+        "E5.S9",
+        "E5.S10",
+        "E5.S11"
+      ],
+      "passed": true,
+      "errors": [],
+      "resolved_sources": [
+        {
+          "unit_id": "E5.S6",
+          "text": "There are many choices of positional encodings, learned and fixed [9].",
+          "chunk_id": "1706.03762_chunk_9",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 6
+        },
+        {
+          "unit_id": "E5.S7",
+          "text": "In this work, we use sine and cosine functions of different frequencies: PE(pos,2i) = sin(pos/100002i/dmodel) PE(pos,2i+1) = cos(pos/100002i/dmodel) where pos is the position and i is the dimension.",
+          "chunk_id": "1706.03762_chunk_9",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 6
+        },
+        {
+          "unit_id": "E5.S8",
+          "text": "That is, each dimension of the positional encoding corresponds to a sinusoid.",
+          "chunk_id": "1706.03762_chunk_9",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 6
+        },
+        {
+          "unit_id": "E5.S9",
+          "text": "The wavelengths form a geometric progression from 2π to 10000 · 2π.",
+          "chunk_id": "1706.03762_chunk_9",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 6
+        },
+        {
+          "unit_id": "E5.S10",
+          "text": "We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of PEpos.",
+          "chunk_id": "1706.03762_chunk_9",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 6
+        },
+        {
+          "unit_id": "E5.S11",
+          "text": "We also experimented with using learned positional embeddings [9] instead, and found that the two versions produced nearly identical results (see Table 3 row (E)).",
+          "chunk_id": "1706.03762_chunk_9",
+          "paper_id": "1706.03762",
+          "section": "model_architecture",
+          "page": 6
+        }
+      ]
+    }
+  ]
+}
