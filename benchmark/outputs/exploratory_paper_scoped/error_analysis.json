@@ -1,0 +1,1164 @@
+{
+  "scope": "exploratory_paper_scoped",
+  "failures": {
+    "2111.08647_q05": {
+      "paper_id": "2111.08647",
+      "type": "equation",
+      "answerable": true,
+      "question": "In Equation (1) of Section 4.1, what exact formula (including sign and summation index limits) is used to compute $e_x$ for ranking potentially mislabeled training samples?",
+      "expected_answer": "e_x = sum_{i=0}^{k} p_{ix} log p_{ix} (positive summation sign, indexed from i=0 to k, where p_{ix} is the predicted probability that sample x belongs to class i).",
+      "spans": [
+        {
+          "gold_role": "gold_direct",
+          "start": 12492,
+          "end": 12522,
+          "section": "related_work",
+          "page": 4,
+          "match_type": "exact_normalized",
+          "quote": "ex = k X i=0 pi x log pi x (1)",
+          "candidate_chunk_ids": [
+            "2111.08647_chunk_10"
+          ],
+          "dense_best_rank": 19,
+          "bm25_best_rank": 1,
+          "hybrid_best_rank": 9
+        },
+        {
+          "gold_role": "gold_supporting",
+          "start": 12523,
+          "end": 12593,
+          "section": "related_work",
+          "page": 4,
+          "match_type": "exact_normalized",
+          "quote": "where pi x is the predict probability for sample x belongs to class i.",
+          "candidate_chunk_ids": [
+            "2111.08647_chunk_10"
+          ],
+          "dense_best_rank": 19,
+          "bm25_best_rank": 1,
+          "hybrid_best_rank": 9
+        }
+      ],
+      "cutoff_satisfaction": {
+        "@1": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@3": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@5": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@8": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@10": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": true
+        }
+      },
+      "gold_chunks_rrf": [
+        {
+          "chunk_id": "2111.08647_chunk_10",
+          "section": "related_work",
+          "page": 4,
+          "word_count": 323,
+          "dense_rank": 19,
+          "dense_score": 0.61195,
+          "bm25_rank": 1,
+          "bm25_score": 21.24726,
+          "dense_rrf": 0.012658,
+          "bm25_rrf": 0.016393,
+          "fused_score_calc": 0.029052,
+          "fused_score_logged": 0.029052,
+          "hybrid_rank": 9,
+          "text": "Section: related_work\n\nCIC sentence: 你们一般情况发什么快递呢？ sentence (en): What kind of express do you usually send? label: 55(买家咨询发什么快递) label(en): 55(Buyers consult what courier to send) CIC sentence: 我想改地址和电话 sentence (en): I want to change my address and phone number. label: 49(买家要求修改收件信息) label(en): 49(The buyer requests to modify the receiving information) CIC sentence: 有现货的明天能发货吗 sentence (en): Can you deliver tomorrow if there is stock? label: 54(买家咨询发货时间) label(en): 54(The buyer inquires about the delivery time) Table 2: Development set examples from the task in DataCLUE. Bold text represents part of the example format for each task. Chinese text is part of the model input, and the corresponding text in italics is the English version translated from that. calculate as, ex = k X i=0 pi x log pi x (1) where pi x is the predict probability for sample x belongs to class i. Finally, the dataset will then be sorted and re- move the samples most likely to be mislabeled. 4.2 Data Augmentation (x) Then, we turn to optimizing the data (x). Consider the datasets in DataCLUE may not be sufﬁcient for the classiﬁcation of many classes. We adopt the commonly used data augmentation techniques (Wei and Zou, 2019). Speciﬁcally, we augment each data point by replacing synonym, random insert words and random delete words. This can effec- tively enhance the size of the dataset, which is very important for large model training. 4.3 Deﬁnition Augmentation (metadata) Finally, we turn our attention to label deﬁnition. Since most NLP datasets have a deﬁnition about what this class is. We can use this label deﬁnition to create more data. We can assign label deﬁnition as a sentence for the dataset if it lacks label deﬁ- nition. In this paper, we consider apply the data augmentation techniques to the label deﬁnitions to get more concrete data. Intuitively, if an input sentence is closer to the deﬁnition of the label, the model is easier to learn from it. 5"
+        }
+      ],
+      "top_8_hybrid_chunks": [
+        {
+          "hybrid_rank": 1,
+          "chunk_id": "2111.08647_chunk_9",
+          "is_gold": false,
+          "section": "related_work",
+          "page": 3,
+          "word_count": 297,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "dense_rrf": 0.015873,
+          "bm25_rrf": 0.016129,
+          "fused_score": 0.032002,
+          "text": "Section: related_work\n\nt e ( ) Listing 1: dckit usage example 3.5 DataCLUE Toolkit In order to further simplify the process of re- searchers using DataCLUE, we developed the Dat- aCLUE Toolkit (dckit). It contains the data reading, result generation, result validation and other func- tions. By using dckit, research can implement a new data-centric methods with very few lines of code. As an example, you can see Listing 1. 4 Baselines Beside the DataCLUE benchmark, we propose sev- eral baseline methods from different perspectives. These methods aims to give a starting point for the newcomers, rather than achieve STOA. We broadly classify these methods into three groups based on the point they focus on, namely the label, data and label deﬁnition. All the baselines are also available in the DataCLUE repository. 4.1 Mislabeled Deletion (y) The ﬁrst strategy is target on the noisy labels. Just like most real-world datasets, the datasets in Dat- aCLUE have high proportion of noise. It is very intuitive to think of using an algorithm to ﬁlter out potentially incorrect labels for correction or discard. In this paper, we propose to use a pre-trained model that ﬁne-tuned in DataCLUE to predict the label. Since we need to get the estimation of each data points, we introduce a cross-validation-based approach. Consider we have the original data as D, we ﬁrstly split it into k part of each size, namely D1, D2, · · · , Dk. Then, for each iteration i, we train a model with all the splits except for Di, and then use the model to predict the label probability of p. After cross-validation, the probability distri- bution predicted by the model is used to calculate entropy (representing the uncertainty of prediction). Namely, for data sample x the error probability is"
+        },
+        {
+          "hybrid_rank": 2,
+          "chunk_id": "2111.08647_chunk_8",
+          "is_gold": false,
+          "section": "related_work",
+          "page": 3,
+          "word_count": 502,
+          "dense_rank": 6,
+          "bm25_rank": 3,
+          "dense_rrf": 0.015152,
+          "bm25_rrf": 0.015873,
+          "fused_score": 0.031025,
+          "text": "Section: related_work\n\nCorpus Train Dev Test Pub. Test Pri. Classes Unlabeled Task Metric Domain CIC 10000 2000 2000 ≥3000 118 14790 Intent Classiﬁcation Macro-F1 E-Commrce IFLYTEK 12133 2599 2000 ≥3000 119 10000 Short Text Classiﬁcation Macro-F1 App Descriptions TNEWS 53360 10000 2000 ≥3000 15 10000 Short Text Classiﬁcation Macro-F1 News Title Table 1: Tasks description and statistics. Our experiments report on CIC. We are working on IFLYTEK and TNEWS. • Representative. In order to truly reﬂect the characteristics of data in real applications. We choose the training and validation set so that they have a high proportion of noisy. E.g., for CIC more than 1/3 and 1/5 of the data in the training set and validation set may have the problem of labeling errors. • Challenging. The data are diverse and un- evenly distributed. There are more than 100 classes, and some classes are easy to be con- fused between each other. Meanwhile, the dataset is seriously unbalanced, making it more difﬁcult to learn a good model. • Resource Friendly. We set the model to be light weighted, so that the experimental cycle can be fast with common computing infras- tructures. A single experiment in a GPU envi- ronment can be completed in about 4 minutes. • Academic Friendly. We release a public test set so that participants can evaluate their re- sults independently and replicate our experi- ments. 3.4 Dataset Description At this time, we mainly focus on the classiﬁcation task. We collected and processed three datasetd, the description and statistics of them are listed in Table 1. We also plan to release more datasets in the near future. We give some examples from CIC in Table 2. 1 from d c k i t . u t i l s import r e a d _ d a t a s e t s , 2 r a n d o m _ s p l i t _ d a t a 3 from d c k i t . e v a l u a t e import e v a l u a t e 4 5 data = r e a d _ d a t a s e t s ( ) 6 # TODO do your t r a n s f o r m a t i o n here . 7 data = example_transform ( data ) 8 r a n d o m _ s p l i t _ d a t a ( data ) 9 f1 = e v a l u a t e ( ) Listing 1: dckit usage example 3.5 DataCLUE Toolkit In order to further simplify the process of re- searchers using DataCLUE, we developed the Dat- aCLUE Toolkit (dckit). It contains the data reading, result generation, result validation and other func- tions. By using dckit, research can implement a new data-centric methods with very few lines of code. As an example, you can see Listing 1. 4 Baselines Beside the DataCLUE benchmark, we"
+        },
+        {
+          "hybrid_rank": 3,
+          "chunk_id": "2111.08647_chunk_11",
+          "is_gold": false,
+          "section": "experiments",
+          "page": 4,
+          "word_count": 176,
+          "dense_rank": 1,
+          "bm25_rank": 9,
+          "dense_rrf": 0.016393,
+          "bm25_rrf": 0.014493,
+          "fused_score": 0.030886,
+          "text": "Section: experiments\n\nIn this section we ﬁrstly describe the implemen- tation details and then present the results of the different algorithms on the dataset. Figure 2: Training Procedure of the Baseline 5.1 Implementation Details We now describe implementation details for each component in DataCLUE. For all the baselines, we ﬁrstly merge the training set and validation set. Then, we adopt the baseline methods as described in Section 4. Finally, we split the processed dataset into training set and validation set using stratiﬁed random splits. Check Figure 2 for more detail. In the evaluation process, we use RoBERTa-3L- wwm (Cui et al., 2020)2 as the default pre-training model. This is a three-layer model, which per- formance is close to the full-scale model and the training speed and efﬁciency are much better. As for the parameters, we set sequence length as 32, epoch as 15, batch-size as 64, and learning-rate as 2e-5. The results are calculated based on the public test set. As this is a unbalanced classiﬁcation task, we use Marco-F1 as the primary evaluation metric. 2https://github.com/ymcui/Chinese-BERT-wwm"
+        },
+        {
+          "hybrid_rank": 4,
+          "chunk_id": "2111.08647_chunk_15",
+          "is_gold": false,
+          "section": "methods",
+          "page": 6,
+          "word_count": 305,
+          "dense_rank": 2,
+          "bm25_rank": 13,
+          "dense_rrf": 0.016129,
+          "bm25_rrf": 0.013699,
+          "fused_score": 0.029828,
+          "text": "Section: methods\n\nMacro-F1 Baseline 72.78 Random Annotation 72.65(-0.13) Selective Annotation 74.06(+1.28) Selective Annotation + Label info. 78.36(+5.58) Table 7: Analysis of Human-in-the-loop pipeline. The results of these two strategies is reported in Table 7. As we can see random annotation seems not perform well, the Macro-F1 score is slightly worse than the baseline. This may be because the random annotation does not actually correct enough wrong samples, and the correction process may cause problems such as the imbalance of the data set to be further enhanced. We will also ex- plore this phenomenon in further work. As for the selective annotation, it can get an im- provement of 1.28 percent over baseline with the cost of ¥700 (or $120). This indicates that the baseline method is able to efﬁciently ﬁnd the most likely wrong labels. But simply using the human to annotate data seems not as effective as expected. To reinforce this, we also add label information in the dataset after the selective annotation. This strategy can achieve a good result of 78.36 which is much better than using label information in the raw dataset (73.82, Analysis of Label Deﬁnition Aug- mentation in Table 5), which indicates that adding human in the pipeline is a promising approach. These result also shows that the DataCLUE dataset is a very challenging dataset. Relying solely on manual cleaning is not only costly, but also dif- ﬁcult to obtain good results (it does not exceed our baselines above). Therefore, it is very necessary to explore more and more effective methods based on DataCLUE. 6.2 Training-Dynamic-Informed Label Correction Research has shown that there is an obvious forget- ting event distribution difference between the noisy label data and the correct label data (Toneva et al., 2018). The forgetting is deﬁned as the prediction error after ﬁrst time correct prediction. Inspired the"
+        },
+        {
+          "hybrid_rank": 5,
+          "chunk_id": "2111.08647_chunk_20",
+          "is_gold": false,
+          "section": "label_correction_evaluation_we_get_75_35",
+          "page": 8,
+          "word_count": 174,
+          "dense_rank": 5,
+          "bm25_rank": 11,
+          "dense_rrf": 0.015385,
+          "bm25_rrf": 0.014085,
+          "fused_score": 0.029469,
+          "text": "Section: label_correction_evaluation_we_get_75_35\n\nMarco-F1 score after bootstrapping 3 epochs. Ac- tually, we notice a forgetting event distribution change after label correction, how to set and change the correction threshold for forgetting event times is an interesting question. The label correction method does not achieve better performance than label argumentation, which indicates that our base- line is a strong baseline and the benchmark task is challenging. Figure 5: Merged Training Performance on Test Pub- lic, which shows more bootstrapping iterations do not provide better performance. 6.3 Discussions We notice that DataCLUE is a challenging dataset and human annotation does not provide much gain of performance as we originally expected. In the label correction method, there are some open ques- tions including correcting or deleting the probabil- ity of misleading labels, how to build the validation set, and evaluating the correction method. Based on our exploration method, we discuss and give some empirical observations to those questions. These open questions give further research ques- tions based on such benchmark and can improve the Data-Centric AI area. 7"
+        },
+        {
+          "hybrid_rank": 6,
+          "chunk_id": "2111.08647_chunk_12",
+          "is_gold": false,
+          "section": "experiments",
+          "page": 5,
+          "word_count": 502,
+          "dense_rank": 10,
+          "bm25_rank": 6,
+          "dense_rrf": 0.014286,
+          "bm25_rrf": 0.015152,
+          "fused_score": 0.029437,
+          "text": "Section: experiments\n\n5.2 Experiment Results In this subsection, we conduct experiments to ana- lyze the performance of baseline methods in Dat- aCLUE. We run all the experiments 5 times and report the average results. Delete Num. 0 100 500 1000 2000 Marco-F1 72.78 73.32 72.52 73.29 69.41 Table 3: Analysis of Mislabeled Deletion. 5.2.1 Parameter analysis Firstly, We analyzed the impact of the number of discarded samples on performance. The results are shown in Table 3. As we can see delete the mis-labeled data can improve the performance. Ex- cept for discarding the ﬁrst 2000 data points with highest entropy, all the other parameters have gain different improvement. We believe this is because by discarding the most likely incorrectly labeled data, we can effectively improve the signal-to-noise ratio of the data set, thereby obtaining better per- formance. However, discarding too much data may affect the ﬁnal training effect. From our experimen- tal results, discarding the ﬁrst 100 data is the best choice. Aug. Num. 0 1 3 5 10 Marco-F1 72.78 73.88 74.62 73.63 66.94 Table 4: Analysis of Data Argumentation. Then, we analyzed the impact of different de- grees of data enhancement on the ﬁnal performance. The results are shown in Table 4. Similarly, we can ﬁnd that data enhancement methods can effectively improve the effect of the model. At the same time, doing too much data enhancement may bring ad- verse effects (such as ten times enhancement or even no enhancement). This is because excessive enhancement may result in the generation of many samples that deviate from the original intention, thereby affecting the performance of the model. From our experimental results, choosing triple en- hancement can get the best performance. Label Num. None 1 10 50 100 Marco-F1 72.78 73.82 76.38 78.22 77.97 Table 5: Analysis of Deﬁnition Augmentation. Finally, we analyzed the impact of using label deﬁnitions on performance in Table 5. Here, we use “None” to denote we do not use the label deﬁnitions. We can see that using label deﬁnitions can greatly improve model performance. By directly introduc- ing label deﬁnitions, we can achieve an Macro-F1 of 73.82, which has tasted the best performance of deleting mislabeled data. Through label augmenta- tion we can get a higher improvement, and ﬁnally reach 78.22 Macro-F1. The use of augmentation here also has a similar phenomenon to the previous one, that is, too much data augmentation is mean- ingless. According to our experiment, a 50-fold augmentation is an optimal choice. Noisy Delete Data Aug. Label Aug. Marco-F1 72.78 ✓ 73.32(+0.54) ✓ 74.62(+1.84) ✓ 78.22(+5.44) ✓ ✓ 74.78(+2.00) ✓ ✓ 78.49(+5.71) ✓ ✓ 75.82(+3.04) ✓ ✓ ✓ 76.23(+3.45) Table 6: Combination of different strategies. 5.2.2 Combination Analysis In this part, we try to ﬁgure out if we can use these baseline methods together to get better perfor- mance. The results are shown in Table 6. Through this comparison, we can see that the combination of the three strategies can effectively improve the performance of the ﬁnal model. Especially, the combination of"
+        },
+        {
+          "hybrid_rank": 7,
+          "chunk_id": "2111.08647_chunk_24",
+          "is_gold": false,
+          "section": "references",
+          "page": 10,
+          "word_count": 188,
+          "dense_rank": 9,
+          "bm25_rank": 7,
+          "dense_rrf": 0.014493,
+          "bm25_rrf": 0.014925,
+          "fused_score": 0.029418,
+          "text": "Section: references\n\nA Other Implementations In this section we introduce some other methods for DataCLUE. A.1 Model Integration Detection: Label Correction Using Cross Validation of Integrated Model Motivation. We hypothesis the machine learning model has a certain fault tolerance rate. Then, we propose to train multiple model and use their voting to ﬁnd the wrong label. Therefore, to save human resources, we can directly screened and replaced some of the labels in the dataset using labels pre- dicted by the models. Methodology. We use a similar training proce- dure as in Section 4.1, but in each fold we run sev- eral model with different seeds. After the training, the prediction results of data sets under different seeds will be obtained. Next, we select the data with prediction results consistent under different seeds but inconsistent with the original label. Then, we select a batch of data (2k+) with high conﬁ- dence through the threshold. After observation, we found that these data are likely to be mislabeled data. Finally, we modify the original label of the data to the label predicted by the model to obtain a new data set."
+        },
+        {
+          "hybrid_rank": 8,
+          "chunk_id": "2111.08647_chunk_14",
+          "is_gold": false,
+          "section": "experiments",
+          "page": 6,
+          "word_count": 388,
+          "dense_rank": 12,
+          "bm25_rank": 5,
+          "dense_rrf": 0.013889,
+          "bm25_rrf": 0.015385,
+          "fused_score": 0.029274,
+          "text": "Section: experiments\n\n6.1 Human-in-the-loop Pipeline Using human to annotate or verify data in the data- centric AI pipeline is thought to be an effective method. In this section, we try to ﬁgure out the effectiveness of this method in DataCLUE. 6.1.1 Annotation Settings We use a commercial annotation service to conduct experiments in this section. The overall annotation procedure includes three steps, • Firstly, the expert annotators will conduct trial labeling, combined with a small number of samples and label deﬁnition ﬁles to under- stand the difﬁculty and completion of labeling tasks and labeling. We also set the require- ment that human annotation accuracy must above 0.92. • Secondly, the company will estimate the anno- tation price and the completion time according to the performance on the trail labeling task. In our experiments the cost of labeling a sin- gle data sample is ¥0.35 (or $0.06). And the completion time of the labeling task (consists 2000 data points) is 10 hours. • Finally, the expert annotators will instruct the annotators. The annotators will also need time to become familiar with the deﬁnition of labels and learn during the annotation pro- cess. After labeling, expert annotators will re-inspection the task using spot-check. When the results meet the requirements of desired accuracy, the labeled data will be send to us. Using this standardized labeling process can en- sure that we obtain high-quality labels and objec- tively measure the cost. 6.1.2 Annotation in DataCLUE We use two kinds of annotation strategies in this subsection to verify the effectiveness of incorporat- ing human in data-centric pipeline. Random Annotation. Firstly, in order to verify whether the direct use of human annotators to clean a part of the data can effectively improve the perfor- mance of the model. We randomly selected 2000 data samples from the data set, and then sent them to the annotation company for labeling according to the scheme described in section 6.1.1. Once the labeling is complete, we use the cleaned data to train a new model and measure its Marco-F1 score. Selective Annotation. Since in the baseline method we obtain an estimate of the probability of labeling error. Here we select the 2000 data samples that are most likely to be wrong and give them to the annotator for cleaning. Then evaluate the performance of the obtained data set."
+        }
+      ],
+      "official_global_ranks": {
+        "dense": {
+          "first_gold_rank": 104,
+          "all_gold_rank": 104
+        },
+        "bm25": {
+          "first_gold_rank": 1,
+          "all_gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "first_gold_rank": 19,
+          "all_gold_rank": 19
+        }
+      },
+      "classification": {
+        "primary": "1. Dense semantic retrieval weakness",
+        "secondary": [
+          "3. RRF fusion/ranking weakness",
+          "4. Chunk boundary or oversized-chunk problem"
+        ]
+      }
+    },
+    "2111.08647_q06": {
+      "paper_id": "2111.08647",
+      "type": "numeric_fact",
+      "answerable": true,
+      "question": "What fixed model architecture and training hyperparameters (`seq_len`, `epoch`, `batch`, `lr`, and number of runs) are used for the DataCLUE baseline experiments?",
+      "expected_answer": "RoBERTa-3L-wwm, sequence length 32, 15 epochs, batch size 64, learning rate 2e-5, and 5 runs.",
+      "spans": [
+        {
+          "gold_role": "gold_direct",
+          "start": 14265,
+          "end": 14369,
+          "section": "experiments",
+          "page": 4,
+          "match_type": "exact_normalized",
+          "quote": "In the evaluation process, we use RoBERTa-3L- wwm (Cui et al., 2020)2 as the default pre-training model.",
+          "candidate_chunk_ids": [
+            "2111.08647_chunk_11"
+          ],
+          "dense_best_rank": 1,
+          "bm25_best_rank": 1,
+          "hybrid_best_rank": 1
+        },
+        {
+          "gold_role": "gold_direct",
+          "start": 14506,
+          "end": 14616,
+          "section": "experiments",
+          "page": 4,
+          "match_type": "exact_normalized",
+          "quote": "As for the parameters, we set sequence length as 32, epoch as 15, batch-size as 64, and learning-rate as 2e-5.",
+          "candidate_chunk_ids": [
+            "2111.08647_chunk_11"
+          ],
+          "dense_best_rank": 1,
+          "bm25_best_rank": 1,
+          "hybrid_best_rank": 1
+        },
+        {
+          "gold_role": "gold_direct",
+          "start": 14973,
+          "end": 15039,
+          "section": "experiments",
+          "page": 5,
+          "match_type": "exact_normalized",
+          "quote": "We run all the experiments 5 times and report the average results.",
+          "candidate_chunk_ids": [
+            "2111.08647_chunk_12"
+          ],
+          "dense_best_rank": 9,
+          "bm25_best_rank": 13,
+          "hybrid_best_rank": 11
+        }
+      ],
+      "cutoff_satisfaction": {
+        "@1": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        },
+        "@3": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        },
+        "@5": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        },
+        "@8": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        },
+        "@10": {
+          "dense": true,
+          "bm25": false,
+          "hybrid_rrf": false
+        }
+      },
+      "gold_chunks_rrf": [
+        {
+          "chunk_id": "2111.08647_chunk_11",
+          "section": "experiments",
+          "page": 4,
+          "word_count": 176,
+          "dense_rank": 1,
+          "dense_score": 0.778598,
+          "bm25_rank": 1,
+          "bm25_score": 15.317638,
+          "dense_rrf": 0.016393,
+          "bm25_rrf": 0.016393,
+          "fused_score_calc": 0.032787,
+          "fused_score_logged": 0.032787,
+          "hybrid_rank": 1,
+          "text": "Section: experiments\n\nIn this section we ﬁrstly describe the implemen- tation details and then present the results of the different algorithms on the dataset. Figure 2: Training Procedure of the Baseline 5.1 Implementation Details We now describe implementation details for each component in DataCLUE. For all the baselines, we ﬁrstly merge the training set and validation set. Then, we adopt the baseline methods as described in Section 4. Finally, we split the processed dataset into training set and validation set using stratiﬁed random splits. Check Figure 2 for more detail. In the evaluation process, we use RoBERTa-3L- wwm (Cui et al., 2020)2 as the default pre-training model. This is a three-layer model, which per- formance is close to the full-scale model and the training speed and efﬁciency are much better. As for the parameters, we set sequence length as 32, epoch as 15, batch-size as 64, and learning-rate as 2e-5. The results are calculated based on the public test set. As this is a unbalanced classiﬁcation task, we use Marco-F1 as the primary evaluation metric. 2https://github.com/ymcui/Chinese-BERT-wwm"
+        },
+        {
+          "chunk_id": "2111.08647_chunk_12",
+          "section": "experiments",
+          "page": 5,
+          "word_count": 502,
+          "dense_rank": 9,
+          "dense_score": 0.71388,
+          "bm25_rank": 13,
+          "bm25_score": 8.208271,
+          "dense_rrf": 0.014493,
+          "bm25_rrf": 0.013699,
+          "fused_score_calc": 0.028191,
+          "fused_score_logged": 0.028191,
+          "hybrid_rank": 11,
+          "text": "Section: experiments\n\n5.2 Experiment Results In this subsection, we conduct experiments to ana- lyze the performance of baseline methods in Dat- aCLUE. We run all the experiments 5 times and report the average results. Delete Num. 0 100 500 1000 2000 Marco-F1 72.78 73.32 72.52 73.29 69.41 Table 3: Analysis of Mislabeled Deletion. 5.2.1 Parameter analysis Firstly, We analyzed the impact of the number of discarded samples on performance. The results are shown in Table 3. As we can see delete the mis-labeled data can improve the performance. Ex- cept for discarding the ﬁrst 2000 data points with highest entropy, all the other parameters have gain different improvement. We believe this is because by discarding the most likely incorrectly labeled data, we can effectively improve the signal-to-noise ratio of the data set, thereby obtaining better per- formance. However, discarding too much data may affect the ﬁnal training effect. From our experimen- tal results, discarding the ﬁrst 100 data is the best choice. Aug. Num. 0 1 3 5 10 Marco-F1 72.78 73.88 74.62 73.63 66.94 Table 4: Analysis of Data Argumentation. Then, we analyzed the impact of different de- grees of data enhancement on the ﬁnal performance. The results are shown in Table 4. Similarly, we can ﬁnd that data enhancement methods can effectively improve the effect of the model. At the same time, doing too much data enhancement may bring ad- verse effects (such as ten times enhancement or even no enhancement). This is because excessive enhancement may result in the generation of many samples that deviate from the original intention, thereby affecting the performance of the model. From our experimental results, choosing triple en- hancement can get the best performance. Label Num. None 1 10 50 100 Marco-F1 72.78 73.82 76.38 78.22 77.97 Table 5: Analysis of Deﬁnition Augmentation. Finally, we analyzed the impact of using label deﬁnitions on performance in Table 5. Here, we use “None” to denote we do not use the label deﬁnitions. We can see that using label deﬁnitions can greatly improve model performance. By directly introduc- ing label deﬁnitions, we can achieve an Macro-F1 of 73.82, which has tasted the best performance of deleting mislabeled data. Through label augmenta- tion we can get a higher improvement, and ﬁnally reach 78.22 Macro-F1. The use of augmentation here also has a similar phenomenon to the previous one, that is, too much data augmentation is mean- ingless. According to our experiment, a 50-fold augmentation is an optimal choice. Noisy Delete Data Aug. Label Aug. Marco-F1 72.78 ✓ 73.32(+0.54) ✓ 74.62(+1.84) ✓ 78.22(+5.44) ✓ ✓ 74.78(+2.00) ✓ ✓ 78.49(+5.71) ✓ ✓ 75.82(+3.04) ✓ ✓ ✓ 76.23(+3.45) Table 6: Combination of different strategies. 5.2.2 Combination Analysis In this part, we try to ﬁgure out if we can use these baseline methods together to get better perfor- mance. The results are shown in Table 6. Through this comparison, we can see that the combination of the three strategies can effectively improve the performance of the ﬁnal model. Especially, the combination of"
+        }
+      ],
+      "top_8_hybrid_chunks": [
+        {
+          "hybrid_rank": 1,
+          "chunk_id": "2111.08647_chunk_11",
+          "is_gold": true,
+          "section": "experiments",
+          "page": 4,
+          "word_count": 176,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "dense_rrf": 0.016393,
+          "bm25_rrf": 0.016393,
+          "fused_score": 0.032787,
+          "text": "Section: experiments\n\nIn this section we ﬁrstly describe the implemen- tation details and then present the results of the different algorithms on the dataset. Figure 2: Training Procedure of the Baseline 5.1 Implementation Details We now describe implementation details for each component in DataCLUE. For all the baselines, we ﬁrstly merge the training set and validation set. Then, we adopt the baseline methods as described in Section 4. Finally, we split the processed dataset into training set and validation set using stratiﬁed random splits. Check Figure 2 for more detail. In the evaluation process, we use RoBERTa-3L- wwm (Cui et al., 2020)2 as the default pre-training model. This is a three-layer model, which per- formance is close to the full-scale model and the training speed and efﬁciency are much better. As for the parameters, we set sequence length as 32, epoch as 15, batch-size as 64, and learning-rate as 2e-5. The results are calculated based on the public test set. As this is a unbalanced classiﬁcation task, we use Marco-F1 as the primary evaluation metric. 2https://github.com/ymcui/Chinese-BERT-wwm"
+        },
+        {
+          "hybrid_rank": 2,
+          "chunk_id": "2111.08647_chunk_9",
+          "is_gold": false,
+          "section": "related_work",
+          "page": 3,
+          "word_count": 297,
+          "dense_rank": 3,
+          "bm25_rank": 8,
+          "dense_rrf": 0.015873,
+          "bm25_rrf": 0.014706,
+          "fused_score": 0.030579,
+          "text": "Section: related_work\n\nt e ( ) Listing 1: dckit usage example 3.5 DataCLUE Toolkit In order to further simplify the process of re- searchers using DataCLUE, we developed the Dat- aCLUE Toolkit (dckit). It contains the data reading, result generation, result validation and other func- tions. By using dckit, research can implement a new data-centric methods with very few lines of code. As an example, you can see Listing 1. 4 Baselines Beside the DataCLUE benchmark, we propose sev- eral baseline methods from different perspectives. These methods aims to give a starting point for the newcomers, rather than achieve STOA. We broadly classify these methods into three groups based on the point they focus on, namely the label, data and label deﬁnition. All the baselines are also available in the DataCLUE repository. 4.1 Mislabeled Deletion (y) The ﬁrst strategy is target on the noisy labels. Just like most real-world datasets, the datasets in Dat- aCLUE have high proportion of noise. It is very intuitive to think of using an algorithm to ﬁlter out potentially incorrect labels for correction or discard. In this paper, we propose to use a pre-trained model that ﬁne-tuned in DataCLUE to predict the label. Since we need to get the estimation of each data points, we introduce a cross-validation-based approach. Consider we have the original data as D, we ﬁrstly split it into k part of each size, namely D1, D2, · · · , Dk. Then, for each iteration i, we train a model with all the splits except for Di, and then use the model to predict the label probability of p. After cross-validation, the probability distri- bution predicted by the model is used to calculate entropy (representing the uncertainty of prediction). Namely, for data sample x the error probability is"
+        },
+        {
+          "hybrid_rank": 3,
+          "chunk_id": "2111.08647_chunk_24",
+          "is_gold": false,
+          "section": "references",
+          "page": 10,
+          "word_count": 188,
+          "dense_rank": 7,
+          "bm25_rank": 4,
+          "dense_rrf": 0.014925,
+          "bm25_rrf": 0.015625,
+          "fused_score": 0.03055,
+          "text": "Section: references\n\nA Other Implementations In this section we introduce some other methods for DataCLUE. A.1 Model Integration Detection: Label Correction Using Cross Validation of Integrated Model Motivation. We hypothesis the machine learning model has a certain fault tolerance rate. Then, we propose to train multiple model and use their voting to ﬁnd the wrong label. Therefore, to save human resources, we can directly screened and replaced some of the labels in the dataset using labels pre- dicted by the models. Methodology. We use a similar training proce- dure as in Section 4.1, but in each fold we run sev- eral model with different seeds. After the training, the prediction results of data sets under different seeds will be obtained. Next, we select the data with prediction results consistent under different seeds but inconsistent with the original label. Then, we select a batch of data (2k+) with high conﬁ- dence through the threshold. After observation, we found that these data are likely to be mislabeled data. Finally, we modify the original label of the data to the label predicted by the model to obtain a new data set."
+        },
+        {
+          "hybrid_rank": 4,
+          "chunk_id": "2111.08647_chunk_14",
+          "is_gold": false,
+          "section": "experiments",
+          "page": 6,
+          "word_count": 388,
+          "dense_rank": 5,
+          "bm25_rank": 6,
+          "dense_rrf": 0.015385,
+          "bm25_rrf": 0.015152,
+          "fused_score": 0.030536,
+          "text": "Section: experiments\n\n6.1 Human-in-the-loop Pipeline Using human to annotate or verify data in the data- centric AI pipeline is thought to be an effective method. In this section, we try to ﬁgure out the effectiveness of this method in DataCLUE. 6.1.1 Annotation Settings We use a commercial annotation service to conduct experiments in this section. The overall annotation procedure includes three steps, • Firstly, the expert annotators will conduct trial labeling, combined with a small number of samples and label deﬁnition ﬁles to under- stand the difﬁculty and completion of labeling tasks and labeling. We also set the require- ment that human annotation accuracy must above 0.92. • Secondly, the company will estimate the anno- tation price and the completion time according to the performance on the trail labeling task. In our experiments the cost of labeling a sin- gle data sample is ¥0.35 (or $0.06). And the completion time of the labeling task (consists 2000 data points) is 10 hours. • Finally, the expert annotators will instruct the annotators. The annotators will also need time to become familiar with the deﬁnition of labels and learn during the annotation pro- cess. After labeling, expert annotators will re-inspection the task using spot-check. When the results meet the requirements of desired accuracy, the labeled data will be send to us. Using this standardized labeling process can en- sure that we obtain high-quality labels and objec- tively measure the cost. 6.1.2 Annotation in DataCLUE We use two kinds of annotation strategies in this subsection to verify the effectiveness of incorporat- ing human in data-centric pipeline. Random Annotation. Firstly, in order to verify whether the direct use of human annotators to clean a part of the data can effectively improve the perfor- mance of the model. We randomly selected 2000 data samples from the data set, and then sent them to the annotation company for labeling according to the scheme described in section 6.1.1. Once the labeling is complete, we use the cleaned data to train a new model and measure its Marco-F1 score. Selective Annotation. Since in the baseline method we obtain an estimate of the probability of labeling error. Here we select the 2000 data samples that are most likely to be wrong and give them to the annotator for cleaning. Then evaluate the performance of the obtained data set."
+        },
+        {
+          "hybrid_rank": 5,
+          "chunk_id": "2111.08647_chunk_4",
+          "is_gold": false,
+          "section": "training",
+          "page": 2,
+          "word_count": 91,
+          "dense_rank": 2,
+          "bm25_rank": 11,
+          "dense_rrf": 0.016129,
+          "bm25_rrf": 0.014085,
+          "fused_score": 0.030214,
+          "text": "Section: training\n\nother STOA data curation methods in DataCLUE. The results show that tasks in DataCLUE are very challenging, and cannot be solved well by simply using manual annotation or existing methods. In summary, our contribution is three-fold: • We introduce DataCLUE, the ﬁrst data-centric NLP benchmark suite. It provides a wide range of tasks from different domains. • We propose three simple baselines, and con- duct comprehensive experiments on them. The results show they are very effective that can beat expensive human annotators and one of the state-of-the-art data optimization"
+        },
+        {
+          "hybrid_rank": 6,
+          "chunk_id": "2111.08647_chunk_3",
+          "is_gold": false,
+          "section": "training",
+          "page": 1,
+          "word_count": 228,
+          "dense_rank": 4,
+          "bm25_rank": 9,
+          "dense_rrf": 0.015625,
+          "bm25_rrf": 0.014493,
+          "fused_score": 0.030118,
+          "text": "Section: training\n\nEvaluation Model-Centric AI Design Data-Centric AI Design Figure 1: Overview of DataCLUE The emerging ﬁeld of Data-Centric Artiﬁcial Intelligence (AI) is expected to deliver a set of tech- niques for dataset optimization, thereby enabling models like deep neural networks to be effectively trained using smaller datasets. Although under the umbrella of data-centric AI, there are already many related researches that are developing inde- pendently, e.g., data augmentation (Wei and Zou, 2019), data cleaning (Tong et al., 2014) etc. How- ever, this ﬁeld still lacks some general benchmark tasks, which also severely restricts the further de- velopment of data-centric AI. In this paper, we propose DataCLUE, a data- centric AI benchmark suite for data-centric NLP (Figure 1). DataCLUE is based on the CLUE benchmark (Xu et al., 2020) and combined with the typical characteristics of data-centric AI. It pro- vide a general evaluation platform for data-centric AI. In DataCLUE, we select several representative tasks together with the evaluation metrics. We also provide an online leaderboard for researchers to submit and compare their results with others. To help more researchers get start with data-centric AI, we also provide several simple and effective baselines with open source code. Last but not least, we conduct comprehensive experiments to verify the effectiveness of these simple baselines. Mean- while, we try to use human annotation and some arXiv:2111.08647v2 [cs.CL] 17 Nov 2021"
+        },
+        {
+          "hybrid_rank": 7,
+          "chunk_id": "2111.08647_chunk_18",
+          "is_gold": false,
+          "section": "bootstrapping_label_correction_bootstrap",
+          "page": 7,
+          "word_count": 245,
+          "dense_rank": 14,
+          "bm25_rank": 3,
+          "dense_rrf": 0.013514,
+          "bm25_rrf": 0.015873,
+          "fused_score": 0.029387,
+          "text": "Section: bootstrapping_label_correction_bootstrap\n\nping is widely used in training of noise-robust model (Reed et al., 2015; Wang et al., 2021). With the correction or delectation of the high-probability mislabelled data, we will get a more accurate dataset and corresponding model, thus we can use the corrected dataset trained model to make predic- tions and correction. When to Stop Bootstrapping? We merged the training and validation set for label correction, and give the performance on test public. We give our Figure 4: Validation and Test Performance Gap in boot- strapping iteration 3 and baseline label correction example in table 8, which shows both accurate correction and wrong correction. In practical environment, we may do not have a high- quality subset to tune hyperparameters and boot- strapping iteration numbers, Figure 4 illustrates the problem behind such label correction method. Correct or Delete? We can delete or correct the suspicious high forgetting times examples. We have some empirical observations: For ﬁrst few epochs, correction have better performance than deletion. After several epochs, there are still some examples with high forgetting times, which can be caused by similar label deﬁnition, correction help less in this case. After 3 epochs bootstrapping correction, the performance does not increase. From another perspective, those high forgetting training examples can also be hard examples or challenge examples, simply deleting them may lead to high information loss. We notice that correction almost gets better performance than simple dele- tion. How to classify those hard examples and"
+        },
+        {
+          "hybrid_rank": 8,
+          "chunk_id": "2111.08647_chunk_8",
+          "is_gold": false,
+          "section": "related_work",
+          "page": 3,
+          "word_count": 502,
+          "dense_rank": 6,
+          "bm25_rank": 12,
+          "dense_rrf": 0.015152,
+          "bm25_rrf": 0.013889,
+          "fused_score": 0.02904,
+          "text": "Section: related_work\n\nCorpus Train Dev Test Pub. Test Pri. Classes Unlabeled Task Metric Domain CIC 10000 2000 2000 ≥3000 118 14790 Intent Classiﬁcation Macro-F1 E-Commrce IFLYTEK 12133 2599 2000 ≥3000 119 10000 Short Text Classiﬁcation Macro-F1 App Descriptions TNEWS 53360 10000 2000 ≥3000 15 10000 Short Text Classiﬁcation Macro-F1 News Title Table 1: Tasks description and statistics. Our experiments report on CIC. We are working on IFLYTEK and TNEWS. • Representative. In order to truly reﬂect the characteristics of data in real applications. We choose the training and validation set so that they have a high proportion of noisy. E.g., for CIC more than 1/3 and 1/5 of the data in the training set and validation set may have the problem of labeling errors. • Challenging. The data are diverse and un- evenly distributed. There are more than 100 classes, and some classes are easy to be con- fused between each other. Meanwhile, the dataset is seriously unbalanced, making it more difﬁcult to learn a good model. • Resource Friendly. We set the model to be light weighted, so that the experimental cycle can be fast with common computing infras- tructures. A single experiment in a GPU envi- ronment can be completed in about 4 minutes. • Academic Friendly. We release a public test set so that participants can evaluate their re- sults independently and replicate our experi- ments. 3.4 Dataset Description At this time, we mainly focus on the classiﬁcation task. We collected and processed three datasetd, the description and statistics of them are listed in Table 1. We also plan to release more datasets in the near future. We give some examples from CIC in Table 2. 1 from d c k i t . u t i l s import r e a d _ d a t a s e t s , 2 r a n d o m _ s p l i t _ d a t a 3 from d c k i t . e v a l u a t e import e v a l u a t e 4 5 data = r e a d _ d a t a s e t s ( ) 6 # TODO do your t r a n s f o r m a t i o n here . 7 data = example_transform ( data ) 8 r a n d o m _ s p l i t _ d a t a ( data ) 9 f1 = e v a l u a t e ( ) Listing 1: dckit usage example 3.5 DataCLUE Toolkit In order to further simplify the process of re- searchers using DataCLUE, we developed the Dat- aCLUE Toolkit (dckit). It contains the data reading, result generation, result validation and other func- tions. By using dckit, research can implement a new data-centric methods with very few lines of code. As an example, you can see Listing 1. 4 Baselines Beside the DataCLUE benchmark, we"
+        }
+      ],
+      "official_global_ranks": {
+        "dense": {
+          "first_gold_rank": 1,
+          "all_gold_rank": 11
+        },
+        "bm25": {
+          "first_gold_rank": 1,
+          "all_gold_rank": 31
+        },
+        "hybrid_rrf": {
+          "first_gold_rank": 1,
+          "all_gold_rank": 17
+        }
+      },
+      "classification": {
+        "primary": "8. Multiple-span evidence aggregation difficulty",
+        "secondary": [
+          "4. Chunk boundary or oversized-chunk problem",
+          "2. BM25 lexical retrieval weakness"
+        ]
+      }
+    },
+    "2111.08647_q07": {
+      "paper_id": "2111.08647",
+      "type": "multi_target",
+      "answerable": true,
+      "question": "What are the three data-centric baseline categories evaluated in DataCLUE, and which component of the data does each target?",
+      "expected_answer": "Mislabeled Deletion (y) targeting noisy labels, Data Augmentation (x) targeting input data (x), and Definition Augmentation (metadata) targeting label definitions (metadata).",
+      "spans": [
+        {
+          "gold_role": "gold_direct",
+          "start": 10744,
+          "end": 10820,
+          "section": "related_work",
+          "page": 3,
+          "match_type": "exact_normalized",
+          "quote": "4.1 Mislabeled Deletion (y) The ﬁrst strategy is target on the noisy labels.",
+          "candidate_chunk_ids": [
+            "2111.08647_chunk_9"
+          ],
+          "dense_best_rank": 4,
+          "bm25_best_rank": 1,
+          "hybrid_best_rank": 1
+        },
+        {
+          "gold_role": "gold_direct",
+          "start": 12690,
+          "end": 12757,
+          "section": "related_work",
+          "page": 4,
+          "match_type": "exact_normalized",
+          "quote": "4.2 Data Augmentation (x) Then, we turn to optimizing the data (x).",
+          "candidate_chunk_ids": [
+            "2111.08647_chunk_10"
+          ],
+          "dense_best_rank": 24,
+          "bm25_best_rank": 2,
+          "hybrid_best_rank": 11
+        },
+        {
+          "gold_role": "gold_direct",
+          "start": 13142,
+          "end": 13230,
+          "section": "related_work",
+          "page": 4,
+          "match_type": "exact_normalized",
+          "quote": "4.3 Deﬁnition Augmentation (metadata) Finally, we turn our attention to label deﬁnition.",
+          "candidate_chunk_ids": [
+            "2111.08647_chunk_10"
+          ],
+          "dense_best_rank": 24,
+          "bm25_best_rank": 2,
+          "hybrid_best_rank": 11
+        }
+      ],
+      "cutoff_satisfaction": {
+        "@1": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        },
+        "@3": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@5": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@8": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@10": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        }
+      },
+      "gold_chunks_rrf": [
+        {
+          "chunk_id": "2111.08647_chunk_10",
+          "section": "related_work",
+          "page": 4,
+          "word_count": 323,
+          "dense_rank": 24,
+          "dense_score": 0.536893,
+          "bm25_rank": 2,
+          "bm25_score": 14.476827,
+          "dense_rrf": 0.011905,
+          "bm25_rrf": 0.016129,
+          "fused_score_calc": 0.028034,
+          "fused_score_logged": 0.028034,
+          "hybrid_rank": 11,
+          "text": "Section: related_work\n\nCIC sentence: 你们一般情况发什么快递呢？ sentence (en): What kind of express do you usually send? label: 55(买家咨询发什么快递) label(en): 55(Buyers consult what courier to send) CIC sentence: 我想改地址和电话 sentence (en): I want to change my address and phone number. label: 49(买家要求修改收件信息) label(en): 49(The buyer requests to modify the receiving information) CIC sentence: 有现货的明天能发货吗 sentence (en): Can you deliver tomorrow if there is stock? label: 54(买家咨询发货时间) label(en): 54(The buyer inquires about the delivery time) Table 2: Development set examples from the task in DataCLUE. Bold text represents part of the example format for each task. Chinese text is part of the model input, and the corresponding text in italics is the English version translated from that. calculate as, ex = k X i=0 pi x log pi x (1) where pi x is the predict probability for sample x belongs to class i. Finally, the dataset will then be sorted and re- move the samples most likely to be mislabeled. 4.2 Data Augmentation (x) Then, we turn to optimizing the data (x). Consider the datasets in DataCLUE may not be sufﬁcient for the classiﬁcation of many classes. We adopt the commonly used data augmentation techniques (Wei and Zou, 2019). Speciﬁcally, we augment each data point by replacing synonym, random insert words and random delete words. This can effec- tively enhance the size of the dataset, which is very important for large model training. 4.3 Deﬁnition Augmentation (metadata) Finally, we turn our attention to label deﬁnition. Since most NLP datasets have a deﬁnition about what this class is. We can use this label deﬁnition to create more data. We can assign label deﬁnition as a sentence for the dataset if it lacks label deﬁ- nition. In this paper, we consider apply the data augmentation techniques to the label deﬁnitions to get more concrete data. Intuitively, if an input sentence is closer to the deﬁnition of the label, the model is easier to learn from it. 5"
+        },
+        {
+          "chunk_id": "2111.08647_chunk_9",
+          "section": "related_work",
+          "page": 3,
+          "word_count": 297,
+          "dense_rank": 4,
+          "dense_score": 0.687774,
+          "bm25_rank": 1,
+          "bm25_score": 14.685549,
+          "dense_rrf": 0.015625,
+          "bm25_rrf": 0.016393,
+          "fused_score_calc": 0.032018,
+          "fused_score_logged": 0.032018,
+          "hybrid_rank": 1,
+          "text": "Section: related_work\n\nt e ( ) Listing 1: dckit usage example 3.5 DataCLUE Toolkit In order to further simplify the process of re- searchers using DataCLUE, we developed the Dat- aCLUE Toolkit (dckit). It contains the data reading, result generation, result validation and other func- tions. By using dckit, research can implement a new data-centric methods with very few lines of code. As an example, you can see Listing 1. 4 Baselines Beside the DataCLUE benchmark, we propose sev- eral baseline methods from different perspectives. These methods aims to give a starting point for the newcomers, rather than achieve STOA. We broadly classify these methods into three groups based on the point they focus on, namely the label, data and label deﬁnition. All the baselines are also available in the DataCLUE repository. 4.1 Mislabeled Deletion (y) The ﬁrst strategy is target on the noisy labels. Just like most real-world datasets, the datasets in Dat- aCLUE have high proportion of noise. It is very intuitive to think of using an algorithm to ﬁlter out potentially incorrect labels for correction or discard. In this paper, we propose to use a pre-trained model that ﬁne-tuned in DataCLUE to predict the label. Since we need to get the estimation of each data points, we introduce a cross-validation-based approach. Consider we have the original data as D, we ﬁrstly split it into k part of each size, namely D1, D2, · · · , Dk. Then, for each iteration i, we train a model with all the splits except for Di, and then use the model to predict the label probability of p. After cross-validation, the probability distri- bution predicted by the model is used to calculate entropy (representing the uncertainty of prediction). Namely, for data sample x the error probability is"
+        }
+      ],
+      "top_8_hybrid_chunks": [
+        {
+          "hybrid_rank": 1,
+          "chunk_id": "2111.08647_chunk_9",
+          "is_gold": true,
+          "section": "related_work",
+          "page": 3,
+          "word_count": 297,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "dense_rrf": 0.015625,
+          "bm25_rrf": 0.016393,
+          "fused_score": 0.032018,
+          "text": "Section: related_work\n\nt e ( ) Listing 1: dckit usage example 3.5 DataCLUE Toolkit In order to further simplify the process of re- searchers using DataCLUE, we developed the Dat- aCLUE Toolkit (dckit). It contains the data reading, result generation, result validation and other func- tions. By using dckit, research can implement a new data-centric methods with very few lines of code. As an example, you can see Listing 1. 4 Baselines Beside the DataCLUE benchmark, we propose sev- eral baseline methods from different perspectives. These methods aims to give a starting point for the newcomers, rather than achieve STOA. We broadly classify these methods into three groups based on the point they focus on, namely the label, data and label deﬁnition. All the baselines are also available in the DataCLUE repository. 4.1 Mislabeled Deletion (y) The ﬁrst strategy is target on the noisy labels. Just like most real-world datasets, the datasets in Dat- aCLUE have high proportion of noise. It is very intuitive to think of using an algorithm to ﬁlter out potentially incorrect labels for correction or discard. In this paper, we propose to use a pre-trained model that ﬁne-tuned in DataCLUE to predict the label. Since we need to get the estimation of each data points, we introduce a cross-validation-based approach. Consider we have the original data as D, we ﬁrstly split it into k part of each size, namely D1, D2, · · · , Dk. Then, for each iteration i, we train a model with all the splits except for Di, and then use the model to predict the label probability of p. After cross-validation, the probability distri- bution predicted by the model is used to calculate entropy (representing the uncertainty of prediction). Namely, for data sample x the error probability is"
+        },
+        {
+          "hybrid_rank": 2,
+          "chunk_id": "2111.08647_chunk_4",
+          "is_gold": false,
+          "section": "training",
+          "page": 2,
+          "word_count": 91,
+          "dense_rank": 3,
+          "bm25_rank": 4,
+          "dense_rrf": 0.015873,
+          "bm25_rrf": 0.015625,
+          "fused_score": 0.031498,
+          "text": "Section: training\n\nother STOA data curation methods in DataCLUE. The results show that tasks in DataCLUE are very challenging, and cannot be solved well by simply using manual annotation or existing methods. In summary, our contribution is three-fold: • We introduce DataCLUE, the ﬁrst data-centric NLP benchmark suite. It provides a wide range of tasks from different domains. • We propose three simple baselines, and con- duct comprehensive experiments on them. The results show they are very effective that can beat expensive human annotators and one of the state-of-the-art data optimization"
+        },
+        {
+          "hybrid_rank": 3,
+          "chunk_id": "2111.08647_chunk_3",
+          "is_gold": false,
+          "section": "training",
+          "page": 1,
+          "word_count": 228,
+          "dense_rank": 1,
+          "bm25_rank": 8,
+          "dense_rrf": 0.016393,
+          "bm25_rrf": 0.014706,
+          "fused_score": 0.031099,
+          "text": "Section: training\n\nEvaluation Model-Centric AI Design Data-Centric AI Design Figure 1: Overview of DataCLUE The emerging ﬁeld of Data-Centric Artiﬁcial Intelligence (AI) is expected to deliver a set of tech- niques for dataset optimization, thereby enabling models like deep neural networks to be effectively trained using smaller datasets. Although under the umbrella of data-centric AI, there are already many related researches that are developing inde- pendently, e.g., data augmentation (Wei and Zou, 2019), data cleaning (Tong et al., 2014) etc. How- ever, this ﬁeld still lacks some general benchmark tasks, which also severely restricts the further de- velopment of data-centric AI. In this paper, we propose DataCLUE, a data- centric AI benchmark suite for data-centric NLP (Figure 1). DataCLUE is based on the CLUE benchmark (Xu et al., 2020) and combined with the typical characteristics of data-centric AI. It pro- vide a general evaluation platform for data-centric AI. In DataCLUE, we select several representative tasks together with the evaluation metrics. We also provide an online leaderboard for researchers to submit and compare their results with others. To help more researchers get start with data-centric AI, we also provide several simple and effective baselines with open source code. Last but not least, we conduct comprehensive experiments to verify the effectiveness of these simple baselines. Mean- while, we try to use human annotation and some arXiv:2111.08647v2 [cs.CL] 17 Nov 2021"
+        },
+        {
+          "hybrid_rank": 4,
+          "chunk_id": "2111.08647_chunk_11",
+          "is_gold": false,
+          "section": "experiments",
+          "page": 4,
+          "word_count": 176,
+          "dense_rank": 7,
+          "bm25_rank": 3,
+          "dense_rrf": 0.014925,
+          "bm25_rrf": 0.015873,
+          "fused_score": 0.030798,
+          "text": "Section: experiments\n\nIn this section we ﬁrstly describe the implemen- tation details and then present the results of the different algorithms on the dataset. Figure 2: Training Procedure of the Baseline 5.1 Implementation Details We now describe implementation details for each component in DataCLUE. For all the baselines, we ﬁrstly merge the training set and validation set. Then, we adopt the baseline methods as described in Section 4. Finally, we split the processed dataset into training set and validation set using stratiﬁed random splits. Check Figure 2 for more detail. In the evaluation process, we use RoBERTa-3L- wwm (Cui et al., 2020)2 as the default pre-training model. This is a three-layer model, which per- formance is close to the full-scale model and the training speed and efﬁciency are much better. As for the parameters, we set sequence length as 32, epoch as 15, batch-size as 64, and learning-rate as 2e-5. The results are calculated based on the public test set. As this is a unbalanced classiﬁcation task, we use Marco-F1 as the primary evaluation metric. 2https://github.com/ymcui/Chinese-BERT-wwm"
+        },
+        {
+          "hybrid_rank": 5,
+          "chunk_id": "2111.08647_chunk_21",
+          "is_gold": false,
+          "section": "conclusion",
+          "page": 8,
+          "word_count": 114,
+          "dense_rank": 2,
+          "bm25_rank": 10,
+          "dense_rrf": 0.016129,
+          "bm25_rrf": 0.014286,
+          "fused_score": 0.030415,
+          "text": "Section: conclusion\n\nIn this paper, we introduce DataCLUE, a bench- mark and baseline for data-centric NLP. We also use three strategies to improve data quality and con- duct several experimental analyses. Experiment results show that these strategies are simple and effective, they can achieve better performance than expensive manual label cleaning. Meanwhile, we ﬁnd the combination of different strategies do not always get improvement compared to a single strat- egy. It will be interesting to conduct more experi- ments to analyze this phenomenon. We will also add more tasks and baseline methods to make Dat- aCLUE more comprehensive. We hope that our work can promote the development of data-centric approaches in the NLP ﬁeld."
+        },
+        {
+          "hybrid_rank": 6,
+          "chunk_id": "2111.08647_chunk_6",
+          "is_gold": false,
+          "section": "related_work",
+          "page": 2,
+          "word_count": 502,
+          "dense_rank": 8,
+          "bm25_rank": 6,
+          "dense_rrf": 0.014706,
+          "bm25_rrf": 0.015152,
+          "fused_score": 0.029857,
+          "text": "Section: related_work\n\n2.1 Data-Centric AI Data-centric AI proposes a new perspective on im- proving the performance of AI systems. It focuses on making the dataset better instead of spending much time in models (Ng, 2021). It has gained much attention recently, (Hajij et al., 2021) claims that data notion behind Data-Centric AI and we need a clear interest deﬁnition of the ﬁnal task. Un- der the umbrella of methods in data-centric AI, there are many ways to improve the quality of datasets. In the collection phase, it’s a common practice to gather duplicate labels from different workers and aggregate them to get the accurate es- timation (Zheng et al., 2017). Upon obtaining the dataset, a human-in-the-loop approach can be used to clean the data (Tong et al., 2014). During the learning procedure, there are also many approaches that can improve the data quality by augmenting the dataset with different transformations (Wei and Zou, 2019). There are also methods that train a model with noisy data and utilize the prediction results to ﬁnd labeling errors (Li et al., 2019). 2.2 Related Benchmarks As an emerging ﬁeld, the are few works in bench- marking Data-centric AI, especially in the NLP domain. The most related one is the data-centric AI competition held by Andrew Ng (Ng et al., 2021) which is an image classiﬁcation dataset. Be- sides, there are some model-centric benchmarks such as the CLUE (Xu et al., 2020), GLUE (Wang et al., 2018). However, these benchmarks cannot be used to evaluate the performance of data-centric approaches. 3 DataCLUE Overview 3.1 Task Deﬁnition Our tasks aim at evaluating methods that can im- prove the data set to boost the model’s performance. In these tasks, participants need to improve the data set under the task to improve the ﬁnal performance of the model. They can modify the training set and validation set, re-split the training set and validation set, or add data by non-crawler methods. The mod- iﬁcation can be done by algorithms or programs or in combination with manual methods. Finally, par- ticipants need to use the modiﬁed training set and validation set to train a ﬁxed model, and evaluate the model on the public test set (or submit it to the leaderboard to get a ranking). 3.2 Task Building Process Data-centric AI is more suitable for the industrial applications because it considers data quality issues that are common in real-world. To this end, we collected and constructed several data sets that ﬁt this situation. For data that has no noise, we use the following process to construct noise that conforms to the real-world. Firstly, we train a classiﬁcation model with additional data to predict the probability distribution of labels for each data in the training set. Then, we randomly select 40% of the data and randomly use one of the following strategies to assign a new label. • Random Flip. We uniform randomly replace the label with one of the label in the label list. • Hard Flip. To construct hard noise data"
+        },
+        {
+          "hybrid_rank": 7,
+          "chunk_id": "2111.08647_chunk_1",
+          "is_gold": false,
+          "section": "abstract",
+          "page": 1,
+          "word_count": 152,
+          "dense_rank": 5,
+          "bm25_rank": 13,
+          "dense_rrf": 0.015385,
+          "bm25_rrf": 0.013699,
+          "fused_score": 0.029083,
+          "text": "Section: abstract\n\nData-centric AI has recently proven to be more effective and high-performance, while tradi- tional model-centric AI delivers fewer and fewer beneﬁts. It emphasizes improving the quality of datasets to achieve better model per- formance. This ﬁeld has signiﬁcant poten- tial because of its great practicability and get- ting more and more attention. However, we have not seen signiﬁcant research progress in this ﬁeld, especially in NLP. Therefore, we propose DataCLUE, which is the ﬁrst Data- Centric benchmark applied in NLP ﬁeld. We also provide three simple but effective base- lines to foster research in this ﬁeld (improve Macro-F1 up to 5.7% point). In addition, we conduct comprehensive experiments with hu- man annotators and show the hardness of Dat- aCLUE. Also, we try an advanced method: the forgetting informed bootstrapping label correc- tion method. All the resources related to Data- CLUE, including dataset, toolkit, leaderboard, and baselines, is available online.1 1"
+        },
+        {
+          "hybrid_rank": 8,
+          "chunk_id": "2111.08647_chunk_20",
+          "is_gold": false,
+          "section": "label_correction_evaluation_we_get_75_35",
+          "page": 8,
+          "word_count": 174,
+          "dense_rank": 16,
+          "bm25_rank": 5,
+          "dense_rrf": 0.013158,
+          "bm25_rrf": 0.015385,
+          "fused_score": 0.028543,
+          "text": "Section: label_correction_evaluation_we_get_75_35\n\nMarco-F1 score after bootstrapping 3 epochs. Ac- tually, we notice a forgetting event distribution change after label correction, how to set and change the correction threshold for forgetting event times is an interesting question. The label correction method does not achieve better performance than label argumentation, which indicates that our base- line is a strong baseline and the benchmark task is challenging. Figure 5: Merged Training Performance on Test Pub- lic, which shows more bootstrapping iterations do not provide better performance. 6.3 Discussions We notice that DataCLUE is a challenging dataset and human annotation does not provide much gain of performance as we originally expected. In the label correction method, there are some open ques- tions including correcting or deleting the probabil- ity of misleading labels, how to build the validation set, and evaluating the correction method. Based on our exploration method, we discuss and give some empirical observations to those questions. These open questions give further research ques- tions based on such benchmark and can improve the Data-Centric AI area. 7"
+        }
+      ],
+      "official_global_ranks": {
+        "dense": {
+          "first_gold_rank": 4,
+          "all_gold_rank": 122
+        },
+        "bm25": {
+          "first_gold_rank": 1,
+          "all_gold_rank": 13
+        },
+        "hybrid_rrf": {
+          "first_gold_rank": 1,
+          "all_gold_rank": 39
+        }
+      },
+      "classification": {
+        "primary": "1. Dense semantic retrieval weakness",
+        "secondary": [
+          "4. Chunk boundary or oversized-chunk problem",
+          "3. RRF fusion/ranking weakness"
+        ]
+      }
+    },
+    "2212.10535_q03": {
+      "paper_id": "2212.10535",
+      "type": "table_specific",
+      "answerable": true,
+      "question": "What equation does the worked apple example use, and what numerical answer does it produce?",
+      "expected_answer": "Equation x = 2 + 5 and numerical answer 7.",
+      "spans": [
+        {
+          "gold_role": "gold_direct",
+          "start": 7519,
+          "end": 7641,
+          "section": "methods",
+          "page": 2,
+          "match_type": "exact_normalized",
+          "quote": "Question: Bod has 2 apples and David has 5 apples. How many apples do they have in total? Rationale: x = 2 + 5 Solution: 7",
+          "candidate_chunk_ids": [
+            "2212.10535_chunk_4"
+          ],
+          "dense_best_rank": 50,
+          "bm25_best_rank": 33,
+          "hybrid_best_rank": 45
+        },
+        {
+          "gold_role": "gold_supporting",
+          "start": 7642,
+          "end": 7679,
+          "section": "methods",
+          "page": 2,
+          "match_type": "exact_normalized",
+          "quote": "Table 1: A typical math word problem.",
+          "candidate_chunk_ids": [
+            "2212.10535_chunk_4"
+          ],
+          "dense_best_rank": 50,
+          "bm25_best_rank": 33,
+          "hybrid_best_rank": 45
+        }
+      ],
+      "cutoff_satisfaction": {
+        "@1": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        },
+        "@3": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        },
+        "@5": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        },
+        "@8": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        },
+        "@10": {
+          "dense": false,
+          "bm25": false,
+          "hybrid_rrf": false
+        }
+      },
+      "gold_chunks_rrf": [
+        {
+          "chunk_id": "2212.10535_chunk_4",
+          "section": "methods",
+          "page": 2,
+          "word_count": 502,
+          "dense_rank": 50,
+          "dense_score": 0.478995,
+          "bm25_rank": 33,
+          "bm25_score": 4.197334,
+          "dense_rrf": 0.009091,
+          "bm25_rrf": 0.010753,
+          "fused_score_calc": 0.019844,
+          "fused_score_logged": 0.019844,
+          "hybrid_rank": 45,
+          "text": "Section: methods\n\nNeural Networks (§3) Seq2Seq-based (§3.1) E.g., DNS (Wang et al., 2017), AnsRat (Ling et al., 2017) Graph-based (§3.2) E.g., GTS (Xie and Sun, 2019), Graph2Tree (Li et al., 2020b) Attention-based (§3.3) E.g., Math-EN (Wang et al., 2018a), GROUP-ATT (Li et al., 2019) Other (§3.4) E.g., CNNTP (Loos et al., 2017), MathDQN (Wang et al., 2018b) Pre-trained Language Models (§4) Self-Supervised Learning (§4.1) E.g., GenBERT (Geva et al., 2020), Minerva (Lewkowycz et al., 2022) Task-specific Fine-tuning (§4.2) E.g., Scratchpad (Nye et al., 2021), Bhaskara (Mishra et al., 2022a) In-context Learning (§5) Example Selection (§5.1) E.g., Few-shot-CoT (Wei et al., 2022), PromptPG (Lu et al., 2022b) High-quality Chains (§5.2) E.g., Self-Consistency (Wang et al., 2023), Least-to-most (Zhou et al., 2023) Figure 1: Taxonomy of deep learning for mathematical reasoning. The associated tasks are elaborated in §2, with a comprehensive dataset list found in §A. Deep learning methods are further discussed in §3, §4, and §5. (§3), pre-trained language models (§4), and recent in-context learning for large language models (§5). We also analyze existing benchmarks and find that there is less focus on multi-modal and low- resource settings (§6.1). Our evidence-based stud- ies suggest that current numeracy representations are insufficient and deep learning methods are in- consistent for mathematical reasoning (§6.2). Fol- lowing this, we suggest future research directions related to generalization and robustness, trustwor- thy reasoning, learning from feedback, and multi- modal mathematical reasoning (§7). 2 Mathematical Reasoning Tasks In this section, we briefly introduce different tasks for mathematical reasoning. A detailed summary and discussion of commonly used datasets can be found in Table 7 and Appendix A. Math Word Problem Solving. Developing algo- rithms to automatically solve math word problems (MWPs) has been of interest to NLP researchers for decades (Feigenbaum et al., 1963; Bobrow, 1964). An example of a MWP is shown in Table 1. A ques- tion involves four basic arithmetic operations with single or multiple operation steps. The challenge posed by MWPs lies in the need for language com- Question: Bod has 2 apples and David has 5 apples. How many apples do they have in total? Rationale: x = 2 + 5 Solution: 7 Table 1: A typical math word problem. prehension, semantic parsing, and the application of multiple mathematical reasoning skills. Theorem Proving. Automating theorem proving is a long-standing challenge in AI (Newell et al., 1957; Feigenbaum et al., 1963). The problem is to demonstrate the truth of a mathematical claim (a theorem) through a sequence of logical argu- ments (a proof). Theorem proving tests various skills, such as choosing effective multi-step strate- gies, using background knowledge, and performing symbolic manipulations. Geometry Problem Solving. Automated geome- try problem solving (GPS) is also a long-standing mathematical reasoning task (Gelernter et al., 1960; Wen-Tsun, 1986). As shown in Figure 2, a geom- etry problem consists of a textual description and a diagram. The multimodal inputs describe the entities, attributes, and relationships of geometric elements, and the goal is to find the numeric solu- tion to an unknown variable."
+        }
+      ],
+      "top_8_hybrid_chunks": [
+        {
+          "hybrid_rank": 1,
+          "chunk_id": "2212.10535_chunk_46",
+          "is_gold": false,
+          "section": "references",
+          "page": 23,
+          "word_count": 358,
+          "dense_rank": 6,
+          "bm25_rank": 3,
+          "dense_rrf": 0.015152,
+          "bm25_rrf": 0.015873,
+          "fused_score": 0.031025,
+          "text": "Section: references\n\nquestion inputs. For example, FinQA (Chen et al., 2021c), TAT-QA (Zhu et al., 2021), and MultiHiertt (Zhao et al., 2022) collect questions that require both table understanding and numeric reasoning to answer. Others, instead, present large-scale unified benchmarks for mathematical reasoning (Mishra et al., 2022b,a; Chen et al., 2023). NumGLUE (Mishra et al., 2022b) is a multi-task benchmark with the goal of evaluating the performance of mod- els on eight different tasks. Mishra et al. 2022a push this direction further and presents Lila, which consists of 23 mathematical reasoning tasks, span- ning a wide range of mathematics topics, linguis- tic complexity, question formats, and background knowledge requirements. A.5 Other Quantitative Problems Numbers are an integral part of our daily lives, and we humans reason with numbers in a variety of tasks, such as understanding news, reports, elec- tions, and markets. This has led many in the com- munity to question whether AI systems can effec- tively perform quantitative reasoning in everyday scenarios. To this end, various benchmarks have been developed to evaluate the capabilities of AI systems in this area. Diagrams, such as figures, charts, and plots, are essential media that convey large amounts of infor- mation in a concise way. FigureQA (Kahou et al., 2018), DVQA (Kafle et al., 2018), MNS (Zhang et al., 2020c), PGDP5K (Hao et al., 2022), and GeoRE (Yu et al., 2021a), are released to investi- gate models’ abilities to reason about quantitative relationships among entities grounded in diagrams. NumerSense (Lin et al., 2020), instead, examines whether and to what extent existing pre-trained lan- guage models can induce numerical commonsense knowledge. EQUATE (Ravichander et al., 2019) formalizes aspects of quantitative reasoning in a natural language inference framework. Quantita- tive reasoning can appear frequently in specific domains like finance, science, and programming. For instance, the ConvFinQA (Chen et al., 2022c) targets numerical reasoning over financial reports in a conversational question answering format. Sci- enceQA (Lu et al., 2022a) involves numerical rea- soning in scientific domains, while P3 (Schuster et al., 2021) studies the function inference ability of deep learning models to find a valid input which makes the given program return True."
+        },
+        {
+          "hybrid_rank": 2,
+          "chunk_id": "2212.10535_chunk_6",
+          "is_gold": false,
+          "section": "methods",
+          "page": 3,
+          "word_count": 261,
+          "dense_rank": 5,
+          "bm25_rank": 9,
+          "dense_rrf": 0.015385,
+          "bm25_rrf": 0.014493,
+          "fused_score": 0.029877,
+          "text": "Section: methods\n\net al., 2020; Zaporojets et al., 2021; Qin et al., 2021). For example, Liu et al. (2019a) devise a Seq2Tree model to better use information from an equation’s AST. Seq2DAG (Cao et al., 2021), instead, applies a sequence-to-graph (Seq2Graph) framework when generating the equations since the graph decoder is able to extract complex relationships among mul- tiple variables. The graph-based information can also be embedded when encoding the input mathe- matical sequences (Zhang et al., 2020b; Shen and Jin, 2020; Li et al., 2020b; Wu et al., 2021a). 3.3 Attention-based Networks for Math The attention mechanism has been successfully ap- plied to NLP (Bahdanau et al., 2015) and vision problems (Xu et al., 2015; Woo et al., 2018), taking into account the hidden vectors of the inputs dur- ing the decoding processing. Recently, researchers have been exploring its usefulness in mathematical reasoning tasks, as it can be used to identify the most important relationships between mathemati- cal concepts. For instance, MATH-EN (Wang et al., 2018a) is a math word problem solver which ben- efits from long-distance dependency information learned by self-attention. Attention-based meth- ods have also been applied to other mathematical reasoning tasks such as geometry problems solv- ing (Robaidek et al., 2018; Chen et al., 2021a) and theorem proving (Yang and Deng, 2019). Various attention mechanisms have been studied to extract better representations, such as Group-ATT (Li et al., 2019) which uses different multi-head attention to extract various types of MWP features, and graph attention which is applied to extract knowledge- aware information in (Wu et al., 2020)."
+        },
+        {
+          "hybrid_rank": 3,
+          "chunk_id": "2212.10535_chunk_32",
+          "is_gold": false,
+          "section": "references",
+          "page": 16,
+          "word_count": 502,
+          "dense_rank": 2,
+          "bm25_rank": 13,
+          "dense_rrf": 0.016129,
+          "bm25_rrf": 0.013699,
+          "fused_score": 0.029828,
+          "text": "Section: references\n\nSIGPLAN International Conference on Certified Pro- grams and Proofs, co-located with POPL 2020. Jordan Meadows and Andre Freitas. 2022. A survey in mathematical language processing. arXiv preprint arXiv:2205.15231. Norman D. Megill and David A. Wheeler. 2019. Metamath: A Computer Language for Mathematical Proofs. Lulu Press, Morrisville, North Carolina. http://us.metamath.org/downloads/metamath.pdf. Yuanliang Meng and Anna Rumshisky. 2019. Solv- ing math word problems with double-decoder trans- former. arXiv preprint arXiv:1908.10924. Shen-Yun Miao, Chao-Chun Liang, and Keh-Yih Su. 2020. A diverse corpus for evaluating and developing english math word problem solvers. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL), pages 975–984. Sewon Min, Xinxi Lyu, Ari Holtzman, Mikel Artetxe, Mike Lewis, Hannaneh Hajishirzi, and Luke Zettle- moyer. 2022. Rethinking the role of demonstrations: What makes in-context learning work? Proceedings of Empirical Methods in Natural Language Process- ing (EMNLP). Shervin Minaee, Nal Kalchbrenner, Erik Cambria, Nar- jes Nikzad, Meysam Chenaghlu, and Jianfeng Gao. 2021. Deep learning based text classification: a comprehensive review. ACM Computing Surveys (CSUR), 54(3):1–40. Swaroop Mishra, Matthew Finlayson, Pan Lu, Leonard Tang, Sean Welleck, Chitta Baral, Tanmay Rajpuro- hit, Oyvind Tafjord, Ashish Sabharwal, Peter Clark, and Ashwin Kalyan. 2022a. Lila: A unified bench- mark for mathematical reasoning. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP). Swaroop Mishra, Arindam Mitra, Neeraj Varshney, Bhavdeep Sachdeva, Peter Clark, Chitta Baral, and Ashwin Kalyan. 2022b. Numglue: A suite of funda- mental yet challenging mathematical reasoning tasks. In Proceedings of the 60th Annual Meeting of the As- sociation for Computational Linguistics (ACL), pages 3505–3523. Eric Mitchell, Joseph J. Noh, Siyan Li, William S. Arm- strong, Ananth Agarwal, Patrick Liu, Chelsea Finn, and Christopher D. Manning. 2022. Enhancing self- consistency and performance of pretrained language models with nli. In Proceedings of the 2022 Con- ference on Empirical Methods in Natural Language Processing (EMNLP). Association for Computational Linguistics. Leonardo de Moura, Soonho Kong, Jeremy Avigad, Floris van Doorn, and Jakob von Raumer. 2015. The lean theorem prover (system description). In Inter- national Conference on Automated Deduction, pages 378–388. Springer. Reiichiro Nakano, Jacob Hilton, Suchir Balaji, Jeff Wu, Long Ouyang, Christina Kim, Christopher Hesse, Shantanu Jain, Vineet Kosaraju, William Saunders, et al. 2021. Webgpt: Browser-assisted question- answering with human feedback. arXiv preprint arXiv:2112.09332. Allen Newell, John Clifford Shaw, and Herbert A Simon. 1957. Empirical explorations of the logic theory machine: A case study in heuristic. In Proceedings of the Western Joint Computer Conference, IRE-AIEE- ACM 1957. Ansong Ni, Jeevana Priya Inala, Chenglong Wang, Olek- sandr Polozov, Christopher Meek, Dragomir Radev, and Jianfeng Gao. 2023. Learning from self-sampled correct and partially-correct programs. In Inter- national Conference on Learning Representations (ICLR). Maxwell Nye, Anders Johan Andreassen, Guy Gur-Ari, Henryk Michalewski, Jacob Austin, David Bieber, David Dohan, Aitor Lewkowycz, Maarten Bosma, David Luan, et al. 2021. Show your work: Scratch- pads for intermediate computation with language models. arXiv preprint arXiv:2112.00114. Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Car- roll L Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex"
+        },
+        {
+          "hybrid_rank": 4,
+          "chunk_id": "2212.10535_chunk_2",
+          "is_gold": false,
+          "section": "introduction",
+          "page": 1,
+          "word_count": 447,
+          "dense_rank": 1,
+          "bm25_rank": 16,
+          "dense_rrf": 0.016393,
+          "bm25_rrf": 0.013158,
+          "fused_score": 0.029551,
+          "text": "Section: introduction\n\n“The study of mathematics, like the Nile, begins in minuteness but ends in magnificence.” — Charles Caleb Colton, English writer Mathematical reasoning is a key aspect of hu- man intelligence that enables us to comprehend and make decisions based on numerical data and lan- guage. It is applicable in various fields, including science, engineering, finance, and everyday life, and encompasses a range of abilities, from basic skills such as pattern recognition and numerical operations to more advanced skills like problem- solving, logical reasoning, and abstract thinking. The development of artificial intelligence (AI) sys- tems capable of solving math problems and proving theorems in language has been a long-standing fo- cus of research in the fields of machine learning and ∗denotes co-senior authors. natural language processing (NLP), dating back to the 1960s (Feigenbaum et al., 1963; Bobrow, 1964). In recent years, there has been a surge of interest in this area: for instance, the number of papers has grown from approximately 10 in 2018 to 66 in 2022 (see Figure 3 in the Appendix). As deep learning continues to revolutionize NLP tasks such as question answering and machine translation (Sutskever et al., 2014; Devlin et al., 2019), it has also made significant strides in the field of mathematical reasoning (Wang et al., 2017; Yang and Deng, 2019; Geva et al., 2020; Wei et al., 2022). However, despite the impressive capabilities of these models, there is still a lack of a clear tax- onomy of the different types of mathematical rea- soning tasks and the specific capabilities required of deep learning models to solve them. Previous literature has been limited to the dis- cussion of specific aspects, such as solving math word problems (Bhattacharya, 2017; Zhang et al., 2019; Ughade and Kumbhar, 2019), representing numbers representation (Thawani et al., 2021), or solving informal problems (Meadows and Freitas, 2022). Additionally, with the recent advancements in large language models like GPT-3 (Brown et al., 2020), there is a growing need to understand the capabilities and limitations of these models in the context of mathematical reasoning. This is where a comprehensive survey of this rapidly advanc- ing domain becomes crucial, as it can provide an overview of the current state and limitations of the field, and indicate further research areas. In this paper, we survey over 180 papers from the NLP and AI communities in the field of deep learn- ing for mathematical reasoning. We study various types of mathematical reasoning problems, such as math word problems, theorem proving, geome- try problem solving, math question answering, and other quantitative problems (§2, §A). Additionally, we explore different deep learning architectures for mathematical reasoning, including neural networks arXiv:2212.10535v2 [cs.AI] 22 Jun 2023"
+        },
+        {
+          "hybrid_rank": 5,
+          "chunk_id": "2212.10535_chunk_16",
+          "is_gold": false,
+          "section": "methods",
+          "page": 8,
+          "word_count": 390,
+          "dense_rank": 12,
+          "bm25_rank": 7,
+          "dense_rrf": 0.013889,
+          "bm25_rrf": 0.014925,
+          "fused_score": 0.028814,
+          "text": "Section: methods\n\ndoes John have now? John has 5 balls. John had 3 apples. John had 8 balls and he gave 3 to Mary. How many balls does Mary have now? Mary has 5 balls. John had 8 balls and he gave 3 to Mary. Who has more balls now? John has more balls. John had 8 balls and he gave 3 to Mary. Does John have more balls now? No, John has 5 balls now. John had 8 balls and he gave 4 to Mary. Does John have more balls now? No, John has 4 balls now. John had 8 balls and he gave 4 to Mary. Who has more balls now? John has more balls. Table 6: Examples where large language models are not consistent for mathematical reasoning. this remains an open problem. Are deep learning methods consistent for mathe- matical reasoning? Recent developments in deep learning have led to impressive results on vari- ous mathematical reasoning tasks. The zero-shot- CoT Minerva 540B achieves a score of 75.0% on the MMLU-STEM benchmark (Hendrycks et al., 2021a), which assesses multitask reasoning abil- ity in the fields of science, technology, engineer- ing, and mathematics (STEM) at both high school and college levels. Similarly, few-shot-CoT GPT-3 175B achieves a high accuracy of 93.0% on the MultiArith task. However, the question remains as to whether these methods are sufficiently advanced to tackle more complex problems. There is strong evidence that deep learning meth- ods for mathematical reasoning are not robust and susceptible to adversarial attacks (Lin et al., 2020; Patel et al., 2021; Mishra et al., 2022b,a; Welleck et al., 2022b). The SVAMP (Patel et al., 2021) dataset is a collection of one-unknown arithmetic word problems up to grade 4, with slight word vari- ations from previous datasets. It is surprising that current state-of-the-art (SOTA) methods perform poorly on this dataset, with Graph2Tree achieving only a 43.8% accuracy and zero-shot-CoT GPT-3 (175B) only reaching 63.7%, which is just above an “F” grade. Table 6 also shows the inconsistent performance of the zero-shot GPT-3 model in sce- narios with slightly different descriptions, while human performance remains unchanged. This in- dicates a lack of consistency in the mathematical reasoning ability of SOTA large language models. 7 Future Work 7.1 Generalization and Robustness Despite impressive progress, neural models com- monly display generalization and robustness fail-"
+        },
+        {
+          "hybrid_rank": 6,
+          "chunk_id": "2212.10535_chunk_5",
+          "is_gold": false,
+          "section": "methods",
+          "page": 3,
+          "word_count": 502,
+          "dense_rank": 18,
+          "bm25_rank": 6,
+          "dense_rrf": 0.012821,
+          "bm25_rrf": 0.015152,
+          "fused_score": 0.027972,
+          "text": "Section: methods\n\nA D B C Question: In triangle ABC, AD = 3 and BD = 14. Find CD. Choices: (A) 6.0 (B) 6.5 (C) 7.0 (D) 8.5 Answer: (B) 6.5 Figure 2: An example of geometry problems. Math Question Answering. There is a wide range of question answering (QA) benchmarks that center around mathematical reasoning, which we refer to as math question answering (MathQA). For exam- ple, DROP (Dua et al., 2019) is a MathQA dataset that requires discrete reasoning to answer questions such as “Which kicker kicked the most field goals?” over the content of paragraphs. 3 Neural Networks for Mathematical Reasoning Neural networks have become a popular tool in the field of mathematical reasoning, mirroring their success in NLP. In recent years, a number of dif- ferent neural network architectures have been pro- posed for mathematical reasoning tasks, including Seq2Seq-based networks, graph-based networks, and attention-based networks. These methods are outlined in more detail in Table 8 in the Appendix. 3.1 Seq2Seq-based Networks for Math Sequence-to-sequence (Seq2Seq) (Sutskever et al., 2014) neural networks have been successfully ap- plied to mathematical reasoning tasks, such as math word problem solving (Wang et al., 2017), theorem proving (Yang and Deng, 2019), geometry prob- lem solving (Robaidek et al., 2018), and math ques- tion answering (Tafjord et al., 2019). A Seq2Seq model uses an encoder-decoder architecture and usually formalizes mathematical reasoning as a se- quence generation task. The basic idea behind this approach is to map an input sequence (e.g. a math- ematical problem) to an output sequence (e.g. an equation, program, and proof). Common encoders and decoders include Long Short Term Memory network (LSTM) (Hochreiter and Schmidhuber, 1997), Gated Recurrent Unit (GRU) (Cho et al., 2014), and their bidirectional variants: BiLSTM and BiGRU. A large amount of work has shown the performance advantage of Seq2Seq models over previous statistical learning approaches (Ling et al., 2017; Wang et al., 2018a; Huang et al., 2018; Wang et al., 2019; Li et al., 2019). 3.2 Graph-based Networks for Math Seq2Seq approaches show their advantages of gen- erating mathematical expressions without relying on hand-crafted features. It is noteworthy that mathematical expressions can be represented as tree-based structures, such as abstract syntax trees (ASTs) and graph-based structures, which capture the structural information in the expressions. How- ever, Seq2Seq methods do not explicitly this im- portant information. To address this limitation, graph-based neural networks have been developed to explicitly model the structure within expres- sions. Sequence-to-tree (Seq2Tree) models explic- itly model the tree structure when encoding the output sequences (Xie and Sun, 2019; Wu et al., 2020; Zaporojets et al., 2021; Qin et al., 2021). For example, Liu et al. (2019a) devise a Seq2Tree model to better use information from an equation’s AST. Seq2DAG (Cao et al., 2021), instead, applies a sequence-to-graph (Seq2Graph) framework when generating the equations since the graph decoder is able to extract complex relationships among mul- tiple variables. The graph-based information can also be embedded when encoding the input mathe- matical sequences (Zhang et al.,"
+        },
+        {
+          "hybrid_rank": 7,
+          "chunk_id": "2212.10535_chunk_11",
+          "is_gold": false,
+          "section": "methods",
+          "page": 6,
+          "word_count": 502,
+          "dense_rank": 21,
+          "bm25_rank": 4,
+          "dense_rrf": 0.012346,
+          "bm25_rrf": 0.015625,
+          "fused_score": 0.027971,
+          "text": "Section: methods\n\n4.2 Task-specific Fine-tuning for Math Task-specific fine-tuning is a technique to improve the performance of a pre-trained language model on a specific task. This is also a common prac- tice when there is not enough data for training the large models from scratch. As shown in Table 3, existing work fine-tunes pre-trained language mod- els on a variety of downstream tasks, such as math word problems (Kim et al., 2020; Shen et al., 2021), MathQA (Zhao et al., 2022), geometry problem solving (Lu et al., 2021a), linear algebra (Charton, 2022), and theorem proving (Welleck et al., 2022a). Apart from fine-tuning the model parameters, some work also uses pre-trained language models as en- coders and ensembles them with other modules for downstream tasks (Lu et al., 2021b). 5 In-context Learning for Mathematical Reasoning Large language models (LLMs), such as GPT- 3 (Brown et al., 2020), have recently revolutionized the field of natural language processing (NLP), es- pecially on account of their powerful few-shot in- context learning capabilities (Brown et al., 2020). In-context Learning (ICL) enables LLMs to per- form target tasks by providing some task examples as conditions at inference time, without updating model parameters (Radford et al., 2020; Brown et al., 2020). ICL allows users to quickly build models for new use cases without worrying about fine-tuning and storing a large amount of new pa- rameters for each task, so it is widely used in few- shot settings nowadays (Min et al., 2022). An in-context example typically contains an input-output pair with some prompt words, e.g., Please select the largest number from the list. In- put: [2, 4, 1, 5, 8]. Output: 8, and few-shot works by giving multiple examples, and then a final in- put example, where the model is expected to pre- dict the output. However, such standard few-shot promptings, in which the LLM is given in-context examples of input–output pairs in front of test-time examples, have not yet proved sufficient to achieve high performance on challenging tasks such as mathematical reasoning (Rae et al., 2021). Chain-of-thought prompting (CoT) (Wei et al., 2022) leverages intermediate natural language ra- tionales as prompts to enable LLMs to first generate reasoning chains and then predict an answer for an input question. For example, a CoT prompt for solving the math word problem could be Question: Roger has 5 tennis balls. He buys 2 more cans of tennis balls. Each can has 3 tennis balls. Then, how many tennis balls does Roger have now? Answer: Roger started with 5 balls. 2 cans of 3 tennis balls each are 6 tennis balls. 5 + 6 = 11. The answer is 11. Apart from Kojima et al. (2022) showing that LLMs are decent zero-shot reasoners when given the “Let’s think step by step!” prompt, most of the recent work has focused on how to improve chain- of-thought reasoning under the few-shot setting. This work is mainly divided into two parts, (i) se- lecting better in-context examples and (ii) creating better reasoning chains. 5.1 In-context"
+        },
+        {
+          "hybrid_rank": 8,
+          "chunk_id": "2212.10535_chunk_30",
+          "is_gold": false,
+          "section": "references",
+          "page": 15,
+          "word_count": 502,
+          "dense_rank": 14,
+          "bm25_rank": 10,
+          "dense_rrf": 0.013514,
+          "bm25_rrf": 0.014286,
+          "fused_score": 0.027799,
+          "text": "Section: references\n\nZhongli Li, Wenxuan Zhang, Chao Yan, Qingyu Zhou, Chao Li, Hongzhi Liu, and Yunbo Cao. 2022b. Seek- ing patterns, not just memorizing procedures: Con- trastive learning for solving math word problems. In Findings of the Association for Computational Lin- guistics (ACL), pages 2486–2496. Percy Liang, Rishi Bommasani, Tony Lee, Dimitris Tsipras, Dilara Soylu, Michihiro Yasunaga, Yian Zhang, Deepak Narayanan, Yuhuai Wu, Ananya Ku- mar, et al. 2022a. Holistic evaluation of language models. arXiv preprint arXiv:2211.09110. Percy Liang and Dan Klein. 2009. Online em for unsu- pervised models. In Proceedings of human language technologies: The 2009 annual conference of the North American chapter of the association for com- putational linguistics (NAACL), pages 611–619. Zhenwen Liang, Jipeng Zhang, Lei Wang, Wei Qin, Yunshi Lan, Jie Shao, and Xiangliang Zhang. 2022b. Mwp-bert: Numeracy-augmented pre-training for math word problem solving. In Findings of the As- sociation for Computational Linguistics (NAACL), pages 997–1009. Bill Yuchen Lin, Seyeon Lee, Rahul Khanna, and Xi- ang Ren. 2020. Birds have four legs?! numersense: Probing numerical commonsense knowledge of pre- trained language models. In Proceedings of the 2020 Conference on Empirical Methods in Natural Lan- guage Processing (EMNLP), pages 6862–6868. Xin Lin, Zhenya Huang, Hongke Zhao, Enhong Chen, Qi Liu, Hao Wang, and Shijin Wang. 2021. Hms: A hierarchical solver with dependency-enhanced under- standing for math word problem. In Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), pages 4232–4240. Wang Ling, Dani Yogatama, Chris Dyer, and Phil Blun- som. 2017. Program induction by rationale genera- tion: Learning to solve and explain algebraic word problems. In Proceedings of the 55th Annual Meet- ing of the Association for Computational Linguistics (ACL), pages 158–167. Jiachang Liu, Dinghan Shen, Yizhe Zhang, William B Dolan, Lawrence Carin, and Weizhu Chen. 2022a. What makes good in-context examples for gpt-3? In Proceedings of Deep Learning Inside Out (Dee- LIO 2022): The 3rd Workshop on Knowledge Extrac- tion and Integration for Deep Learning Architectures, pages 100–114. Qian Liu, Bei Chen, Jiaqi Guo, Morteza Ziyadi, Zeqi Lin, Weizhu Chen, and Jian-Guang Lou. 2022b. TAPEX: Table pre-training via learning a neural SQL executor. In International Conference on Learning Representations. Qianying Liu, Wenyu Guan, Sujian Li, Fei Cheng, Daisuke Kawahara, and Sadao Kurohashi. 2020. Re- verse operation based data augmentation for solving math word problems. IEEE Transactions on Audio, Speech and Language Processing. Qianying Liu, Wenyv Guan, Sujian Li, and Daisuke Kawahara. 2019a. Tree-structured decoding for solv- ing math word problems. In Proceedings of the 2019 conference on empirical methods in natural language processing and the 9th international joint conference on natural language processing (EMNLP-IJCNLP), pages 2370–2379. Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Man- dar Joshi, Danqi Chen, Omer Levy, Mike Lewis, Luke Zettlemoyer, and Veselin Stoyanov. 2019b. Roberta: A robustly optimized bert pretraining ap- proach. Proceedings of the 2019 Conference of the North American Chapter of the Association for Com- putational Linguistics: Human Language Technolo- gies (NAACL-HLT). Sarah Loos, Geoffrey Irving, Christian Szegedy, and Cezary Kaliszyk. 2017. Deep network guided proof search. arXiv preprint arXiv:1701.06972. Pan"
+        }
+      ],
+      "official_global_ranks": {
+        "dense": {
+          "first_gold_rank": 154,
+          "all_gold_rank": 154
+        },
+        "bm25": {
+          "first_gold_rank": 87,
+          "all_gold_rank": 87
+        },
+        "hybrid_rrf": {
+          "first_gold_rank": 128,
+          "all_gold_rank": 128
+        }
+      },
+      "classification": {
+        "primary": "2. BM25 lexical retrieval weakness",
+        "secondary": [
+          "1. Dense semantic retrieval weakness",
+          "4. Chunk boundary or oversized-chunk problem",
+          "6. Table-structure loss"
+        ]
+      }
+    },
+    "2212.10535_q04": {
+      "paper_id": "2212.10535",
+      "type": "figure_specific",
+      "answerable": true,
+      "question": "What two input modalities make up a geometry problem solving (GPS) problem as illustrated in Figure 2 and described in Section 2?",
+      "expected_answer": "A textual description and a diagram.",
+      "spans": [
+        {
+          "gold_role": "gold_direct",
+          "start": 8349,
+          "end": 8440,
+          "section": "methods",
+          "page": 2,
+          "match_type": "exact_normalized",
+          "quote": "As shown in Figure 2, a geom- etry problem consists of a textual description and a diagram.",
+          "candidate_chunk_ids": [
+            "2212.10535_chunk_4"
+          ],
+          "dense_best_rank": 42,
+          "bm25_best_rank": 1,
+          "hybrid_best_rank": 12
+        },
+        {
+          "gold_role": "gold_supporting",
+          "start": 8441,
+          "end": 8609,
+          "section": "methods",
+          "page": 2,
+          "match_type": "exact_normalized",
+          "quote": "The multimodal inputs describe the entities, attributes, and relationships of geometric elements, and the goal is to find the numeric solu- tion to an unknown variable.",
+          "candidate_chunk_ids": [
+            "2212.10535_chunk_4"
+          ],
+          "dense_best_rank": 42,
+          "bm25_best_rank": 1,
+          "hybrid_best_rank": 12
+        }
+      ],
+      "cutoff_satisfaction": {
+        "@1": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@3": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@5": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@8": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        },
+        "@10": {
+          "dense": false,
+          "bm25": true,
+          "hybrid_rrf": false
+        }
+      },
+      "gold_chunks_rrf": [
+        {
+          "chunk_id": "2212.10535_chunk_4",
+          "section": "methods",
+          "page": 2,
+          "word_count": 502,
+          "dense_rank": 42,
+          "dense_score": 0.572897,
+          "bm25_rank": 1,
+          "bm25_score": 19.361614,
+          "dense_rrf": 0.009804,
+          "bm25_rrf": 0.016393,
+          "fused_score_calc": 0.026197,
+          "fused_score_logged": 0.026197,
+          "hybrid_rank": 12,
+          "text": "Section: methods\n\nNeural Networks (§3) Seq2Seq-based (§3.1) E.g., DNS (Wang et al., 2017), AnsRat (Ling et al., 2017) Graph-based (§3.2) E.g., GTS (Xie and Sun, 2019), Graph2Tree (Li et al., 2020b) Attention-based (§3.3) E.g., Math-EN (Wang et al., 2018a), GROUP-ATT (Li et al., 2019) Other (§3.4) E.g., CNNTP (Loos et al., 2017), MathDQN (Wang et al., 2018b) Pre-trained Language Models (§4) Self-Supervised Learning (§4.1) E.g., GenBERT (Geva et al., 2020), Minerva (Lewkowycz et al., 2022) Task-specific Fine-tuning (§4.2) E.g., Scratchpad (Nye et al., 2021), Bhaskara (Mishra et al., 2022a) In-context Learning (§5) Example Selection (§5.1) E.g., Few-shot-CoT (Wei et al., 2022), PromptPG (Lu et al., 2022b) High-quality Chains (§5.2) E.g., Self-Consistency (Wang et al., 2023), Least-to-most (Zhou et al., 2023) Figure 1: Taxonomy of deep learning for mathematical reasoning. The associated tasks are elaborated in §2, with a comprehensive dataset list found in §A. Deep learning methods are further discussed in §3, §4, and §5. (§3), pre-trained language models (§4), and recent in-context learning for large language models (§5). We also analyze existing benchmarks and find that there is less focus on multi-modal and low- resource settings (§6.1). Our evidence-based stud- ies suggest that current numeracy representations are insufficient and deep learning methods are in- consistent for mathematical reasoning (§6.2). Fol- lowing this, we suggest future research directions related to generalization and robustness, trustwor- thy reasoning, learning from feedback, and multi- modal mathematical reasoning (§7). 2 Mathematical Reasoning Tasks In this section, we briefly introduce different tasks for mathematical reasoning. A detailed summary and discussion of commonly used datasets can be found in Table 7 and Appendix A. Math Word Problem Solving. Developing algo- rithms to automatically solve math word problems (MWPs) has been of interest to NLP researchers for decades (Feigenbaum et al., 1963; Bobrow, 1964). An example of a MWP is shown in Table 1. A ques- tion involves four basic arithmetic operations with single or multiple operation steps. The challenge posed by MWPs lies in the need for language com- Question: Bod has 2 apples and David has 5 apples. How many apples do they have in total? Rationale: x = 2 + 5 Solution: 7 Table 1: A typical math word problem. prehension, semantic parsing, and the application of multiple mathematical reasoning skills. Theorem Proving. Automating theorem proving is a long-standing challenge in AI (Newell et al., 1957; Feigenbaum et al., 1963). The problem is to demonstrate the truth of a mathematical claim (a theorem) through a sequence of logical argu- ments (a proof). Theorem proving tests various skills, such as choosing effective multi-step strate- gies, using background knowledge, and performing symbolic manipulations. Geometry Problem Solving. Automated geome- try problem solving (GPS) is also a long-standing mathematical reasoning task (Gelernter et al., 1960; Wen-Tsun, 1986). As shown in Figure 2, a geom- etry problem consists of a textual description and a diagram. The multimodal inputs describe the entities, attributes, and relationships of geometric elements, and the goal is to find the numeric solu- tion to an unknown variable."
+        }
+      ],
+      "top_8_hybrid_chunks": [
+        {
+          "hybrid_rank": 1,
+          "chunk_id": "2212.10535_chunk_44",
+          "is_gold": false,
+          "section": "references",
+          "page": 22,
+          "word_count": 502,
+          "dense_rank": 5,
+          "bm25_rank": 3,
+          "dense_rrf": 0.015385,
+          "bm25_rrf": 0.015873,
+          "fused_score": 0.031258,
+          "text": "Section: references\n\nacross ITPs, consisting of 488 problem statements sourced from mathematical competitions. Other resources provide proxy environments or tasks. For example, INT (Wu et al., 2021c) pro- vide a synthetic proving environment to measure six different types of generalization. Li et al. con- struct IsarStep using the Isabelle Archive of Formal Proofs, and propose a task of filling in a missing in- termediate proposition. Early applications of deep learning for formal theorem proving focus on se- lecting relevant premises (Alemi et al., 2016). Informal theorem proving presents an alternative medium for theorem proving, in which statements and proofs are written in the mixture of natural lan- guage and symbols used in “standard” mathematics (e.g., in LATEX), and are checked for correctness by humans. Early work focuses on selecting relevant premises (Ferreira and Freitas, 2020b,a). Welleck et al. (2021) develop NaturalProofs, a large-scale dataset of 32k informal mathematical theorems, definitions, and proofs, and provide a benchmark for premise selection via retrieval and generation tasks. Welleck et al. (2022a) adapt NaturalProofs for full proof generation, and provide a human eval- uation protocol and proxy automatic metrics. An emerging area of research aims to combine elements of informal and formal theorem proving. For example, Wu et al. (2022b) explore translat- ing informal statements into formal statements, while Jiang et al. (2022a) release a new version of the miniF2F benchmark augmented with infor- mal statements and proofs, which we refer to as miniF2F+informal. Jiang et al. (2022a) explore translating provided (or generated) informal proofs into formal proofs. A.3 Geometry Problem Solving Automated geometry problem solving (GPS) is also a long-standing AI task in mathematical reasoning research (Gelernter et al., 1960; Wen-Tsun, 1986; Chou et al., 1996; Ye et al., 2008) and has attracted much attention in recent years. Different from a math word problem, a geometry problem consists of a textual description in natural language and a geometric diagram. As shown in Figure 2, the mul- timodal inputs describe the entities, attributes, and relationships of geometric elements, and the goal is to find the numeric solution to an unknown vari- able. GPS is a challenging task for deep learning methods due to the complex skills it requires. It involves the ability to parse multimodal informa- tion, perform symbolic abstraction, utilize theorem knowledge, and conduct quantitative reasoning. Some early datasets are proposed to facilitate research in this domain (Seo et al., 2015; Alvin et al., 2017; Sachan et al., 2017; Sachan and Xing, 2017). However, these datasets are relatively small or not publicly available, which limits the devel- opment of deep learning methods. In response to this limitation, Lu et al. create the Geometry3K dataset, which consists of 3,002 multi-choice geom- etry problems with unified logic form annotations for the multimodal inputs. More recently, larger- scale datasets such as GeoQA (Chen et al., 2021a), GeoQA+ (Cao and Xiao, 2022), and UniGeo (Chen et al., 2022a) have been introduced and are anno- tated with programs that can be learned by neural solvers and executed to obtain the"
+        },
+        {
+          "hybrid_rank": 2,
+          "chunk_id": "2212.10535_chunk_5",
+          "is_gold": false,
+          "section": "methods",
+          "page": 3,
+          "word_count": 502,
+          "dense_rank": 3,
+          "bm25_rank": 6,
+          "dense_rrf": 0.015873,
+          "bm25_rrf": 0.015152,
+          "fused_score": 0.031025,
+          "text": "Section: methods\n\nA D B C Question: In triangle ABC, AD = 3 and BD = 14. Find CD. Choices: (A) 6.0 (B) 6.5 (C) 7.0 (D) 8.5 Answer: (B) 6.5 Figure 2: An example of geometry problems. Math Question Answering. There is a wide range of question answering (QA) benchmarks that center around mathematical reasoning, which we refer to as math question answering (MathQA). For exam- ple, DROP (Dua et al., 2019) is a MathQA dataset that requires discrete reasoning to answer questions such as “Which kicker kicked the most field goals?” over the content of paragraphs. 3 Neural Networks for Mathematical Reasoning Neural networks have become a popular tool in the field of mathematical reasoning, mirroring their success in NLP. In recent years, a number of dif- ferent neural network architectures have been pro- posed for mathematical reasoning tasks, including Seq2Seq-based networks, graph-based networks, and attention-based networks. These methods are outlined in more detail in Table 8 in the Appendix. 3.1 Seq2Seq-based Networks for Math Sequence-to-sequence (Seq2Seq) (Sutskever et al., 2014) neural networks have been successfully ap- plied to mathematical reasoning tasks, such as math word problem solving (Wang et al., 2017), theorem proving (Yang and Deng, 2019), geometry prob- lem solving (Robaidek et al., 2018), and math ques- tion answering (Tafjord et al., 2019). A Seq2Seq model uses an encoder-decoder architecture and usually formalizes mathematical reasoning as a se- quence generation task. The basic idea behind this approach is to map an input sequence (e.g. a math- ematical problem) to an output sequence (e.g. an equation, program, and proof). Common encoders and decoders include Long Short Term Memory network (LSTM) (Hochreiter and Schmidhuber, 1997), Gated Recurrent Unit (GRU) (Cho et al., 2014), and their bidirectional variants: BiLSTM and BiGRU. A large amount of work has shown the performance advantage of Seq2Seq models over previous statistical learning approaches (Ling et al., 2017; Wang et al., 2018a; Huang et al., 2018; Wang et al., 2019; Li et al., 2019). 3.2 Graph-based Networks for Math Seq2Seq approaches show their advantages of gen- erating mathematical expressions without relying on hand-crafted features. It is noteworthy that mathematical expressions can be represented as tree-based structures, such as abstract syntax trees (ASTs) and graph-based structures, which capture the structural information in the expressions. How- ever, Seq2Seq methods do not explicitly this im- portant information. To address this limitation, graph-based neural networks have been developed to explicitly model the structure within expres- sions. Sequence-to-tree (Seq2Tree) models explic- itly model the tree structure when encoding the output sequences (Xie and Sun, 2019; Wu et al., 2020; Zaporojets et al., 2021; Qin et al., 2021). For example, Liu et al. (2019a) devise a Seq2Tree model to better use information from an equation’s AST. Seq2DAG (Cao et al., 2021), instead, applies a sequence-to-graph (Seq2Graph) framework when generating the equations since the graph decoder is able to extract complex relationships among mul- tiple variables. The graph-based information can also be embedded when encoding the input mathe- matical sequences (Zhang et al.,"
+        },
+        {
+          "hybrid_rank": 3,
+          "chunk_id": "2212.10535_chunk_2",
+          "is_gold": false,
+          "section": "introduction",
+          "page": 1,
+          "word_count": 447,
+          "dense_rank": 7,
+          "bm25_rank": 5,
+          "dense_rrf": 0.014925,
+          "bm25_rrf": 0.015385,
+          "fused_score": 0.03031,
+          "text": "Section: introduction\n\n“The study of mathematics, like the Nile, begins in minuteness but ends in magnificence.” — Charles Caleb Colton, English writer Mathematical reasoning is a key aspect of hu- man intelligence that enables us to comprehend and make decisions based on numerical data and lan- guage. It is applicable in various fields, including science, engineering, finance, and everyday life, and encompasses a range of abilities, from basic skills such as pattern recognition and numerical operations to more advanced skills like problem- solving, logical reasoning, and abstract thinking. The development of artificial intelligence (AI) sys- tems capable of solving math problems and proving theorems in language has been a long-standing fo- cus of research in the fields of machine learning and ∗denotes co-senior authors. natural language processing (NLP), dating back to the 1960s (Feigenbaum et al., 1963; Bobrow, 1964). In recent years, there has been a surge of interest in this area: for instance, the number of papers has grown from approximately 10 in 2018 to 66 in 2022 (see Figure 3 in the Appendix). As deep learning continues to revolutionize NLP tasks such as question answering and machine translation (Sutskever et al., 2014; Devlin et al., 2019), it has also made significant strides in the field of mathematical reasoning (Wang et al., 2017; Yang and Deng, 2019; Geva et al., 2020; Wei et al., 2022). However, despite the impressive capabilities of these models, there is still a lack of a clear tax- onomy of the different types of mathematical rea- soning tasks and the specific capabilities required of deep learning models to solve them. Previous literature has been limited to the dis- cussion of specific aspects, such as solving math word problems (Bhattacharya, 2017; Zhang et al., 2019; Ughade and Kumbhar, 2019), representing numbers representation (Thawani et al., 2021), or solving informal problems (Meadows and Freitas, 2022). Additionally, with the recent advancements in large language models like GPT-3 (Brown et al., 2020), there is a growing need to understand the capabilities and limitations of these models in the context of mathematical reasoning. This is where a comprehensive survey of this rapidly advanc- ing domain becomes crucial, as it can provide an overview of the current state and limitations of the field, and indicate further research areas. In this paper, we survey over 180 papers from the NLP and AI communities in the field of deep learn- ing for mathematical reasoning. We study various types of mathematical reasoning problems, such as math word problems, theorem proving, geome- try problem solving, math question answering, and other quantitative problems (§2, §A). Additionally, we explore different deep learning architectures for mathematical reasoning, including neural networks arXiv:2212.10535v2 [cs.AI] 22 Jun 2023"
+        },
+        {
+          "hybrid_rank": 4,
+          "chunk_id": "2212.10535_chunk_7",
+          "is_gold": false,
+          "section": "methods",
+          "page": 4,
+          "word_count": 502,
+          "dense_rank": 9,
+          "bm25_rank": 8,
+          "dense_rrf": 0.014493,
+          "bm25_rrf": 0.014706,
+          "fused_score": 0.029199,
+          "text": "Section: methods\n\n3.4 Other Neural Networks for Math Deep learning approaches to mathematical rea- soning tasks can also make use of other neural networks, such as convolutional neural networks (CNN) and multimodal networks. Some work en- codes the input text using a convolutional neural network architecture, giving the model the ability to capture long-term relationships between sym- bols in the input (Gehring et al., 2017; Wang et al., 2018a,a; Robaidek et al., 2018; Alemi et al., 2016; Loos et al., 2017). For example, the first applica- tion of deep neural networks for theorem proving is proposed in (Alemi et al., 2016), which relies on convolutional networks for premise selection. Multimodal mathematical reasoning tasks, such as geometry problem solving and diagram-based mathematical reasoning, are formalized as visual question answer (VQA) problems (Kafle et al., 2018; Chen et al., 2021a; Lu et al., 2021b). In this domain, visual inputs are encoded using ResNet (He et al., 2016) or Faster-RCNN (Ren et al., 2015), while textual representations are obtained via GRU or LTSM. Subsequently, the joint representation is learned using multimodal fusion models, such as BAN (Kim et al., 2018), FiLM (Perez et al., 2018), and DAFA (Gao et al., 2019). Other deep neural network structures can also be used in mathematical reasoning. A Graph Neural Network (GNN) is employed for geometry prob- lem parsing in Zhang et al. (2022), taking advan- tage of its success in spatial reasoning. WaveNet has been applied to theorem proving (Loos et al., 2017; Bansal et al., 2019), due to its ability to ad- dress longitudinal time-series data. Furthermore, Transformers are found to outperform GRU in gen- erating mathematical equations in DDT (Meng and Rumshisky, 2019). Finally, MathDQN (Wang et al., 2018b) is the first work to explore reinforcement learning for math word problem solving, taking advantage of its strong search capabilities. 4 Pre-trained Language Models for Mathematical Reasoning Pre-trained language models (Devlin et al., 2019; Radford et al., 2020; Brown et al., 2020) have demonstrated remarkable performance gains on a wide range of NLP tasks. By pre-training on a large corpus of text, the models learn valuable world knowledge (Guu et al., 2020), which could be applied to downstream tasks. Similar ideas can be applied to math-related problems, and previous work has shown the promising performance of pre- trained language models in answering math word problems (Kim et al., 2020), assisting with theorem proving (Wu et al., 2022b), as well as solving other mathematical tasks (Charton, 2022). However, though large language models excel in modeling natural language, there are several challenges to using them for mathematical reason- ing. First, pre-trained language models are not specifically trained on mathematical data. This likely contributes to them being less proficient in math-related tasks compared to natural language tasks. There is also less mathematical or scien- tific data available for large-scale pre-training com- pared to text data. Second, the size of pre-trained models continues to grow, making it expensive to train the entire model from scratch for specific downstream tasks. Additionally, downstream"
+        },
+        {
+          "hybrid_rank": 5,
+          "chunk_id": "2212.10535_chunk_11",
+          "is_gold": false,
+          "section": "methods",
+          "page": 6,
+          "word_count": 502,
+          "dense_rank": 16,
+          "bm25_rank": 4,
+          "dense_rrf": 0.013158,
+          "bm25_rrf": 0.015625,
+          "fused_score": 0.028783,
+          "text": "Section: methods\n\n4.2 Task-specific Fine-tuning for Math Task-specific fine-tuning is a technique to improve the performance of a pre-trained language model on a specific task. This is also a common prac- tice when there is not enough data for training the large models from scratch. As shown in Table 3, existing work fine-tunes pre-trained language mod- els on a variety of downstream tasks, such as math word problems (Kim et al., 2020; Shen et al., 2021), MathQA (Zhao et al., 2022), geometry problem solving (Lu et al., 2021a), linear algebra (Charton, 2022), and theorem proving (Welleck et al., 2022a). Apart from fine-tuning the model parameters, some work also uses pre-trained language models as en- coders and ensembles them with other modules for downstream tasks (Lu et al., 2021b). 5 In-context Learning for Mathematical Reasoning Large language models (LLMs), such as GPT- 3 (Brown et al., 2020), have recently revolutionized the field of natural language processing (NLP), es- pecially on account of their powerful few-shot in- context learning capabilities (Brown et al., 2020). In-context Learning (ICL) enables LLMs to per- form target tasks by providing some task examples as conditions at inference time, without updating model parameters (Radford et al., 2020; Brown et al., 2020). ICL allows users to quickly build models for new use cases without worrying about fine-tuning and storing a large amount of new pa- rameters for each task, so it is widely used in few- shot settings nowadays (Min et al., 2022). An in-context example typically contains an input-output pair with some prompt words, e.g., Please select the largest number from the list. In- put: [2, 4, 1, 5, 8]. Output: 8, and few-shot works by giving multiple examples, and then a final in- put example, where the model is expected to pre- dict the output. However, such standard few-shot promptings, in which the LLM is given in-context examples of input–output pairs in front of test-time examples, have not yet proved sufficient to achieve high performance on challenging tasks such as mathematical reasoning (Rae et al., 2021). Chain-of-thought prompting (CoT) (Wei et al., 2022) leverages intermediate natural language ra- tionales as prompts to enable LLMs to first generate reasoning chains and then predict an answer for an input question. For example, a CoT prompt for solving the math word problem could be Question: Roger has 5 tennis balls. He buys 2 more cans of tennis balls. Each can has 3 tennis balls. Then, how many tennis balls does Roger have now? Answer: Roger started with 5 balls. 2 cans of 3 tennis balls each are 6 tennis balls. 5 + 6 = 11. The answer is 11. Apart from Kojima et al. (2022) showing that LLMs are decent zero-shot reasoners when given the “Let’s think step by step!” prompt, most of the recent work has focused on how to improve chain- of-thought reasoning under the few-shot setting. This work is mainly divided into two parts, (i) se- lecting better in-context examples and (ii) creating better reasoning chains. 5.1 In-context"
+        },
+        {
+          "hybrid_rank": 6,
+          "chunk_id": "2212.10535_chunk_18",
+          "is_gold": false,
+          "section": "methods",
+          "page": 9,
+          "word_count": 223,
+          "dense_rank": 1,
+          "bm25_rank": 21,
+          "dense_rrf": 0.016393,
+          "bm25_rrf": 0.012346,
+          "fused_score": 0.028739,
+          "text": "Section: methods\n\net al., 2022a). In the context of mathematical reasoning, feedback does not necessarily come from humans directly. The outcome of a theorem-proof engine (Jiang et al., 2021; Wu et al., 2021d, 2022c) or the execution result of model-generated scripts can also be used as the reward source (Polu and Sutskever, 2020). 7.4 Multi-modal Mathematical Reasoning In recent years, there has been growing interest in multi-modal mathematical reasoning, which in- volves using multiple sources of information, such as text, tables, natural images, and diagrams (Ka- hou et al., 2018; Kafle et al., 2018; Lu et al., 2021b, 2022b). However, currently available datasets in this domain tend to be small (Zhao et al., 2022), generated from templates (Kahou et al., 2018), or focus on specific topics (Lu et al., 2021a; Chen et al., 2022a). One line of current research involves applying VQA-based frameworks to analyze fig- ures and plots, but this approach can result in sig- nificant semantic gaps due to the fact that most VQA models are trained on natural images. One potential direction for future work is to enhance the ability of multi-modal mathematical reasoning systems to tackle more complex and realistic prob- lems. This may involve creating unified models for interpreting and integrating different modalities, as well as developing better evaluation benchmarks to assess the performance of these systems. 8"
+        },
+        {
+          "hybrid_rank": 7,
+          "chunk_id": "2212.10535_chunk_22",
+          "is_gold": false,
+          "section": "references",
+          "page": 11,
+          "word_count": 502,
+          "dense_rank": 6,
+          "bm25_rank": 15,
+          "dense_rrf": 0.015152,
+          "bm25_rrf": 0.013333,
+          "fused_score": 0.028485,
+          "text": "Section: references\n\nDaniel G Bobrow. 1964. Natural language input for a computer problem solving system. AI Technical Reports. Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. 2020. Language models are few-shot learners. Advances in Neural Information Processing Systems (NeurIPS), 33:1877–1901. Jie Cao and Jing Xiao. 2022. An augmented benchmark dataset for geometric question answering through dual parallel text encoding. In Proceedings of the 29th International Conference on Computational Lin- guistics (COLING), pages 1511–1520. Yixuan Cao, Feng Hong, Hongwei Li, and Ping Luo. 2021. A bottom-up dag structure extraction model for math word problems. In Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), pages 39–46. François Charton. 2022. Linear algebra with transform- ers. Transactions on Machine Learning Research. Jiaqi Chen, Tong Li, Jinghui Qin, Pan Lu, Liang Lin, Chongyu Chen, and Xiaodan Liang. 2022a. Unigeo: Unifying geometry logical reasoning via reformu- lating mathematical expression. In The 2022 Con- ference on Empirical Methods in Natural Language Processing (EMNLP). Jiaqi Chen, Jianheng Tang, Jinghui Qin, Xiaodan Liang, Lingbo Liu, Eric Xing, and Liang Lin. 2021a. Geoqa: A geometric question answering benchmark towards multimodal numerical reasoning. In Findings of the Association for Computational Linguistics (ACL), pages 513–523. Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. 2021b. Evaluating large lan- guage models trained on code. arXiv preprint arXiv:2107.03374. Wenhu Chen, Xueguang Ma, Xinyi Wang, and William W Cohen. 2022b. Program of thoughts prompting: Disentangling computation from reason- ing for numerical reasoning tasks. arXiv preprint arXiv:2211.12588. Wenhu Chen, Ming Yin, Max Ku, Elaine Wan, Xueguang Ma, Jianyu Xu, Tony Xia, Xinyi Wang, and Pan Lu. 2023. Theoremqa: A theorem- driven question answering dataset. arXiv preprint arXiv:2305.12524. Zhiyu Chen, Wenhu Chen, Charese Smiley, Sameena Shah, Iana Borova, Dylan Langdon, Reema Moussa, Matt Beane, Ting-Hao Huang, Bryan R Routledge, et al. 2021c. Finqa: A dataset of numerical reasoning over financial data. In Proceedings of the 2021 Con- ference on Empirical Methods in Natural Language Processing (EMNLP), pages 3697–3711. Zhiyu Chen, Shiyang Li, Charese Smiley, Zhiqiang Ma, Sameena Shah, and William Yang Wang. 2022c. Convfinqa: Exploring the chain of numerical rea- soning in conversational finance question answering. arXiv preprint arXiv:2210.03849. Ting-Rui Chiang and Yun-Nung Chen. 2019. Semantically-aligned equation generation for solving and reasoning math word problems. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computa- tional Linguistics: Human Language Technologies (NAACL-HLT), pages 2656–2668. Jaemin Cho, Jie Lei, Hao Tan, and Mohit Bansal. 2021. Unifying vision-and-language tasks via text genera- tion. In Proceedings of the 38th International Con- ference on Machine Learning (ICML), pages 1931– 1942. Kyunghyun Cho, Bart van Merrienboer Caglar Gul- cehre, Dzmitry Bahdanau, Fethi Bougares Holger Schwenk, and Yoshua Bengio. 2014. Learning phrase representations using rnn encoder–decoder for statistical machine translation. In Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP), pages 1724–1734. Shang-Ching Chou,"
+        },
+        {
+          "hybrid_rank": 8,
+          "chunk_id": "2212.10535_chunk_42",
+          "is_gold": false,
+          "section": "references",
+          "page": 21,
+          "word_count": 502,
+          "dense_rank": 21,
+          "bm25_rank": 2,
+          "dense_rrf": 0.012346,
+          "bm25_rrf": 0.016129,
+          "fused_score": 0.028475,
+          "text": "Section: references\n\n2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 0 10 20 30 40 50 60 70 Year Papers Figure 3: Estimated counts of annually published papers on deep learning for mathematical reasoning. This field has been experiencing rapid growth since 2018. A Mathematical Reasoning Datasets In this section, we will examine the various datasets currently available for the study of mathematical reasoning using deep learning methods. A sum- mary of the commonly used datasets in this field can be found in Table 7. A.1 Math Word Problem Solving Developing algorithms to solve math word prob- lems (MWPs) automatically has been an interest of NLP researchers for decades (Feigenbaum et al., 1963; Bobrow, 1964). A math word problem (also termed an algebraic or arithmetic word problem) describes a brief narrative that involves characters, entities, and quantities. The mathematical rela- tionship of an MWP can be modeled with a set of equations whose solution reveals the final answer to the question. A typical example is shown in Ta- ble 1. A question involves the four basic arithmetic operations of addition, subtraction, multiplication, and division with single or multiple operation steps. The challenge of MWPs for NLP systems lies in the need for language comprehension, semantic pars- ing, and multiple mathematical reasoning skills. Existing MWP datasets cover grade school prob- lems, which are crawled from online learning web- sites (Koncel-Kedziorski et al., 2015), collected from textbooks, or manually annotated by human workers (Patel et al., 2021). Early math word prob- lem datasets are relatively small or limited to a small number of operation steps (Hosseini et al., 2014; Kushman et al., 2014; Roy et al., 2015). Some recently curated datasets aim to increase problem diversity and difficulty levels. For ex- ample, Ape210K (Zhao et al., 2020) consists of 210k elementary math word problems, which is the largest publicly available. The problems in GSM8K (Cobbe et al., 2021) can involve up to 8 steps to solve. SVAMP (Patel et al., 2021) is a benchmark that tests the robustness of deep learning models to math word problems with simple variations. More recently built datasets involve modalities beyond text. For example, IconQA (Lu et al., 2021b) pro- vides an abstract diagram as a visual context, while TabMWP (Lu et al., 2022b) provides a tabular con- text for each problem. Most MWP datasets provide annotated equations as a rationale for the solution (e.g., Table 1). To improve the performance and interpretability of the learned solvers, MathQA (Tafjord et al., 2019) is annotated with precise operation programs, and MathQA-Python (Austin et al., 2021) is provided with specific Python programs instead. Another line of datasets annotates the problems with multi- step natural language solutions that are regarded as more human-readable (Ling et al., 2017; Cobbe et al., 2021; Lu et al., 2022b). Lila (Mishra et al., 2022a) annotates many of the previously mentioned MWP datasets with Python program rationales. A.2 Theorem Proving Recently, there has been increased interest in using language models for theorem proving in formal"
+        }
+      ],
+      "official_global_ranks": {
+        "dense": {
+          "first_gold_rank": 79,
+          "all_gold_rank": 79
+        },
+        "bm25": {
+          "first_gold_rank": 3,
+          "all_gold_rank": 3
+        },
+        "hybrid_rrf": {
+          "first_gold_rank": 20,
+          "all_gold_rank": 20
+        }
+      },
+      "classification": {
+        "primary": "1. Dense semantic retrieval weakness",
+        "secondary": [
+          "4. Chunk boundary or oversized-chunk problem",
+          "7. Figure/caption relationship loss",
+          "3. RRF fusion/ranking weakness"
+        ]
+      }
+    }
+  }
+}
