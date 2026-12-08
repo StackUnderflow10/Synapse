@@ -1,0 +1,1047 @@
+{
+  "phase0_consistency_check": {
+    "qa_06_total_selected": 17,
+    "qa_06_gold_unit_hits": 6,
+    "qa_06_cat_b_non_gold_chunk": 4,
+    "qa_06_cat_c_gold_chunk_irrelevant": 7,
+    "denominators": {
+      "stage1_chunk_precision": "|retained_chunks ∩ expected_chunks| / |retained_chunks|",
+      "stage1_chunk_recall": "|retained_chunks ∩ expected_chunks| / |expected_chunks|",
+      "stage2_unit_precision": "|selected_units ∩ gold_units_in_retrieved| / |selected_units|",
+      "stage2_unit_recall_within_retrieved": "|selected_units ∩ gold_units_in_retrieved| / |gold_units_in_retrieved|"
+    },
+    "verified": true
+  },
+  "live_ollama_calls": 10,
+  "examples": {
+    "qa_01": {
+      "question": "What is the overall architecture of the Transformer encoder and decoder stacks, including layer counts, sub-layers, and hidden dimensionality?",
+      "expected_chunks": [
+        "1706.03762_chunk_5"
+      ],
+      "gold_unit_ids_in_retrieved": [
+        "E1.S3",
+        "E1.S4",
+        "E1.S5",
+        "E1.S6",
+        "E1.S7",
+        "E1.S8",
+        "E1.S9",
+        "E1.S10",
+        "E1.S11",
+        "E1.S12"
+      ],
+      "unretrieved_gold_evidence": [],
+      "stage1_chunk_gate": {
+        "raw_response": "{\n     \"requirements\": [\n         {\"requirement_id\": \"R1\", \"requirement\": \"What is the overall architecture of the Transformer encoder and decoder stacks, including layer counts, sub-layers, and hidden dimensionality?\", \"selected_chunks\": [\"E1\"], \"status\": \"found\"}\n     ],\n     \"retained_chunks\": [\"E1\"],\n     \"rejected_chunks\": [\"E2\", \"E3\", \"E4\", \"E5\"]\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "requirement": "What is the overall architecture of the Transformer encoder and decoder stacks, including layer counts, sub-layers, and hidden dimensionality?",
+            "selected_chunks": [
+              "E1"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_eids": [
+          "E1"
+        ],
+        "retained_chunk_ids": [
+          "1706.03762_chunk_5"
+        ],
+        "rejected_eids": [
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "unknown_eids": [],
+        "chunk_precision": 1.0,
+        "chunk_recall": 1.0
+      },
+      "stage2_sentence_selection": {
+        "raw_response": "{\n     \"selections\": [{\"requirement_id\": \"R1\", \"evidence_units\": [\"E1.S2\"]}],\n     \"selected_evidence_units\": [\"E1.S2\"]\n}",
+        "per_requirement": [
+          {
+            "requirement_id": "R1",
+            "evidence_units": [
+              "E1.S2"
+            ]
+          }
+        ],
+        "valid_selected_ids": [
+          "E1.S2"
+        ],
+        "unknown_unit_ids": [],
+        "metrics": {
+          "total_units": 1,
+          "relevant_units": [],
+          "irrelevant_units": [
+            "E1.S2"
+          ],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 1.0,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "units": [
+          {
+            "unit_id": "E1.S2",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "start": 77,
+            "end": 290,
+            "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively."
+          }
+        ]
+      },
+      "stage3_expanded": {
+        "added_unit_ids": [],
+        "added_relevant_units": [],
+        "added_irrelevant_units": [],
+        "metrics": {
+          "total_units": 1,
+          "relevant_units": [],
+          "irrelevant_units": [
+            "E1.S2"
+          ],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 1.0,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "units": [
+          {
+            "unit_id": "E1.S2",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "root",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_5",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 3,
+            "start": 77,
+            "end": 290,
+            "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively."
+          }
+        ]
+      },
+      "single_stage_baseline": {
+        "condition_A": {
+          "total_units": 10,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S5",
+            "E1.S6",
+            "E1.S7",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11"
+          ],
+          "irrelevant_units": [
+            "E1.S2"
+          ],
+          "unit_precision": 0.9,
+          "unit_recall_within_retrieved": 0.9,
+          "irrelevant_unit_ratio": 0.1,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0,
+          "fact_coverage": "4/5"
+        },
+        "condition_B": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S5",
+            "E1.S6",
+            "E1.S7",
+            "E1.S8",
+            "E1.S9",
+            "E1.S10",
+            "E1.S11",
+            "E1.S12"
+          ],
+          "irrelevant_units": [
+            "E1.S2"
+          ],
+          "unit_precision": 0.9091,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.0909,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0,
+          "fact_coverage": "5/5",
+          "added_relevant_units": [
+            "E1.S12"
+          ],
+          "added_irrelevant_units": []
+        }
+      },
+      "exact_source_reconstruction": true
+    },
+    "qa_02": {
+      "question": "Why does the Transformer scale dot products by 1/sqrt(dk) in Scaled Dot-Product Attention?",
+      "expected_chunks": [
+        "1706.03762_chunk_6"
+      ],
+      "gold_unit_ids_in_retrieved": [
+        "E1.S13",
+        "E1.S14"
+      ],
+      "unretrieved_gold_evidence": [],
+      "stage1_chunk_gate": {
+        "raw_response": "{\n     \"requirements\": [\n         {\"requirement_id\": \"R1\", \"requirement\": \"Why does the Transformer scale dot products by 1/sqrt(dk) in Scaled Dot-Product Attention?\", \"selected_chunks\": [\"E1\"], \"status\": \"found\"}\n     ],\n     \"retained_chunks\": [\"E1\"],\n     \"rejected_chunks\": [\"E2\", \"E3\", \"E4\", \"E5\"]\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "requirement": "Why does the Transformer scale dot products by 1/sqrt(dk) in Scaled Dot-Product Attention?",
+            "selected_chunks": [
+              "E1"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_eids": [
+          "E1"
+        ],
+        "retained_chunk_ids": [
+          "1706.03762_chunk_6"
+        ],
+        "rejected_eids": [
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "unknown_eids": [],
+        "chunk_precision": 1.0,
+        "chunk_recall": 1.0
+      },
+      "stage2_sentence_selection": {
+        "raw_response": "{\n     \"selections\": [\n         {\"requirement_id\": \"R1\", \"evidence_units\": [\"E1.S12\", \"E1.S13\", \"E1.S14\", \"E1.S15\"]}\n     ],\n     \"selected_evidence_units\": [\"E1.S12\", \"E1.S13\", \"E1.S14\", \"E1.S15\"]\n}",
+        "per_requirement": [
+          {
+            "requirement_id": "R1",
+            "evidence_units": [
+              "E1.S12",
+              "E1.S13",
+              "E1.S14",
+              "E1.S15"
+            ]
+          }
+        ],
+        "valid_selected_ids": [
+          "E1.S12",
+          "E1.S13",
+          "E1.S14",
+          "E1.S15"
+        ],
+        "unknown_unit_ids": [],
+        "metrics": {
+          "total_units": 4,
+          "relevant_units": [
+            "E1.S13",
+            "E1.S14"
+          ],
+          "irrelevant_units": [
+            "E1.S12",
+            "E1.S15"
+          ],
+          "unit_precision": 0.5,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.5,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "units": [
+          {
+            "unit_id": "E1.S12",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1487,
+            "end": 1651,
+            "text": "While for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk [3]."
+          },
+          {
+            "unit_id": "E1.S13",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1652,
+            "end": 1817,
+            "text": "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients 4."
+          },
+          {
+            "unit_id": "E1.S14",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1818,
+            "end": 1881,
+            "text": "To counteract this effect, we scale the dot products by 1 √dk ."
+          },
+          {
+            "unit_id": "E1.S15",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.2.2",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1909,
+            "end": 2174,
+            "text": "Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively."
+          }
+        ]
+      },
+      "stage3_expanded": {
+        "added_unit_ids": [
+          "E1.S11",
+          "E1.S16"
+        ],
+        "added_relevant_units": [],
+        "added_irrelevant_units": [
+          "E1.S11",
+          "E1.S16"
+        ],
+        "metrics": {
+          "total_units": 6,
+          "relevant_units": [
+            "E1.S13",
+            "E1.S14"
+          ],
+          "irrelevant_units": [
+            "E1.S11",
+            "E1.S12",
+            "E1.S15",
+            "E1.S16"
+          ],
+          "unit_precision": 0.3333,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6667,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0
+        },
+        "units": [
+          {
+            "unit_id": "E1.S11",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1280,
+            "end": 1486,
+            "text": "While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code."
+          },
+          {
+            "unit_id": "E1.S12",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1487,
+            "end": 1651,
+            "text": "While for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk [3]."
+          },
+          {
+            "unit_id": "E1.S13",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1652,
+            "end": 1817,
+            "text": "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients 4."
+          },
+          {
+            "unit_id": "E1.S14",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 1,
+            "subsection": "3.2.1",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1818,
+            "end": 1881,
+            "text": "To counteract this effect, we scale the dot products by 1 √dk ."
+          },
+          {
+            "unit_id": "E1.S15",
+            "origin": "selected",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.2.2",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 1909,
+            "end": 2174,
+            "text": "Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively."
+          },
+          {
+            "unit_id": "E1.S16",
+            "origin": "expanded",
+            "unit_type": "prose",
+            "block_id": 2,
+            "subsection": "3.2.2",
+            "figure_attribution": null,
+            "chunk_id": "1706.03762_chunk_6",
+            "paper_id": "1706.03762",
+            "section": "model_architecture",
+            "page": 4,
+            "start": 2175,
+            "end": 2460,
+            "text": "On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding dv-dimensional 4To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1."
+          }
+        ]
+      },
+      "single_stage_baseline": {
+        "condition_A": {
+          "total_units": 2,
+          "relevant_units": [
+            "E1.S14"
+          ],
+          "irrelevant_units": [
+            "E1.S5"
+          ],
+          "unit_precision": 0.5,
+          "unit_recall_within_retrieved": 0.5,
+          "irrelevant_unit_ratio": 0.5,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0,
+          "fact_coverage": "1/3"
+        },
+        "condition_B": {
+          "total_units": 5,
+          "relevant_units": [
+            "E1.S13",
+            "E1.S14"
+          ],
+          "irrelevant_units": [
+            "E1.S4",
+            "E1.S5",
+            "E1.S6"
+          ],
+          "unit_precision": 0.4,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 1.0,
+          "fact_coverage": "3/3",
+          "added_relevant_units": [
+            "E1.S13"
+          ],
+          "added_irrelevant_units": [
+            "E1.S4",
+            "E1.S6"
+          ]
+        }
+      },
+      "exact_source_reconstruction": true
+    },
+    "qa_03": {
+      "question": "What is Multi-Head Attention, how many heads and per-head dimensions are used, and why is it beneficial over single-head attention?",
+      "expected_chunks": [
+        "1706.03762_chunk_6",
+        "1706.03762_chunk_7",
+        "1706.03762_chunk_7"
+      ],
+      "gold_unit_ids_in_retrieved": [
+        "E4.S15",
+        "E4.S16",
+        "E1.S3",
+        "E1.S4",
+        "E1.S6",
+        "E1.S7"
+      ],
+      "unretrieved_gold_evidence": [],
+      "stage1_chunk_gate": {
+        "raw_response": "{\n     \"requirements\": [\n         {\"requirement_id\": \"R1\", \"requirement\": \"What is Multi-Head Attention?\", \"selected_chunks\": [\"E1.S3\"], \"status\": \"found\"},\n         {\"requirement_id\": \"R2\", \"requirement\": \"How many heads and per-head dimensions are used?\", \"selected_chunks\": [\"E1.S6\", \"E1.S7\"], \"status\": \"found\"},\n         {\"requirement_id\": \"R3\", \"requirement\": \"Why is it beneficial over single-head attention?\", \"selected_chunks\": [\"E1.S4\", \"E1.S8\", \"E1.S9\", \"E1.S10\", \"E1.S11\"], \"status\": \"found\"}\n     ],\n     \"retained_chunks\": [\n         \"E1.S3\",\n         \"E1.S6\",\n         \"E1.S7\",\n         \"E1.S4\",\n         \"E1.S8\",\n         \"E1.S9\",\n         \"E1.S10\",\n         \"E1.S11\"\n     ],\n     \"rejected_chunks\": [\n         \"E2\",\n         \"E3\",\n         \"E4\",\n         \"E5\"\n     ]\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "requirement": "What is Multi-Head Attention?",
+            "selected_chunks": [
+              "E1.S3"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R2",
+            "requirement": "How many heads and per-head dimensions are used?",
+            "selected_chunks": [
+              "E1.S6",
+              "E1.S7"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R3",
+            "requirement": "Why is it beneficial over single-head attention?",
+            "selected_chunks": [
+              "E1.S4",
+              "E1.S8",
+              "E1.S9",
+              "E1.S10",
+              "E1.S11"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_eids": [],
+        "retained_chunk_ids": [],
+        "rejected_eids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "unknown_eids": [
+          "E1.S3",
+          "E1.S6",
+          "E1.S7",
+          "E1.S4",
+          "E1.S8",
+          "E1.S9",
+          "E1.S10",
+          "E1.S11"
+        ],
+        "chunk_precision": 0.0,
+        "chunk_recall": 0.0
+      },
+      "stage2_sentence_selection": {
+        "raw_response": "{\n     \"selections\": [\n         {\"requirement_id\": \"R1\", \"evidence_units\": [\"E1.S3\"]},\n         {\"requirement_id\": \"R2\", \"evidence_units\": [\"E1.S6\", \"E1.S7\"]},\n         {\"requirement_id\": \"R3\", \"evidence_units\": [\"E1.S4\", \"E1.S8\", \"E1.S9\", \"E1.S10\", \"E1.S11\"]}\n     ],\n     \"selected_evidence_units\": [\n         \"E1.S3\",\n         \"E1.S6\",\n         \"E1.S7\",\n         \"E1.S4\",\n         \"E1.S8\",\n         \"E1.S9\",\n         \"E1.S10\",\n         \"E1.S11\"\n     ]\n}",
+        "per_requirement": [
+          {
+            "requirement_id": "R1",
+            "evidence_units": [
+              "E1.S3"
+            ]
+          },
+          {
+            "requirement_id": "R2",
+            "evidence_units": [
+              "E1.S6",
+              "E1.S7"
+            ]
+          },
+          {
+            "requirement_id": "R3",
+            "evidence_units": [
+              "E1.S4",
+              "E1.S8",
+              "E1.S9",
+              "E1.S10",
+              "E1.S11"
+            ]
+          }
+        ],
+        "valid_selected_ids": [],
+        "unknown_unit_ids": [
+          "E1.S3",
+          "E1.S6",
+          "E1.S7",
+          "E1.S4",
+          "E1.S8",
+          "E1.S9",
+          "E1.S10",
+          "E1.S11"
+        ],
+        "metrics": {
+          "total_units": 0,
+          "relevant_units": [],
+          "irrelevant_units": [],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 0.0,
+          "gold_chunk_precision": 0.0,
+          "gold_chunk_recall": 0.0
+        },
+        "units": []
+      },
+      "stage3_expanded": {
+        "added_unit_ids": [],
+        "added_relevant_units": [],
+        "added_irrelevant_units": [],
+        "metrics": {
+          "total_units": 0,
+          "relevant_units": [],
+          "irrelevant_units": [],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 0.0,
+          "gold_chunk_precision": 0.0,
+          "gold_chunk_recall": 0.0
+        },
+        "units": []
+      },
+      "single_stage_baseline": {
+        "condition_A": {
+          "total_units": 3,
+          "relevant_units": [
+            "E1.S4",
+            "E1.S6",
+            "E1.S7"
+          ],
+          "irrelevant_units": [],
+          "unit_precision": 1.0,
+          "unit_recall_within_retrieved": 0.5,
+          "irrelevant_unit_ratio": 0.0,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 0.5,
+          "fact_coverage": "1.5/3"
+        },
+        "condition_B": {
+          "total_units": 6,
+          "relevant_units": [
+            "E1.S3",
+            "E1.S4",
+            "E1.S6",
+            "E1.S7"
+          ],
+          "irrelevant_units": [
+            "E1.S5",
+            "E1.S8"
+          ],
+          "unit_precision": 0.6667,
+          "unit_recall_within_retrieved": 0.6667,
+          "irrelevant_unit_ratio": 0.3333,
+          "gold_chunk_precision": 1.0,
+          "gold_chunk_recall": 0.5,
+          "fact_coverage": "2.5/3",
+          "added_relevant_units": [
+            "E1.S3"
+          ],
+          "added_irrelevant_units": [
+            "E1.S5",
+            "E1.S8"
+          ]
+        }
+      },
+      "exact_source_reconstruction": true
+    },
+    "qa_06": {
+      "question": "What datasets, optimizer, and learning rate schedule were used to train the Transformer models?",
+      "expected_chunks": [
+        "1706.03762_chunk_12",
+        "1706.03762_chunk_12"
+      ],
+      "gold_unit_ids_in_retrieved": [
+        "E4.S2",
+        "E4.S3",
+        "E4.S4",
+        "E4.S12",
+        "E4.S13",
+        "E4.S14"
+      ],
+      "unretrieved_gold_evidence": [],
+      "stage1_chunk_gate": {
+        "raw_response": "{\n   \"requirements\": [\n      {\n         \"requirement_id\": \"R1\",\n         \"requirement\": \"What datasets were used to train the Transformer models?\",\n         \"selected_chunks\": [\"E4.S3\", \"E5.S2\"],\n         \"status\": \"found\"\n      },\n      {\n         \"requirement_id\": \"R2\",\n         \"requirement\": \"What optimizer was used for training the Transformer models?\",\n         \"selected_chunks\": [\"E4.S11\"],\n         \"status\": \"found\"\n      },\n      {\n         \"requirement_id\": \"R3\",\n         \"requirement\": \"What learning rate schedule was used during training of the Transformer models?\",\n         \"selected_chunks\": [\"E4.S12\", \"E4.S13\"],\n         \"status\": \"found\"\n      }\n   ],\n   \"retained_chunks\": [\n      \"E4.S3\",\n      \"E5.S2\",\n      \"E4.S11\",\n      \"E4.S12\",\n      \"E4.S13\"\n   ],\n   \"rejected_chunks\": [\n      \"E1\",\n      \"E2\",\n      \"E3\",\n      \"E4\",\n      \"E5\"\n   ]\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "requirement": "What datasets were used to train the Transformer models?",
+            "selected_chunks": [
+              "E4.S3",
+              "E5.S2"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R2",
+            "requirement": "What optimizer was used for training the Transformer models?",
+            "selected_chunks": [
+              "E4.S11"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R3",
+            "requirement": "What learning rate schedule was used during training of the Transformer models?",
+            "selected_chunks": [
+              "E4.S12",
+              "E4.S13"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_eids": [],
+        "retained_chunk_ids": [],
+        "rejected_eids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "unknown_eids": [
+          "E4.S3",
+          "E5.S2",
+          "E4.S11",
+          "E4.S12",
+          "E4.S13"
+        ],
+        "chunk_precision": 0.0,
+        "chunk_recall": 0.0
+      },
+      "stage2_sentence_selection": {
+        "raw_response": "{\n     \"selections\": [\n         {\"requirement_id\": \"R1\", \"evidence_units\": [\"E4.S3\"]},\n         {\"requirement_id\": \"R2\", \"evidence_units\": []},\n         {\"requirement_id\": \"R3\", \"evidence_units\": [\"E4.S12\", \"E4.S13\"]}\n     ],\n     \"selected_evidence_units\": [\"E4.S3\", \"E4.S12\", \"E4.S13\"]\n}",
+        "per_requirement": [
+          {
+            "requirement_id": "R1",
+            "evidence_units": [
+              "E4.S3"
+            ]
+          },
+          {
+            "requirement_id": "R2",
+            "evidence_units": []
+          },
+          {
+            "requirement_id": "R3",
+            "evidence_units": [
+              "E4.S12",
+              "E4.S13"
+            ]
+          }
+        ],
+        "valid_selected_ids": [],
+        "unknown_unit_ids": [
+          "E4.S3",
+          "E4.S12",
+          "E4.S13"
+        ],
+        "metrics": {
+          "total_units": 0,
+          "relevant_units": [],
+          "irrelevant_units": [],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 0.0,
+          "gold_chunk_precision": 0.0,
+          "gold_chunk_recall": 0.0
+        },
+        "units": []
+      },
+      "stage3_expanded": {
+        "added_unit_ids": [],
+        "added_relevant_units": [],
+        "added_irrelevant_units": [],
+        "metrics": {
+          "total_units": 0,
+          "relevant_units": [],
+          "irrelevant_units": [],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 0.0,
+          "gold_chunk_precision": 0.0,
+          "gold_chunk_recall": 0.0
+        },
+        "units": []
+      },
+      "single_stage_baseline": {
+        "condition_A": {
+          "total_units": 17,
+          "relevant_units": [
+            "E4.S2",
+            "E4.S3",
+            "E4.S4",
+            "E4.S12",
+            "E4.S13",
+            "E4.S14"
+          ],
+          "irrelevant_units": [
+            "E2.S3",
+            "E2.S4",
+            "E2.S5",
+            "E2.S6",
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E4.S10",
+            "E4.S11"
+          ],
+          "unit_precision": 0.3529,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6471,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 1.0,
+          "fact_coverage": "3/3"
+        },
+        "condition_B": {
+          "total_units": 18,
+          "relevant_units": [
+            "E4.S2",
+            "E4.S3",
+            "E4.S4",
+            "E4.S12",
+            "E4.S13",
+            "E4.S14"
+          ],
+          "irrelevant_units": [
+            "E2.S2",
+            "E2.S3",
+            "E2.S4",
+            "E2.S5",
+            "E2.S6",
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E4.S10",
+            "E4.S11"
+          ],
+          "unit_precision": 0.3333,
+          "unit_recall_within_retrieved": 1.0,
+          "irrelevant_unit_ratio": 0.6667,
+          "gold_chunk_precision": 0.5,
+          "gold_chunk_recall": 1.0,
+          "fact_coverage": "3/3",
+          "added_relevant_units": [],
+          "added_irrelevant_units": [
+            "E2.S2"
+          ]
+        }
+      },
+      "exact_source_reconstruction": true
+    },
+    "qa_10": {
+      "question": "What linguistic behaviors do the attention visualizations in Figures 3, 4, and 5 illustrate in encoder self-attention layer 5 of 6?",
+      "expected_chunks": [
+        "1706.03762_chunk_23",
+        "1706.03762_chunk_24",
+        "1706.03762_chunk_25"
+      ],
+      "gold_unit_ids_in_retrieved": [
+        "E2.S1",
+        "E2.S2",
+        "E1.S1",
+        "E1.S2",
+        "E1.S3"
+      ],
+      "unretrieved_gold_evidence": [
+        {
+          "chunk_id": "1706.03762_chunk_24",
+          "section": "attention_visualizations",
+          "page": 14
+        }
+      ],
+      "stage1_chunk_gate": {
+        "raw_response": "{\n     \"requirements\": [\n         {\"requirement_id\": \"R1\", \"requirement\": \"What linguistic behaviors do the attention visualizations in Figures 3, 4, and 5 illustrate?\", \"selected_chunks\": [\"E2.S1\", \"E2.S2\", \"E2.S3\", \"E2.S4\", \"E2.S5\"], \"status\": \"found\"},\n         {\"requirement_id\": \"R2\", \"requirement\": \"What about encoder self-attention layer 5 of 6?\", \"selected_chunks\": [\"E1.S2\"], \"status\": \"found\"}\n     ],\n     \"retained_chunks\": [\"E1.S2\", \"E2.S1\", \"E2.S2\", \"E2.S3\", \"E2.S4\", \"E2.S5\"],\n     \"rejected_chunks\": [\"E3\", \"E4\", \"E5\"]\n}",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "requirement": "What linguistic behaviors do the attention visualizations in Figures 3, 4, and 5 illustrate?",
+            "selected_chunks": [
+              "E2.S1",
+              "E2.S2",
+              "E2.S3",
+              "E2.S4",
+              "E2.S5"
+            ],
+            "status": "found"
+          },
+          {
+            "requirement_id": "R2",
+            "requirement": "What about encoder self-attention layer 5 of 6?",
+            "selected_chunks": [
+              "E1.S2"
+            ],
+            "status": "found"
+          }
+        ],
+        "retained_eids": [],
+        "retained_chunk_ids": [],
+        "rejected_eids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "unknown_eids": [
+          "E1.S2",
+          "E2.S1",
+          "E2.S2",
+          "E2.S3",
+          "E2.S4",
+          "E2.S5"
+        ],
+        "chunk_precision": 0.0,
+        "chunk_recall": 0.0
+      },
+      "stage2_sentence_selection": {
+        "raw_response": "{\n     \"selections\": [\n         {\"requirement_id\": \"R1\", \"evidence_units\": [\"E2.S1\", \"E2.S2\", \"E2.S3\", \"E2.S4\", \"E2.S5\"]},\n         {\"requirement_id\": \"R2\", \"evidence_units\": [\"E1.S2\"]}\n     ],\n     \"selected_evidence_units\": [\"E1.S2\", \"E2.S1\", \"E2.S2\", \"E2.S3\", \"E2.S4\", \"E2.S5\"]\n}",
+        "per_requirement": [
+          {
+            "requirement_id": "R1",
+            "evidence_units": [
+              "E2.S1",
+              "E2.S2",
+              "E2.S3",
+              "E2.S4",
+              "E2.S5"
+            ]
+          },
+          {
+            "requirement_id": "R2",
+            "evidence_units": [
+              "E1.S2"
+            ]
+          }
+        ],
+        "valid_selected_ids": [],
+        "unknown_unit_ids": [
+          "E1.S2",
+          "E2.S1",
+          "E2.S2",
+          "E2.S3",
+          "E2.S4",
+          "E2.S5"
+        ],
+        "metrics": {
+          "total_units": 0,
+          "relevant_units": [],
+          "irrelevant_units": [],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 0.0,
+          "gold_chunk_precision": 0.0,
+          "gold_chunk_recall": 0.0
+        },
+        "units": []
+      },
+      "stage3_expanded": {
+        "added_unit_ids": [],
+        "added_relevant_units": [],
+        "added_irrelevant_units": [],
+        "metrics": {
+          "total_units": 0,
+          "relevant_units": [],
+          "irrelevant_units": [],
+          "unit_precision": 0.0,
+          "unit_recall_within_retrieved": 0.0,
+          "irrelevant_unit_ratio": 0.0,
+          "gold_chunk_precision": 0.0,
+          "gold_chunk_recall": 0.0
+        },
+        "units": []
+      },
+      "single_stage_baseline": {
+        "condition_A": {
+          "total_units": 6,
+          "relevant_units": [
+            "E1.S1",
+            "E1.S2"
+          ],
+          "irrelevant_units": [
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E5.S9"
+          ],
+          "unit_precision": 0.3333,
+          "unit_recall_within_retrieved": 0.4,
+          "irrelevant_unit_ratio": 0.6667,
+          "gold_chunk_precision": 0.3333,
+          "gold_chunk_recall": 0.3333,
+          "fact_coverage": "1/3"
+        },
+        "condition_B": {
+          "total_units": 11,
+          "relevant_units": [
+            "E1.S1",
+            "E1.S2",
+            "E1.S3"
+          ],
+          "irrelevant_units": [
+            "E4.S5",
+            "E4.S6",
+            "E4.S7",
+            "E4.S8",
+            "E4.S9",
+            "E5.S8",
+            "E5.S9",
+            "E5.S10"
+          ],
+          "unit_precision": 0.2727,
+          "unit_recall_within_retrieved": 0.6,
+          "irrelevant_unit_ratio": 0.7273,
+          "gold_chunk_precision": 0.3333,
+          "gold_chunk_recall": 0.3333,
+          "fact_coverage": "1/3",
+          "added_relevant_units": [
+            "E1.S3"
+          ],
+          "added_irrelevant_units": [
+            "E4.S5",
+            "E4.S9",
+            "E5.S8",
+            "E5.S10"
+          ]
+        }
+      },
+      "exact_source_reconstruction": true
+    }
+  }
+}
