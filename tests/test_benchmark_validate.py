@@ -1486,6 +1486,56 @@ class TestPaperSpecificTemporalValidation(unittest.TestCase):
         errors, _ = validate_files([p_short, p_other], pilot=True)
         self.assertEqual(errors, [])
 
+    def test_qa_generation_report_excluded_from_retrieval_discovery(self):
+        self._init_git()
+        papers = [
+            self._write_paper(f"2402.0000{i}", annotated_at="2026-12-01T10:00:00+00:00")
+            for i in range(1, 6)
+        ]
+        self._commit(papers, "Commit papers", "2026-12-01T12:00:00+00:00")
+
+        self._write_scoped_result(
+            "benchmark/outputs/qa_generation_exploratory/qa_eval_results.json",
+            "2026-12-02T12:00:00+00:00",
+            raw_payload={
+                "summary": {"experiment_type": "qa_generation_exploratory", "n_total_questions": 60},
+                "per_question": [],
+            },
+        )
+        self._write_scoped_result(
+            "benchmark/outputs/exploratory_paper_scoped_v2/gate1_v2_results.json",
+            "2026-12-04T12:00:00+00:00",
+            paper_ids=[f"2402.0000{i}" for i in range(1, 6)],
+        )
+
+        errors, summary = validate_files(papers, pilot=False)
+        self.assertEqual(errors, [])
+        checked = [p.replace("\\", "/") for p in summary["retrieval_outputs_checked"]]
+        self.assertNotIn("benchmark/outputs/qa_generation_exploratory/qa_eval_results.json", checked)
+        self.assertIn("benchmark/outputs/exploratory_paper_scoped_v2/gate1_v2_results.json", checked)
+
+    def test_unscoped_retrieval_results_json_still_detected(self):
+        self._init_git()
+        papers = [
+            self._write_paper(f"2402.0000{i}", annotated_at="2026-12-01T10:00:00+00:00")
+            for i in range(1, 6)
+        ]
+        self._commit(papers, "Commit papers", "2026-12-01T12:00:00+00:00")
+
+        self._write_scoped_result(
+            "benchmark/outputs/retrieval_results.json",
+            "2026-12-04T12:00:00+00:00",
+            raw_payload={"ok": True},
+        )
+
+        pilot_errors, pilot_summary = validate_files(papers[:2], pilot=True)
+        self.assertEqual(pilot_errors, [])
+        self.assertTrue(any("no identifiable paper scope" in w for w in pilot_summary["warnings"]))
+        self.assertTrue(any("retrieval_results.json" in p for p in pilot_summary["retrieval_outputs_checked"]))
+
+        full_errors, _ = validate_files(papers, pilot=False)
+        self.assertTrue(any("no identifiable paper scope" in e and "retrieval_results.json" in e for e in full_errors))
+
 
 if __name__ == "__main__":
     unittest.main()

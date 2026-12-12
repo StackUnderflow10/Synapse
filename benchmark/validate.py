@@ -188,6 +188,25 @@ def _extract_retrieval_paper_scope(path: str) -> tuple[set[str], str | None]:
     )
 
 
+def _is_qa_generation_report(path: str) -> bool:
+    """Return True if JSON matches the exploratory QA-generation report schema (not retrieval)."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        return False
+
+    if not isinstance(data, dict):
+        return False
+    if "rankings" in data or "gold_chunk_mappings" in data:
+        return False
+    summary = data.get("summary")
+    return isinstance(summary, dict) and summary.get("experiment_type") in {
+        "qa_generation_exploratory",
+        "qa_generation_prompt_ablation",
+    }
+
+
 def _find_benchmark_retrieval_outputs() -> list[dict]:
     patterns = [
         "benchmark/**/*retrieval*.json",
@@ -203,6 +222,8 @@ def _find_benchmark_retrieval_outputs() -> list[dict]:
             if norm_p in seen_paths:
                 continue
             seen_paths.add(norm_p)
+            if _is_qa_generation_report(p):
+                continue
             mtime = datetime.fromtimestamp(os.path.getmtime(p), tz=timezone.utc)
             paper_ids, scope_note = _extract_retrieval_paper_scope(p)
             found.append({
