@@ -1,0 +1,36 @@
+{
+  "updated_at_utc": "2026-12-20T15:15:26.753680+00:00",
+  "mapping_review": {
+    "total": 29,
+    "reviewed": 29,
+    "needs_followup": 0,
+    "pending": 0
+  },
+  "answer_review": {
+    "total": 180,
+    "reviewed": 180,
+    "needs_followup": 0,
+    "pending": 0
+  },
+  "answer_review_by_arm": {
+    "arm_a_v2_only": {
+      "total": 60,
+      "reviewed": 60,
+      "needs_followup": 0,
+      "pending": 0
+    },
+    "arm_b_v2_sidecar": {
+      "total": 60,
+      "reviewed": 60,
+      "needs_followup": 0,
+      "pending": 0
+    },
+    "arm_c_v2_budget_control": {
+      "total": 60,
+      "reviewed": 60,
+      "needs_followup": 0,
+      "pending": 0
+    }
+  },
+  "all_answer_reviews_complete": true
+}

@@ -1,0 +1,617 @@
+{
+  "experiment_dir": "benchmark\\outputs\\corrected_e2e_v2_sidecar_20261212_093957",
+  "exact_tokenizer_available": false,
+  "counting_method": "lexical_subword_proxy_v1",
+  "disclosure": "Exact local tokenizer for Qwen/Qwen2.5-3B-Instruct unavailable offline (OSError); using lexical_subword_proxy_v1 (NOT a model tokenizer).",
+  "tolerance_pct": 5.0,
+  "total_questions": 60,
+  "within_tolerance_count": 41,
+  "outside_tolerance_count": 19,
+  "mean_counts": {
+    "arm_a": 3254.7,
+    "arm_b_target": 3552.0,
+    "arm_c_actual": 3395.4
+  },
+  "per_question": [
+    {
+      "question_id": "2111.08647_q01",
+      "arm_a_count": 1549,
+      "arm_b_target_count": 1700,
+      "arm_c_actual_count": 1549,
+      "diff_c_minus_b": -151,
+      "pct_diff": -8.88,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2111.08647_q02",
+      "arm_a_count": 1940,
+      "arm_b_target_count": 2163,
+      "arm_c_actual_count": 1940,
+      "diff_c_minus_b": -223,
+      "pct_diff": -10.31,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2111.08647_q03",
+      "arm_a_count": 2116,
+      "arm_b_target_count": 2339,
+      "arm_c_actual_count": 2116,
+      "diff_c_minus_b": -223,
+      "pct_diff": -9.53,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2111.08647_q04",
+      "arm_a_count": 1817,
+      "arm_b_target_count": 1893,
+      "arm_c_actual_count": 1817,
+      "diff_c_minus_b": -76,
+      "pct_diff": -4.01,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2111.08647_q05",
+      "arm_a_count": 2452,
+      "arm_b_target_count": 2598,
+      "arm_c_actual_count": 2543,
+      "diff_c_minus_b": -55,
+      "pct_diff": -2.12,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2111.08647_q06",
+      "arm_a_count": 1677,
+      "arm_b_target_count": 1677,
+      "arm_c_actual_count": 1677,
+      "diff_c_minus_b": 0,
+      "pct_diff": 0.0,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2111.08647_q07",
+      "arm_a_count": 1620,
+      "arm_b_target_count": 1773,
+      "arm_c_actual_count": 1620,
+      "diff_c_minus_b": -153,
+      "pct_diff": -8.63,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2111.08647_q08",
+      "arm_a_count": 2167,
+      "arm_b_target_count": 2315,
+      "arm_c_actual_count": 2305,
+      "diff_c_minus_b": -10,
+      "pct_diff": -0.43,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2111.08647_q09",
+      "arm_a_count": 1945,
+      "arm_b_target_count": 2096,
+      "arm_c_actual_count": 1945,
+      "diff_c_minus_b": -151,
+      "pct_diff": -7.2,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2111.08647_q12",
+      "arm_a_count": 2199,
+      "arm_b_target_count": 2350,
+      "arm_c_actual_count": 2350,
+      "diff_c_minus_b": 0,
+      "pct_diff": 0.0,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2111.08647_q13",
+      "arm_a_count": 1792,
+      "arm_b_target_count": 2015,
+      "arm_c_actual_count": 2008,
+      "diff_c_minus_b": -7,
+      "pct_diff": -0.35,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2111.08647_q14",
+      "arm_a_count": 2311,
+      "arm_b_target_count": 2464,
+      "arm_c_actual_count": 2311,
+      "diff_c_minus_b": -153,
+      "pct_diff": -6.21,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2111.08647_q10",
+      "arm_a_count": 1046,
+      "arm_b_target_count": 1046,
+      "arm_c_actual_count": 1046,
+      "diff_c_minus_b": 0,
+      "pct_diff": 0.0,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2111.08647_q11",
+      "arm_a_count": 2132,
+      "arm_b_target_count": 2283,
+      "arm_c_actual_count": 2225,
+      "diff_c_minus_b": -58,
+      "pct_diff": -2.54,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2212.10535_q01",
+      "arm_a_count": 2437,
+      "arm_b_target_count": 3153,
+      "arm_c_actual_count": 2437,
+      "diff_c_minus_b": -716,
+      "pct_diff": -22.71,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q02",
+      "arm_a_count": 4140,
+      "arm_b_target_count": 4829,
+      "arm_c_actual_count": 4559,
+      "diff_c_minus_b": -270,
+      "pct_diff": -5.59,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q03",
+      "arm_a_count": 3850,
+      "arm_b_target_count": 4503,
+      "arm_c_actual_count": 3850,
+      "diff_c_minus_b": -653,
+      "pct_diff": -14.5,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q04",
+      "arm_a_count": 3269,
+      "arm_b_target_count": 3958,
+      "arm_c_actual_count": 3675,
+      "diff_c_minus_b": -283,
+      "pct_diff": -7.15,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q05",
+      "arm_a_count": 4343,
+      "arm_b_target_count": 5032,
+      "arm_c_actual_count": 5012,
+      "diff_c_minus_b": -20,
+      "pct_diff": -0.4,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2212.10535_q06",
+      "arm_a_count": 3897,
+      "arm_b_target_count": 4613,
+      "arm_c_actual_count": 4325,
+      "diff_c_minus_b": -288,
+      "pct_diff": -6.24,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q07",
+      "arm_a_count": 3343,
+      "arm_b_target_count": 4032,
+      "arm_c_actual_count": 3859,
+      "diff_c_minus_b": -173,
+      "pct_diff": -4.29,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2212.10535_q08",
+      "arm_a_count": 3423,
+      "arm_b_target_count": 4076,
+      "arm_c_actual_count": 3423,
+      "diff_c_minus_b": -653,
+      "pct_diff": -16.02,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q09",
+      "arm_a_count": 3744,
+      "arm_b_target_count": 4397,
+      "arm_c_actual_count": 4080,
+      "diff_c_minus_b": -317,
+      "pct_diff": -7.21,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q10",
+      "arm_a_count": 2544,
+      "arm_b_target_count": 2884,
+      "arm_c_actual_count": 2544,
+      "diff_c_minus_b": -340,
+      "pct_diff": -11.79,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q11",
+      "arm_a_count": 4222,
+      "arm_b_target_count": 4875,
+      "arm_c_actual_count": 4557,
+      "diff_c_minus_b": -318,
+      "pct_diff": -6.52,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q12",
+      "arm_a_count": 4141,
+      "arm_b_target_count": 4830,
+      "arm_c_actual_count": 4141,
+      "diff_c_minus_b": -689,
+      "pct_diff": -14.27,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q13",
+      "arm_a_count": 3042,
+      "arm_b_target_count": 3731,
+      "arm_c_actual_count": 3304,
+      "diff_c_minus_b": -427,
+      "pct_diff": -11.44,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2212.10535_q14",
+      "arm_a_count": 3293,
+      "arm_b_target_count": 4009,
+      "arm_c_actual_count": 3293,
+      "diff_c_minus_b": -716,
+      "pct_diff": -17.86,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2305.13062_q01",
+      "arm_a_count": 4362,
+      "arm_b_target_count": 4677,
+      "arm_c_actual_count": 4564,
+      "diff_c_minus_b": -113,
+      "pct_diff": -2.42,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2305.13062_q02",
+      "arm_a_count": 4464,
+      "arm_b_target_count": 5282,
+      "arm_c_actual_count": 5262,
+      "diff_c_minus_b": -20,
+      "pct_diff": -0.38,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2305.13062_q03",
+      "arm_a_count": 4699,
+      "arm_b_target_count": 5517,
+      "arm_c_actual_count": 5301,
+      "diff_c_minus_b": -216,
+      "pct_diff": -3.92,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2305.13062_q04",
+      "arm_a_count": 4299,
+      "arm_b_target_count": 5117,
+      "arm_c_actual_count": 5077,
+      "diff_c_minus_b": -40,
+      "pct_diff": -0.78,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2305.13062_q05",
+      "arm_a_count": 3590,
+      "arm_b_target_count": 3905,
+      "arm_c_actual_count": 3590,
+      "diff_c_minus_b": -315,
+      "pct_diff": -8.07,
+      "within_tolerance": false,
+      "note": "Chunk-granularity constraint: adding next whole V2 prose chunk (~500 words) would exceed Arm B target budget, so Arm C stopped below tolerance."
+    },
+    {
+      "question_id": "2305.13062_q06",
+      "arm_a_count": 4159,
+      "arm_b_target_count": 4977,
+      "arm_c_actual_count": 4921,
+      "diff_c_minus_b": -56,
+      "pct_diff": -1.13,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2305.13062_q07",
+      "arm_a_count": 5036,
+      "arm_b_target_count": 5854,
+      "arm_c_actual_count": 5728,
+      "diff_c_minus_b": -126,
+      "pct_diff": -2.15,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2305.13062_q08",
+      "arm_a_count": 4094,
+      "arm_b_target_count": 4614,
+      "arm_c_actual_count": 4582,
+      "diff_c_minus_b": -32,
+      "pct_diff": -0.69,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q01",
+      "arm_a_count": 3813,
+      "arm_b_target_count": 3889,
+      "arm_c_actual_count": 3813,
+      "diff_c_minus_b": -76,
+      "pct_diff": -1.95,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q02",
+      "arm_a_count": 3594,
+      "arm_b_target_count": 3670,
+      "arm_c_actual_count": 3594,
+      "diff_c_minus_b": -76,
+      "pct_diff": -2.07,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q03",
+      "arm_a_count": 4157,
+      "arm_b_target_count": 4281,
+      "arm_c_actual_count": 4157,
+      "diff_c_minus_b": -124,
+      "pct_diff": -2.9,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q04",
+      "arm_a_count": 3513,
+      "arm_b_target_count": 3637,
+      "arm_c_actual_count": 3513,
+      "diff_c_minus_b": -124,
+      "pct_diff": -3.41,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q05",
+      "arm_a_count": 3663,
+      "arm_b_target_count": 3701,
+      "arm_c_actual_count": 3663,
+      "diff_c_minus_b": -38,
+      "pct_diff": -1.03,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q06",
+      "arm_a_count": 3747,
+      "arm_b_target_count": 3865,
+      "arm_c_actual_count": 3747,
+      "diff_c_minus_b": -118,
+      "pct_diff": -3.05,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q07",
+      "arm_a_count": 3663,
+      "arm_b_target_count": 3787,
+      "arm_c_actual_count": 3663,
+      "diff_c_minus_b": -124,
+      "pct_diff": -3.27,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q08",
+      "arm_a_count": 2896,
+      "arm_b_target_count": 2934,
+      "arm_c_actual_count": 2896,
+      "diff_c_minus_b": -38,
+      "pct_diff": -1.3,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q09",
+      "arm_a_count": 3028,
+      "arm_b_target_count": 3108,
+      "arm_c_actual_count": 3028,
+      "diff_c_minus_b": -80,
+      "pct_diff": -2.57,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q10",
+      "arm_a_count": 3857,
+      "arm_b_target_count": 3937,
+      "arm_c_actual_count": 3922,
+      "diff_c_minus_b": -15,
+      "pct_diff": -0.38,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q11",
+      "arm_a_count": 4052,
+      "arm_b_target_count": 4128,
+      "arm_c_actual_count": 4052,
+      "diff_c_minus_b": -76,
+      "pct_diff": -1.84,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q12",
+      "arm_a_count": 3691,
+      "arm_b_target_count": 3729,
+      "arm_c_actual_count": 3691,
+      "diff_c_minus_b": -38,
+      "pct_diff": -1.02,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q13",
+      "arm_a_count": 3383,
+      "arm_b_target_count": 3421,
+      "arm_c_actual_count": 3383,
+      "diff_c_minus_b": -38,
+      "pct_diff": -1.11,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.01149_q14",
+      "arm_a_count": 2540,
+      "arm_b_target_count": 2616,
+      "arm_c_actual_count": 2540,
+      "diff_c_minus_b": -76,
+      "pct_diff": -2.91,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q01",
+      "arm_a_count": 4117,
+      "arm_b_target_count": 4165,
+      "arm_c_actual_count": 4117,
+      "diff_c_minus_b": -48,
+      "pct_diff": -1.15,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q02",
+      "arm_a_count": 3280,
+      "arm_b_target_count": 3328,
+      "arm_c_actual_count": 3280,
+      "diff_c_minus_b": -48,
+      "pct_diff": -1.44,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q03",
+      "arm_a_count": 3975,
+      "arm_b_target_count": 3975,
+      "arm_c_actual_count": 3975,
+      "diff_c_minus_b": 0,
+      "pct_diff": 0.0,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q04",
+      "arm_a_count": 3161,
+      "arm_b_target_count": 3214,
+      "arm_c_actual_count": 3161,
+      "diff_c_minus_b": -53,
+      "pct_diff": -1.65,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q05",
+      "arm_a_count": 2999,
+      "arm_b_target_count": 3034,
+      "arm_c_actual_count": 2999,
+      "diff_c_minus_b": -35,
+      "pct_diff": -1.15,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q06",
+      "arm_a_count": 3644,
+      "arm_b_target_count": 3644,
+      "arm_c_actual_count": 3644,
+      "diff_c_minus_b": 0,
+      "pct_diff": 0.0,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q07",
+      "arm_a_count": 3882,
+      "arm_b_target_count": 3976,
+      "arm_c_actual_count": 3882,
+      "diff_c_minus_b": -94,
+      "pct_diff": -2.36,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q08",
+      "arm_a_count": 3553,
+      "arm_b_target_count": 3553,
+      "arm_c_actual_count": 3553,
+      "diff_c_minus_b": 0,
+      "pct_diff": 0.0,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q09",
+      "arm_a_count": 2827,
+      "arm_b_target_count": 2827,
+      "arm_c_actual_count": 2827,
+      "diff_c_minus_b": 0,
+      "pct_diff": 0.0,
+      "within_tolerance": true,
+      "note": null
+    },
+    {
+      "question_id": "2402.02998_q10",
+      "arm_a_count": 3090,
+      "arm_b_target_count": 3125,
+      "arm_c_actual_count": 3090,
+      "diff_c_minus_b": -35,
+      "pct_diff": -1.12,
+      "within_tolerance": true,
+      "note": null
+    }
+  ]
+}

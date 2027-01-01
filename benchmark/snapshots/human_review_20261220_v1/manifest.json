@@ -1,0 +1,123 @@
+{
+  "snapshot_id": "human_review_20261220_v1",
+  "created_at_utc": "2026-12-23T16:50:23.758727+00:00",
+  "source_review_dir": "benchmark\\reviews\\human_review_20261212",
+  "source_experiment_dir": "benchmark\\outputs\\corrected_e2e_v2_sidecar_20261212_093957",
+  "model": "qwen2.5:3b",
+  "prompt_version": "QA_SYSTEM_PROMPT_v3",
+  "prompt_sha256": "c895b005b64ab3dd09290d02bba849596245c2a84e6ffd81d145826ee8380ff2",
+  "generation_options": {
+    "temperature": 0.1,
+    "top_p": 0.9,
+    "num_predict": 512,
+    "repeat_penalty": 1.1,
+    "seed": 42
+  },
+  "token_counter_method": "deterministic_subword_unit_proxy_v1",
+  "validation_status": {
+    "valid": true,
+    "mapping_errors": [],
+    "answer_errors": []
+  },
+  "review_completion_counts": {
+    "mapping_review": {
+      "total": 29,
+      "reviewed": 29,
+      "needs_followup": 0,
+      "pending": 0
+    },
+    "answer_review": {
+      "total": 180,
+      "reviewed": 180,
+      "needs_followup": 0,
+      "pending": 0
+    },
+    "answer_review_by_arm": {
+      "arm_a_v2_only": {
+        "total": 60,
+        "reviewed": 60,
+        "needs_followup": 0,
+        "pending": 0
+      },
+      "arm_b_v2_sidecar": {
+        "total": 60,
+        "reviewed": 60,
+        "needs_followup": 0,
+        "pending": 0
+      },
+      "arm_c_v2_budget_control": {
+        "total": 60,
+        "reviewed": 60,
+        "needs_followup": 0,
+        "pending": 0
+      }
+    },
+    "all_answer_reviews_complete": true
+  },
+  "decision": "do_not_promote_v3_1_sidecar_keep_v2_baseline",
+  "files": [
+    {
+      "filename": "mapping_annotations.csv",
+      "sha256": "ad11e1c7c03db275fe0bb3877d71b0b22322e575ab116e2207163f28b3ce93ee",
+      "size_bytes": 44850,
+      "row_count": 29,
+      "verified_against_original": true
+    },
+    {
+      "filename": "answer_annotations.csv",
+      "sha256": "3b44772e04dcdc4ca4c3e890b02c2e058e218dd41a0b1cbc51a6ecf319c9143c",
+      "size_bytes": 2969762,
+      "row_count": 180,
+      "verified_against_original": true
+    },
+    {
+      "filename": "annotation_validation_report.json",
+      "sha256": "67061c6466aead971515e92b64cbfd59dc794ebcda10e570f5027372911b8e4a",
+      "size_bytes": 957,
+      "row_count": null,
+      "verified_against_original": true
+    },
+    {
+      "filename": "anonymous_arm_mapping.json",
+      "sha256": "f65722b13f2e6f8726680514f2e6a8e460c60956d80e143b65a382748d7a5844",
+      "size_bytes": 7323,
+      "row_count": null,
+      "verified_against_original": true
+    },
+    {
+      "filename": "context_budget_audit.json",
+      "sha256": "e69e49f8bae1dd230562e16a1dac22854b7e9e976ee76dfa77d28c624f5a75c9",
+      "size_bytes": 19003,
+      "row_count": null,
+      "verified_against_original": true
+    },
+    {
+      "filename": "review_progress.json",
+      "sha256": "60c215b134517c915527a04719012930a1900c81fa479dbae948e25d9eace0b3",
+      "size_bytes": 741,
+      "row_count": null,
+      "verified_against_original": true
+    },
+    {
+      "filename": "reviewer_guide.md",
+      "sha256": "416908785ac5e52607fd8bce6a14b3e6c168424a516ab63f5fdd0b011fdd6a42",
+      "size_bytes": 1754,
+      "row_count": null,
+      "verified_against_original": true
+    },
+    {
+      "filename": "final_review_workflow_report.md",
+      "sha256": "0ee5bb2c5a7d09fe9beb929b42b42d6e1ea866ded672d549447709a24887c7d9",
+      "size_bytes": 5171,
+      "row_count": null,
+      "verified_against_original": true
+    },
+    {
+      "filename": "README.md",
+      "sha256": "94da19d5e19c642bba41e1429df744d16a6139e27a4e7890fecfa9984d9c4a80",
+      "size_bytes": 2510,
+      "row_count": null,
+      "verified_against_original": null
+    }
+  ]
+}
