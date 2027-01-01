@@ -38,7 +38,7 @@ class LLMService:
             else ollama.Client(timeout=timeout)
         )
 
-    def generate(self, system_prompt, user_prompt, options=None):
+    def generate(self, system_prompt, user_prompt, options=None, format=None):
         """
         Generate a response using the local Ollama model.
 
@@ -50,23 +50,27 @@ class LLMService:
             **(options or {}),
         }
 
+        chat_kwargs = {
+            "model": self.model,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": system_prompt,
+                },
+                {
+                    "role": "user",
+                    "content": user_prompt,
+                },
+            ],
+            "options": generation_options,
+            "keep_alive": self.keep_alive,
+            "stream": False,
+        }
+        if format is not None:
+            chat_kwargs["format"] = format
+
         try:
-            response = self.client.chat(
-                model=self.model,
-                messages=[
-                    {
-                        "role": "system",
-                        "content": system_prompt,
-                    },
-                    {
-                        "role": "user",
-                        "content": user_prompt,
-                    },
-                ],
-                options=generation_options,
-                keep_alive=self.keep_alive,
-                stream=False,
-            )
+            response = self.client.chat(**chat_kwargs)
 
         except ollama.ResponseError as error:
             raise LLMServiceError(
