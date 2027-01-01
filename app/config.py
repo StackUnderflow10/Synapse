@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 # Project root directory
@@ -22,3 +23,12 @@ TOP_K = 5
 # Chunking configuration
 CHUNK_SIZE = 500
 CHUNK_OVERLAP = 75
+
+
+def is_structured_qa_enabled() -> bool:
+    """Experimental Phase 2.2 structured QA feature flag (disabled by default)."""
+    val = os.getenv("SYNAPSE_STRUCTURED_QA_ENABLED", "false").strip().lower()
+    return val in ("1", "true", "yes", "on")
+
+
+SYNAPSE_STRUCTURED_QA_ENABLED = is_structured_qa_enabled()
