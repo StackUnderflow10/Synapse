@@ -1,17 +1,19 @@
 import re
 
+from app.config import is_structured_qa_enabled
 from app.retrieval.retriever import PaperRetriever
 from app.generation.llm import LLMService
 from app.generation.prompts import (
     QA_SYSTEM_PROMPT,
     INSUFFICIENT_EVIDENCE_RESPONSE,
 )
+from app.generation.structured_qa import run_structured_qa_pipeline
 from app.schemas.answer import Citation, QAResponse
 
 
 class ResearchQA:
 
-    def __init__(self, retriever=None, llm=None):
+    def __init__(self, retriever=None, llm=None, structured_qa_enabled: bool | None = None):
 
         self.retriever = (
             retriever if retriever is not None else PaperRetriever()
@@ -20,6 +22,8 @@ class ResearchQA:
         self.llm = (
             llm if llm is not None else LLMService()
         )
+
+        self.structured_qa_enabled = structured_qa_enabled
 
     def _insufficient_response(self, errors=None):
 
@@ -40,6 +44,14 @@ class ResearchQA:
 
         if not passages:
             return self._insufficient_response()
+
+        enabled = (
+            self.structured_qa_enabled
+            if self.structured_qa_enabled is not None
+            else is_structured_qa_enabled()
+        )
+        if enabled:
+            return run_structured_qa_pipeline(question, passages, self.llm)
 
         # 2. Construct evidence blocks and mapping
         evidence_blocks = []
